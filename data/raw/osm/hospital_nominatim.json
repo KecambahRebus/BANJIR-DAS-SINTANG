@@ -1,0 +1,23 @@
+[
+  {
+    "place_id": 254225925,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "way",
+    "osm_id": 787448216,
+    "lat": "0.0782447",
+    "lon": "111.4963365",
+    "class": "amenity",
+    "type": "hospital",
+    "place_rank": 30,
+    "importance": 3.750133516437045e-05,
+    "addresstype": "amenity",
+    "name": "Rumah sakit umum daerah, ADE MOEHAMAD DJOEN",
+    "display_name": "Rumah sakit umum daerah, ADE MOEHAMAD DJOEN, Pattimura, Sintang, Kalimantan Barat, 78614, Indonesia",
+    "boundingbox": [
+      "0.0777022",
+      "0.0788534",
+      "111.4957836",
+      "111.4968613"
+    ]
+  }
+]

@@ -1,0 +1,1468 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-29T07:35:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 559533815,
+      "lat": 0.0635957,
+      "lon": 111.4866203,
+      "tags": {
+        "admin_level": "6",
+        "capital": "5",
+        "name": "Sintang",
+        "name:ar": "سينتانق",
+        "name:zh": "新當",
+        "name:zh-Hans": "新当",
+        "name:zh-Hant": "新當",
+        "place": "city",
+        "population": "78927",
+        "population:date": "2021",
+        "source:population": "Dinas Kependudukan dan Pencatatan Sipil Provinsi Kalimantan Barat",
+        "wikidata": "Q770913",
+        "wikipedia": "id:Sintang, Sintang"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308598834,
+      "lat": 0.2765942,
+      "lon": 111.1936118,
+      "tags": {
+        "admin_level": "7",
+        "name": "Nanga Ansar",
+        "place": "village",
+        "ref": "61.09.07.2001",
+        "wikidata": "Q26331290"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308599596,
+      "lat": 0.1487848,
+      "lon": 111.3463018,
+      "tags": {
+        "admin_level": "7",
+        "name": "Mensiap Baru",
+        "place": "village",
+        "ref": "61.05.02.2002",
+        "wikidata": "Q26211196"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308600237,
+      "lat": 0.3668752,
+      "lon": 111.3057547,
+      "tags": {
+        "admin_level": "7",
+        "name": "Semajau Mekar",
+        "place": "village",
+        "ref": "61.05.04.2013",
+        "wikidata": "Q26211383"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308602009,
+      "lat": 0.0459514,
+      "lon": 111.6827264,
+      "tags": {
+        "admin_level": "7",
+        "name": "Tauk",
+        "place": "village",
+        "ref": "61.05.07.2007",
+        "wikidata": "Q26211597"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308603172,
+      "lat": 0.2287788,
+      "lon": 111.2098636,
+      "tags": {
+        "admin_level": "7",
+        "name": "Setuntung",
+        "place": "village",
+        "ref": "61.09.07.2003",
+        "wikidata": "Q26331324"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308603800,
+      "lat": -0.0088473,
+      "lon": 111.5837681,
+      "tags": {
+        "admin_level": "7",
+        "name": "Mungguk Bantok",
+        "place": "village",
+        "ref": "61.05.01.2009",
+        "wikidata": "Q12499547"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308604194,
+      "lat": 0.0484792,
+      "lon": 111.3705626,
+      "tags": {
+        "admin_level": "7",
+        "name": "Tempunak Kapuas",
+        "place": "village",
+        "ref": "61.05.02.2019",
+        "wikidata": "Q26211225"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308605401,
+      "lat": 0.3458835,
+      "lon": 111.4644712,
+      "tags": {
+        "admin_level": "7",
+        "name": "Baung Sengatap",
+        "place": "village",
+        "ref": "61.05.04.2012",
+        "wikidata": "Q26211379"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308606391,
+      "lat": 0.0630359,
+      "lon": 111.4951549,
+      "tags": {
+        "admin_level": "7",
+        "name": "Baning Kota",
+        "place": "village",
+        "ref": "61.05.01.2007",
+        "wikidata": "Q12474325"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308607563,
+      "lat": 0.3756401,
+      "lon": 111.6172317,
+      "tags": {
+        "admin_level": "7",
+        "name": "Kenuak",
+        "place": "village",
+        "ref": "61.05.04.2018",
+        "wikidata": "Q26211412"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308608059,
+      "lat": 0.0798363,
+      "lon": 111.4827055,
+      "tags": {
+        "admin_level": "7",
+        "name": "Kapuas Kanan Hilir",
+        "place": "village",
+        "ref": "61.05.01.1004",
+        "wikidata": "Q12489241"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308608836,
+      "lat": 0.0824134,
+      "lon": 111.6677362,
+      "tags": {
+        "name": "Merpak",
+        "place": "village",
+        "ref": "61.05.19.2002",
+        "wikidata": "Q26213094"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308609058,
+      "lat": -0.0062928,
+      "lon": 111.6435094,
+      "tags": {
+        "admin_level": "7",
+        "name": "Nanga Jetak",
+        "place": "village",
+        "ref": "61.05.07.2001",
+        "wikidata": "Q26211583"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308609342,
+      "lat": -0.0010035,
+      "lon": 111.2515427,
+      "tags": {
+        "admin_level": "7",
+        "name": "Gernis Jaya",
+        "place": "village",
+        "ref": "61.05.03.2020",
+        "wikidata": "Q19725940"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308609735,
+      "lat": 0.160575,
+      "lon": 111.5592697,
+      "tags": {
+        "name": "Betung Sari",
+        "place": "hamlet"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308610979,
+      "lat": -0.0024701,
+      "lon": 111.1008413,
+      "tags": {
+        "admin_level": "7",
+        "name": "Tapang Semadak",
+        "place": "village",
+        "ref": "61.09.01.2013",
+        "wikidata": "Q12519894"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308611175,
+      "lat": 0.2036376,
+      "lon": 111.4374442,
+      "tags": {
+        "admin_level": "7",
+        "name": "Binjai Hilir",
+        "place": "village",
+        "ref": "61.05.21.2004",
+        "wikidata": "Q26213224"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308611349,
+      "lat": 0.0467268,
+      "lon": 111.3817929,
+      "tags": {
+        "admin_level": "7",
+        "name": "Nanga Tempunak",
+        "place": "village",
+        "ref": "61.05.02.2001",
+        "wikidata": "Q26211195"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308612088,
+      "lat": 0.1216442,
+      "lon": 111.1704246,
+      "tags": {
+        "name": "Janangran",
+        "place": "hamlet"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308612312,
+      "lat": 0.2175428,
+      "lon": 111.6437693,
+      "tags": {
+        "admin_level": "7",
+        "name": "Nanga Lebang",
+        "place": "village",
+        "ref": "61.05.19.2001",
+        "wikidata": "Q26213083"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308612512,
+      "lat": 0.0909439,
+      "lon": 111.4792285,
+      "tags": {
+        "admin_level": "7",
+        "name": "Kapuas Kiri Hilir",
+        "place": "village",
+        "ref": "61.05.01.1005",
+        "wikidata": "Q19727223"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308614468,
+      "lat": 0.1314413,
+      "lon": 111.2507928,
+      "tags": {
+        "admin_level": "7",
+        "name": "Belitang Satu",
+        "place": "village",
+        "ref": "61.09.07.2004",
+        "wikidata": "Q26331356"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308615884,
+      "lat": 0.064008,
+      "lon": 111.2081221,
+      "tags": {
+        "name": "Tanjung Ria",
+        "place": "village",
+        "ref": "61.05.03.2002",
+        "wikidata": "Q19748806"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308618391,
+      "lat": -0.0252895,
+      "lon": 111.4490119,
+      "tags": {
+        "admin_level": "7",
+        "name": "Sungai Ukoi",
+        "place": "village",
+        "ref": "61.05.20.2002",
+        "wikidata": "Q26213149"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308618598,
+      "lat": 0.1380197,
+      "lon": 111.4165527,
+      "tags": {
+        "admin_level": "7",
+        "name": "Teluk Kelansam",
+        "place": "village",
+        "ref": "61.05.01.2010",
+        "wikidata": "Q19587141"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308619529,
+      "lat": 0.069621,
+      "lon": 111.4890553,
+      "tags": {
+        "name": "Ladang",
+        "place": "village",
+        "ref": "61.05.01.1001",
+        "wikidata": "Q12493388"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308621126,
+      "lat": 0.3541737,
+      "lon": 111.186176,
+      "tags": {
+        "admin_level": "7",
+        "name": "Kumpang Ilong",
+        "place": "village",
+        "ref": "61.09.06.2006",
+        "wikidata": "Q26331249"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308621272,
+      "lat": 0.2038386,
+      "lon": 111.3947752,
+      "tags": {
+        "admin_level": "7",
+        "name": "Telaga Dua",
+        "place": "village",
+        "ref": "61.05.21.2003",
+        "wikidata": "Q26213210"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308621585,
+      "lat": 0.014521,
+      "lon": 111.6724011,
+      "tags": {
+        "admin_level": "7",
+        "name": "Pengkadan Baru",
+        "place": "village",
+        "ref": "61.05.07.2006",
+        "wikidata": "Q26211594"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308622096,
+      "lat": 0.1986225,
+      "lon": 111.5027552,
+      "tags": {
+        "admin_level": "7",
+        "name": "Mensiku",
+        "place": "village",
+        "ref": "61.05.21.2008",
+        "wikidata": "Q26213267"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308622323,
+      "lat": 0.2392094,
+      "lon": 111.4034316,
+      "tags": {
+        "admin_level": "7",
+        "name": "Sungai Risap",
+        "place": "village",
+        "ref": "61.05.21.2006",
+        "wikidata": "Q26213231"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308622459,
+      "lat": 0.0665195,
+      "lon": 111.4773243,
+      "tags": {
+        "admin_level": "7",
+        "name": "Kapuas Kanan Hulu",
+        "place": "village",
+        "ref": "61.05.01.1002",
+        "wikidata": "Q12489240"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308623590,
+      "lat": 0.0823323,
+      "lon": 111.4935028,
+      "tags": {
+        "admin_level": "7",
+        "name": "Kapuas Kiri Hulu",
+        "place": "village",
+        "ref": "61.05.01.1006",
+        "wikidata": "Q19727225"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308624028,
+      "lat": 0.2981474,
+      "lon": 111.2574776,
+      "tags": {
+        "name": "Semuntai",
+        "place": "village",
+        "ref": "61.05.04.2009",
+        "wikidata": "Q26235987"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308624811,
+      "lat": 0.2329033,
+      "lon": 111.274257,
+      "tags": {
+        "admin_level": "7",
+        "name": "Ensabang",
+        "place": "village",
+        "ref": "61.05.03.2008",
+        "wikidata": "Q19725619"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308624851,
+      "lat": -0.0387114,
+      "lon": 111.5224089,
+      "tags": {
+        "admin_level": "7",
+        "name": "Ransi Dakan",
+        "place": "village",
+        "ref": "61.05.20.2001",
+        "wikidata": "Q26213147"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308625068,
+      "lat": 0.0883794,
+      "lon": 111.1334776,
+      "tags": {
+        "admin_level": "7",
+        "name": "Kenyauk",
+        "place": "village",
+        "ref": "61.05.03.2004",
+        "wikidata": "Q19727575"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308625744,
+      "lat": 0.2528489,
+      "lon": 111.1838187,
+      "tags": {
+        "admin_level": "7",
+        "name": "Padak",
+        "place": "village",
+        "ref": "61.09.07.2002",
+        "wikidata": "Q26331297"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308626043,
+      "lat": 0.0179315,
+      "lon": 111.356524,
+      "tags": {
+        "admin_level": "7",
+        "name": "Balai Harapan",
+        "place": "village",
+        "ref": "61.05.02.2018",
+        "wikidata": "Q26211224"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308626678,
+      "lat": 0.3264313,
+      "lon": 111.343628,
+      "tags": {
+        "admin_level": "7",
+        "name": "Nanga Sejirak",
+        "place": "village",
+        "ref": "61.05.04.2008",
+        "wikidata": "Q26211364"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308627007,
+      "lat": 0.1763358,
+      "lon": 111.4872587,
+      "tags": {
+        "admin_level": "7",
+        "name": "Dak Jaya",
+        "place": "village",
+        "ref": "61.05.21.2007",
+        "wikidata": "Q26213249"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308627788,
+      "lat": 0.2006433,
+      "lon": 111.4710261,
+      "tags": {
+        "admin_level": "7",
+        "name": "Binjai Hulu",
+        "place": "village",
+        "ref": "61.05.21.2005",
+        "wikidata": "Q26213227"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308627823,
+      "lat": 0.0306685,
+      "lon": 111.5409966,
+      "tags": {
+        "admin_level": "7",
+        "name": "Tertung",
+        "place": "village",
+        "ref": "61.05.01.2008",
+        "wikidata": "Q19744086"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308628392,
+      "lat": 0.1760264,
+      "lon": 111.358402,
+      "tags": {
+        "admin_level": "7",
+        "name": "Telaga Satu",
+        "place": "village",
+        "ref": "61.05.21.2002",
+        "wikidata": "Q26213219"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308628574,
+      "lat": -0.0180476,
+      "lon": 111.1681181,
+      "tags": {
+        "admin_level": "7",
+        "name": "Manis Raya",
+        "place": "village",
+        "ref": "61.05.03.2006",
+        "wikidata": "Q19728829"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308628746,
+      "lat": 0.0794517,
+      "lon": 111.5066338,
+      "tags": {
+        "admin_level": "7",
+        "name": "Tanjung Puri",
+        "place": "village",
+        "ref": "61.05.01.1003",
+        "wikidata": "Q19743704"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308629025,
+      "lat": 0.1939795,
+      "lon": 111.110445,
+      "tags": {
+        "admin_level": "7",
+        "name": "Tapang Pulau",
+        "place": "village",
+        "ref": "61.09.05.2004",
+        "wikidata": "Q26330488"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308629124,
+      "lat": 0.0585349,
+      "lon": 111.6398345,
+      "tags": {
+        "admin_level": "7",
+        "name": "Kebong",
+        "place": "village",
+        "ref": "61.05.19.2003",
+        "wikidata": "Q26213095"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308629355,
+      "lat": 0.2992724,
+      "lon": 111.6379311,
+      "tags": {
+        "admin_level": "7",
+        "name": "Tanjung Baung",
+        "place": "village",
+        "ref": "61.05.04.2011",
+        "wikidata": "Q26211375"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308629513,
+      "lat": -0.0077837,
+      "lon": 111.6843178,
+      "tags": {
+        "admin_level": "7",
+        "name": "Riguk",
+        "place": "village",
+        "ref": "61.05.07.2005",
+        "wikidata": "Q26211592"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308629687,
+      "lat": 0.1332554,
+      "lon": 111.2384493,
+      "tags": {
+        "admin_level": "7",
+        "name": "Belitang Dua",
+        "place": "village",
+        "ref": "61.09.07.2005",
+        "wikidata": "Q26331382"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308631061,
+      "lat": -0.0308111,
+      "lon": 111.3402884,
+      "tags": {
+        "name": "Suka Jaya",
+        "place": "village",
+        "ref": "61.05.02.2004",
+        "wikidata": "Q26211200"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1308632159,
+      "lat": 0.0638004,
+      "lon": 111.3338599,
+      "tags": {
+        "admin_level": "7",
+        "name": "Tanjung Perada",
+        "place": "village",
+        "ref": "61.05.02.2003",
+        "wikidata": "Q26211199"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305586,
+      "lat": 0.080831,
+      "lon": 111.5373659,
+      "tags": {
+        "name": "Akcaya",
+        "place": "village",
+        "ref": "61.05.01.1016",
+        "wikidata": "Q26213853"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305587,
+      "lat": 0.0273156,
+      "lon": 111.5117563,
+      "tags": {
+        "admin_level": "7",
+        "name": "Lalang Baru",
+        "place": "village",
+        "ref": "61.05.01.2015",
+        "wikidata": "Q19728227"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305588,
+      "lat": 0.0849401,
+      "lon": 111.5553689,
+      "tags": {
+        "admin_level": "7",
+        "name": "Jerora Satu",
+        "place": "village",
+        "ref": "61.05.01.2028",
+        "wikidata": "Q109433342"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305589,
+      "lat": 0.1286813,
+      "lon": 111.571601,
+      "tags": {
+        "admin_level": "7",
+        "name": "Kebiau Baru",
+        "place": "village",
+        "ref": "61.05.01.2029",
+        "wikidata": "Q109433369"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305590,
+      "lat": 0.0756383,
+      "lon": 111.4924121,
+      "tags": {
+        "name": "Alai",
+        "place": "village",
+        "ref": "61.05.01.1017",
+        "wikidata": "Q26213855"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305591,
+      "lat": 0.0630426,
+      "lon": 111.5133977,
+      "tags": {
+        "admin_level": "7",
+        "name": "Sungai Ana",
+        "place": "village",
+        "ref": "61.05.01.2011",
+        "wikidata": "Q19742019"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305592,
+      "lat": 0.0366873,
+      "lon": 111.4817101,
+      "tags": {
+        "alt_name": "Marti Guna",
+        "name": "Merti Guna",
+        "place": "village",
+        "ref": "61.05.01.2012",
+        "wikidata": "Q19728922"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305593,
+      "lat": 0.0859272,
+      "lon": 111.4685619,
+      "tags": {
+        "admin_level": "7",
+        "name": "Mengkurai",
+        "place": "village",
+        "ref": "61.05.01.1020",
+        "wikidata": "Q26214351"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305594,
+      "lat": 0.0917555,
+      "lon": 111.4441567,
+      "tags": {
+        "admin_level": "7",
+        "name": "Kedabang",
+        "place": "village",
+        "ref": "61.05.01.1021",
+        "wikidata": "Q26213870"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305595,
+      "lat": 0.0559428,
+      "lon": 111.4772871,
+      "tags": {
+        "admin_level": "7",
+        "name": "Rawa Mambok",
+        "place": "village",
+        "ref": "61.05.01.1018",
+        "wikidata": "Q26213866"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305596,
+      "lat": 0.0491809,
+      "lon": 111.4703537,
+      "tags": {
+        "name": "Sengkuang",
+        "place": "village",
+        "ref": "61.05.01.1019",
+        "wikidata": "Q26214348"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305597,
+      "lat": 0.0794363,
+      "lon": 111.4308125,
+      "tags": {
+        "admin_level": "7",
+        "name": "Anggah Jaya",
+        "place": "village",
+        "ref": "61.05.01.2014",
+        "wikidata": "Q17998143"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305598,
+      "lat": 0.1267825,
+      "lon": 111.3970435,
+      "tags": {
+        "admin_level": "7",
+        "name": "Tanjung Kelansam",
+        "place": "village",
+        "ref": "61.05.01.2013",
+        "wikidata": "Q19743661"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305599,
+      "lat": 0.108726,
+      "lon": 111.4110124,
+      "tags": {
+        "admin_level": "7",
+        "name": "Batu Lalau",
+        "place": "village",
+        "ref": "61.05.01.1023",
+        "wikidata": "Q26214356"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305600,
+      "lat": 0.1074599,
+      "lon": 111.4453984,
+      "tags": {
+        "name": "Mekar Jaya",
+        "place": "village",
+        "ref": "61.05.01.1022",
+        "wikidata": "Q26214354"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305601,
+      "lat": 0.0858414,
+      "lon": 111.5029907,
+      "tags": {
+        "admin_level": "7",
+        "name": "Menyumbung Tengah",
+        "place": "village",
+        "ref": "61.05.01.1024",
+        "wikidata": "Q26214359"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624305602,
+      "lat": 0.0950361,
+      "lon": 111.5145778,
+      "tags": {
+        "admin_level": "7",
+        "name": "Ulak Jaya",
+        "place": "village",
+        "ref": "61.05.01.1025",
+        "wikidata": "Q26214360"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624340950,
+      "lat": 0.0615299,
+      "lon": 111.66807,
+      "tags": {
+        "name": "Samak",
+        "place": "hamlet"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624340955,
+      "lat": -0.0360864,
+      "lon": 111.6425997,
+      "tags": {
+        "admin_level": "7",
+        "name": "Manyam",
+        "place": "village",
+        "ref": "61.05.07.2031",
+        "wikidata": "Q109438983"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624340956,
+      "lat": -0.0271869,
+      "lon": 111.6212761,
+      "tags": {
+        "admin_level": "7",
+        "name": "Sungai Tapang",
+        "place": "village",
+        "ref": "61.05.07.2020",
+        "wikidata": "Q26211617"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624340957,
+      "lat": -0.003444,
+      "lon": 111.638571,
+      "tags": {
+        "name": "Tanjung",
+        "place": "village",
+        "ref": "61.05.07.2028",
+        "wikidata": "Q109440357"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624340958,
+      "lat": 0.003122,
+      "lon": 111.6092975,
+      "tags": {
+        "admin_level": "7",
+        "name": "Batu Landung",
+        "place": "village",
+        "ref": "61.05.07.2029",
+        "wikidata": "Q109439256"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624340959,
+      "lat": 0.0360489,
+      "lon": 111.5955001,
+      "tags": {
+        "admin_level": "7",
+        "name": "Mail Jampong",
+        "place": "village",
+        "ref": "61.05.01.2027",
+        "wikidata": "Q109434800"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624340960,
+      "lat": 0.0060618,
+      "lon": 111.5700997,
+      "tags": {
+        "admin_level": "7",
+        "name": "Tebing Raya",
+        "place": "village",
+        "ref": "61.05.01.2026",
+        "wikidata": "Q109430947"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624498892,
+      "lat": 0.1724926,
+      "lon": 111.2672406,
+      "tags": {
+        "admin_level": "7",
+        "name": "Sungai Jaung",
+        "place": "village",
+        "ref": "61.05.03.2040",
+        "wikidata": "Q26211325"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624498893,
+      "lat": 0.1056253,
+      "lon": 111.2922174,
+      "tags": {
+        "admin_level": "7",
+        "name": "Sukau Bersatu",
+        "place": "village",
+        "ref": "61.05.03.2027",
+        "wikidata": "Q19741592"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624499101,
+      "lat": -0.0293434,
+      "lon": 111.3799202,
+      "tags": {
+        "name": "Makong",
+        "place": "hamlet"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624499367,
+      "lat": 0.1065587,
+      "lon": 111.3329065,
+      "tags": {
+        "admin_level": "7",
+        "name": "Mensiap Jaya",
+        "place": "village",
+        "ref": "61.05.02.2026",
+        "wikidata": "Q26211235"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7624499368,
+      "lat": 0.0558436,
+      "lon": 111.309995,
+      "tags": {
+        "admin_level": "7",
+        "name": "Temiang Kapuas",
+        "place": "village",
+        "ref": "61.05.03.2007",
+        "wikidata": "Q19743991"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7625126632,
+      "lat": -0.0172627,
+      "lon": 111.2942505,
+      "tags": {
+        "admin_level": "7",
+        "name": "Paoh Benua",
+        "place": "village",
+        "ref": "61.05.03.2021",
+        "wikidata": "Q19587131"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7625126633,
+      "lat": 0.0276911,
+      "lon": 111.1423624,
+      "tags": {
+        "name": "Sinar Harapan",
+        "place": "village",
+        "ref": "61.05.03.2034",
+        "wikidata": "Q26211310"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7625126634,
+      "lat": -4.83e-05,
+      "lon": 111.1816031,
+      "tags": {
+        "admin_level": "7",
+        "name": "Sepulut",
+        "place": "village",
+        "ref": "61.05.03.2030",
+        "wikidata": "Q19733129"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7625126635,
+      "lat": 0.0119466,
+      "lon": 111.2182045,
+      "tags": {
+        "admin_level": "7",
+        "name": "Lengkenat",
+        "place": "village",
+        "ref": "61.05.03.2005",
+        "wikidata": "Q19728408"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7625126636,
+      "lat": 0.0223267,
+      "lon": 111.2096858,
+      "tags": {
+        "name": "Tanjung Hulu",
+        "place": "village",
+        "ref": "61.05.03.2023",
+        "wikidata": "Q19743642"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7625126637,
+      "lat": 0.093947,
+      "lon": 111.2304944,
+      "tags": {
+        "name": "Sungai Raya",
+        "place": "village",
+        "ref": "61.05.03.2024",
+        "wikidata": "Q19742248"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7625126638,
+      "lat": 0.0694585,
+      "lon": 111.2011778,
+      "tags": {
+        "admin_level": "7",
+        "name": "Nanga Sepauk",
+        "place": "village",
+        "ref": "61.05.03.2001",
+        "wikidata": "Q19729610"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7625126639,
+      "lat": 0.0797796,
+      "lon": 111.1977124,
+      "tags": {
+        "admin_level": "7",
+        "name": "Entabuk",
+        "place": "village",
+        "ref": "61.09.05.2003",
+        "wikidata": "Q26330383"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7625126640,
+      "lat": 0.3198089,
+      "lon": 111.1587989,
+      "tags": {
+        "name": "Sungai Gandal",
+        "place": "hamlet"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7625126641,
+      "lat": 0.239939,
+      "lon": 111.1652899,
+      "tags": {
+        "name": "SP3 Padak",
+        "place": "hamlet"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7625126642,
+      "lat": 0.2891302,
+      "lon": 111.1743986,
+      "tags": {
+        "admin_level": "7",
+        "name": "Menua Prama",
+        "place": "village",
+        "ref": "61.09.07.2006",
+        "wikidata": "Q26331413"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7625126643,
+      "lat": 0.1807592,
+      "lon": 111.1816406,
+      "tags": {
+        "admin_level": "7",
+        "name": "Maboh Permai",
+        "place": "village",
+        "ref": "61.09.07.2007",
+        "wikidata": "Q26331442"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7625126644,
+      "lat": 0.1650737,
+      "lon": 111.2315297,
+      "tags": {
+        "name": "Setalon",
+        "place": "hamlet"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7625325483,
+      "lat": 0.3216864,
+      "lon": 111.107094,
+      "tags": {
+        "name": "Janang Pelintang",
+        "place": "hamlet"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7625325484,
+      "lat": 0.372524,
+      "lon": 111.1653971,
+      "tags": {
+        "name": "Pateh",
+        "place": "hamlet"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7625325503,
+      "lat": 0.3862888,
+      "lon": 111.220597,
+      "tags": {
+        "name": "Singkam",
+        "place": "hamlet"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7631378982,
+      "lat": -0.0392139,
+      "lon": 111.4223099,
+      "tags": {
+        "admin_level": "7",
+        "name": "Kunyai",
+        "place": "village",
+        "ref": "61.05.20.2026",
+        "wikidata": "Q26213208"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7631412889,
+      "lat": 0.0111151,
+      "lon": 111.4507413,
+      "tags": {
+        "name": "Balai Agung",
+        "place": "village",
+        "ref": "61.05.20.2025",
+        "wikidata": "Q26213203"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7632403228,
+      "lat": 0.0913453,
+      "lon": 111.641736,
+      "tags": {
+        "name": "Kelam Sejahtera",
+        "place": "hamlet"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7632403236,
+      "lat": 0.1855495,
+      "lon": 111.6522664,
+      "tags": {
+        "admin_level": "7",
+        "name": "Karya Jaya Bhakti",
+        "place": "village",
+        "ref": "61.05.19.2012",
+        "wikidata": "Q26213126"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7632403238,
+      "lat": 0.2653446,
+      "lon": 111.6426802,
+      "tags": {
+        "name": "Mandiri Jaya",
+        "place": "village",
+        "ref": "61.05.19.2013",
+        "wikidata": "Q26213137"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7632842326,
+      "lat": 0.2180523,
+      "lon": 111.5534592,
+      "tags": {
+        "name": "Mensiku Pantai",
+        "place": "hamlet"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7632842350,
+      "lat": 0.1335632,
+      "lon": 111.5978658,
+      "tags": {
+        "alt_name": "Empaka Kebiau Raya",
+        "name": "Empaka Kabiau Raya",
+        "place": "village",
+        "ref": "61.05.21.2009",
+        "wikidata": "Q26213270"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7632842351,
+      "lat": 0.2567188,
+      "lon": 111.4428233,
+      "tags": {
+        "admin_level": "7",
+        "name": "Sungai Risap Mensiku Bersatu",
+        "place": "village",
+        "ref": "61.05.21.2010",
+        "wikidata": "Q26213279"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7632842352,
+      "lat": 0.1448713,
+      "lon": 111.5040636,
+      "tags": {
+        "alt_name": "Simba Jaya",
+        "name": "Simba Raya",
+        "place": "village",
+        "ref": "61.05.21.2011",
+        "wikidata": "Q26213283"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7632842361,
+      "lat": 0.211776,
+      "lon": 111.6249776,
+      "tags": {
+        "name": "Sungai Jelawai",
+        "place": "hamlet"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7633860357,
+      "lat": 0.3369962,
+      "lon": 111.6563782,
+      "tags": {
+        "name": "Sungai Kuncit",
+        "place": "hamlet"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7640075910,
+      "lat": 0.3541458,
+      "lon": 111.3955737,
+      "tags": {
+        "admin_level": "7",
+        "name": "Lepung Pantak",
+        "place": "village",
+        "ref": "61.05.04.2022",
+        "wikidata": "Q109439908"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7640075911,
+      "lat": 0.2935826,
+      "lon": 111.3062668,
+      "tags": {
+        "admin_level": "7",
+        "name": "Ratu Damai",
+        "place": "village",
+        "ref": "61.05.04.2021",
+        "wikidata": "Q109440710"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7640075919,
+      "lat": 0.3572572,
+      "lon": 111.6184652,
+      "tags": {
+        "admin_level": "7",
+        "name": "Nanga Ketungau",
+        "place": "village",
+        "ref": "61.05.04.2001",
+        "wikidata": "Q26211331"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10542150516,
+      "lat": 0.1940199,
+      "lon": 111.1396479,
+      "tags": {
+        "name": "Melanjan Raya",
+        "place": "village",
+        "ref": "61.09.05.2011",
+        "wikidata": "Q121080163"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11917634812,
+      "lat": 0.1415872,
+      "lon": 111.5589096,
+      "tags": {
+        "name": "Ampar Bedang",
+        "place": "village",
+        "ref": "61.05.21.2001",
+        "wikidata": "Q26213213"
+      }
+    }
+  ],
+  "_meta": {
+    "source": "OpenStreetMap Overpass (places)",
+    "url": "https://overpass-api.de/api/interpreter",
+    "attribution": "© OpenStreetMap contributors (ODbL 1.0) — via Overpass/Nominatim",
+    "fetched_at_utc": "2026-11-29T07:36:23+00:00",
+    "license": "ODbL-1.0",
+    "bbox": [
+      111.1,
+      -0.05,
+      111.7,
+      0.4
+    ],
+    "elements": 115
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "station_id": "STA-KPS-03",
+  "name": "Tanjung Perada",
+  "requested_lat": 0.0786,
+  "requested_lon": 111.3193,
+  "glofas_grid_lat": 0.07500076,
+  "glofas_grid_lon": 111.32501,
+  "era5_grid_lat": 0.10544816,
+  "era5_grid_lon": 111.32501,
+  "rows": 4350,
+  "date_min": "2015-01-01",
+  "date_max": "2026-11-28",
+  "attribution": {
+    "flood": "Open-Meteo Flood API / GloFAS (Copernicus EMS) \u2014 CC BY 4.0",
+    "rain": "Open-Meteo Archive API / ERA5 (ECMWF) \u2014 CC BY 4.0",
+    "forecast": "Open-Meteo Forecast API \u2014 CC BY 4.0"
+  },
+  "fetched_at_utc": "2026-11-29T07:39:00+00:00",
+  "note": "Titik grid GloFAS \u00b15 km dapat meleset dari lokasi stasiun sebenarnya."
+}

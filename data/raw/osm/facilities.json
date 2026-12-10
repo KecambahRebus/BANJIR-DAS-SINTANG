@@ -1,0 +1,227 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-29T07:35:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 3053093571,
+      "lat": 0.0774407,
+      "lon": 111.5054369,
+      "tags": {
+        "amenity": "school",
+        "name": "Sd Negeri 06 Sintang",
+        "note": "Sd Negeri 06 Sintang Kabupaten Sintang, Kalimantan Barat, IDN"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3053093572,
+      "lat": 0.0775909,
+      "lon": 111.5059733,
+      "tags": {
+        "amenity": "school",
+        "name": "Sd Negeri 21 Sintang",
+        "note": "Sd Negeri 21 Sintang M. Saad Kabupaten Sintang, Kalimantan Barat, IDN"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3053093573,
+      "lat": 0.0751206,
+      "lon": 111.4958131,
+      "tags": {
+        "amenity": "school",
+        "name": "Sma Mujahiddin",
+        "note": "Sma Mujahiddin Kabupaten Sintang, Kalimantan Barat, IDN"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3053093574,
+      "lat": 0.0754277,
+      "lon": 111.4992745,
+      "tags": {
+        "amenity": "school",
+        "name": "Smk Budi Luhur",
+        "note": "Smk Budi Luhur Kabupaten Sintang, Kalimantan Barat, IDN"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4721330394,
+      "lat": 0.0768937,
+      "lon": 111.4959196,
+      "tags": {
+        "addr:postcode": "78611",
+        "addr:street": "S. Parman",
+        "amenity": "school",
+        "name": "SMU Negeri No 1 Sintang"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10181667667,
+      "lat": 0.0649813,
+      "lon": 111.4950579,
+      "tags": {
+        "amenity": "police",
+        "name": "POLRES Sintang"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10738690567,
+      "lat": 0.1344496,
+      "lon": 111.2355584,
+      "tags": {
+        "amenity": "school",
+        "name": "SMA Negeri 1 Belitang"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10738690569,
+      "lat": 0.1326728,
+      "lon": 111.2380511,
+      "tags": {
+        "amenity": "school",
+        "name": "SMP Negeri 1 Belitang"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10738690572,
+      "lat": 0.1280509,
+      "lon": 111.2397135,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Puskesmas Belitang",
+        "operator": "Ministry of Health",
+        "operator:en": "Ministry of Health",
+        "operator:id": "Kementerian Kesehatan",
+        "operator:wikidata": "Q12490745"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10738716902,
+      "lat": 0.1659626,
+      "lon": 111.2380002,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "operator": "Ministry of Health",
+        "operator:en": "Ministry of Health",
+        "operator:id": "Kementerian Kesehatan",
+        "operator:wikidata": "Q12490745"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10738716903,
+      "lat": 0.1653099,
+      "lon": 111.2373886,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Posyandu",
+        "operator": "Posyandu",
+        "operator:wikidata": "Q12506263"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10738718113,
+      "lat": 0.1916402,
+      "lon": 111.108473,
+      "tags": {
+        "amenity": "school",
+        "name": "SMP Negeri 2 Belitang Hilir"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10738718116,
+      "lat": 0.1953675,
+      "lon": 111.1088593,
+      "tags": {
+        "amenity": "school",
+        "name": "SD Negeri 6 Tapang Pulau"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10738718118,
+      "lat": 0.1916259,
+      "lon": 111.1433887,
+      "tags": {
+        "amenity": "school",
+        "name": "SD Negeri 24"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10738718122,
+      "lat": 0.1797855,
+      "lon": 111.1831501,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Puskesmas Maboh Permai",
+        "operator": "Ministry of Health",
+        "operator:en": "Ministry of Health",
+        "operator:id": "Kementerian Kesehatan",
+        "operator:wikidata": "Q12490745"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10738718124,
+      "lat": 0.1802168,
+      "lon": 111.1835767,
+      "tags": {
+        "amenity": "school",
+        "name": "Madrasah Al-Amin"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10738718125,
+      "lat": 0.1804419,
+      "lon": 111.1842129,
+      "tags": {
+        "amenity": "school",
+        "name": "SD Negeri 6 Maboh Permai"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10738750405,
+      "lat": 0.165204,
+      "lon": 111.2395644,
+      "tags": {
+        "amenity": "school",
+        "name": "SD Negeri 11 SP Satu Belitang"
+      }
+    }
+  ],
+  "_meta": {
+    "source": "OpenStreetMap Overpass (facilities)",
+    "url": "https://overpass-api.de/api/interpreter",
+    "attribution": "© OpenStreetMap contributors (ODbL 1.0) — via Overpass/Nominatim",
+    "fetched_at_utc": "2026-11-29T07:37:07+00:00",
+    "license": "ODbL-1.0",
+    "bbox": [
+      111.1,
+      -0.05,
+      111.7,
+      0.4
+    ],
+    "elements": 18
+  }
+}

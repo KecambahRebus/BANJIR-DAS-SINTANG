@@ -1,0 +1,12 @@
+[wokwi]
+version = 1
+firmware = 'sketch/build/esp32.esp32.esp32/sketch.ino.bin'
+elf = 'sketch/build/esp32.esp32.esp32/sketch.ino.elf'
+
+# Opsional: aktifkan baris di bawah jika menggunakan VS Code Wokwi
+# untuk meneruskan data Serial ESP32 ke script Python bridge di laptop
+rfc2217ServerPort = 4000
+
+[[chip]]
+name = "rain-gauge"
+binary = "rain-gauge.chip.wasm"

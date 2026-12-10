@@ -1,0 +1,14 @@
+# SIGAP KAPUAS — dependensi Python
+# Diuji pada Python 3.14.5 (Windows) dengan versi yang tercantum di komentar.
+# Pasang:  pip install -r requirements.txt
+psycopg[binary,pool]>=3.2.0  # runtime Supabase PostgreSQL + PostGIS + connection pool
+fastapi>=0.165.0
+uvicorn>=0.55.0
+pandas>=3.0.5
+numpy>=2.5.2
+scikit-learn>=1.9.1
+joblib>=1.6.0
+paho-mqtt>=2.1.0
+requests>=2.34.2
+shapely>=2.2.0
+pyproj>=3.8.0

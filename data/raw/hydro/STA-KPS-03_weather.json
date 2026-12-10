@@ -1,0 +1,78 @@
+{
+  "latitude": 0.10544816,
+  "longitude": 111.32501,
+  "generationtime_ms": 0.0845193862915039,
+  "utc_offset_seconds": 0,
+  "timezone": "GMT",
+  "timezone_abbreviation": "GMT",
+  "elevation": 14.0,
+  "daily_units": {
+    "time": "iso8601",
+    "precipitation_sum": "mm",
+    "precipitation_probability_max": "%",
+    "temperature_2m_max": "\u00b0C",
+    "temperature_2m_min": "\u00b0C"
+  },
+  "daily": {
+    "time": [
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05"
+    ],
+    "precipitation_sum": [
+      25.8,
+      7.6,
+      28.1,
+      9.6,
+      19.6,
+      13.4,
+      22.9,
+      15.5,
+      16.9,
+      6.2
+    ],
+    "precipitation_probability_max": [
+      100,
+      76,
+      100,
+      100,
+      73,
+      82,
+      100,
+      92,
+      94,
+      86
+    ],
+    "temperature_2m_max": [
+      32.7,
+      32.4,
+      32.2,
+      29.2,
+      32.3,
+      30.7,
+      32.2,
+      31.8,
+      31.2,
+      31.0
+    ],
+    "temperature_2m_min": [
+      24.2,
+      24.1,
+      24.4,
+      24.2,
+      23.7,
+      24.5,
+      23.7,
+      23.7,
+      23.7,
+      24.4
+    ]
+  }
+}

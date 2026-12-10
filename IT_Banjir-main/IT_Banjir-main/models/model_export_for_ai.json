@@ -1,0 +1,2180 @@
+{
+  "schema": "kapuas-flood-model-spec/v1",
+  "generated_at_utc": "2026-12-08T11:47:37.489141+00:00",
+  "provenance": {
+    "source_model_file": "models/flood_model.pkl",
+    "source_model_sha256": "96ce5ccf2fce0b0d0d45e4feed6dfcaae11dc869329b3c9531bb40d1a559f219",
+    "source_model_bytes": 1366267,
+    "model_card_file": "models/model_card.json",
+    "tiering_source_file": "src/tiering.py",
+    "extraction_mode": "read-only; model dan artefak asli tidak diubah",
+    "generator_script": "src/export_model_spec.py"
+  },
+  "how_to_read_this_file": [
+    "Bagian 'model' = identitas dan target model.",
+    "Bagian 'prediction_formula' = cara menghitung probabilitas dari angka di file ini.",
+    "Bagian 'features' = urutan fitur + median imputer + mean/scale scaler + koefisien.",
+    "Bagian 'tiering' = aturan mengubah probabilitas menjadi NORMAL/WASPADA/SIAGA/AWAS.",
+    "Bagian 'golden_test_vector' = contoh nyata untuk memverifikasi reimplementasi Anda.",
+    "Bagian 'model_card' = dokumentasi lengkap (metrik, kalibrasi, limitasi, sensitivitas)."
+  ],
+  "model": {
+    "model_version": "kapuas-flood-v4.0.0+20261208114734",
+    "algorithm": "Logistic Regression",
+    "pipeline_steps": [
+      "imputer(median)",
+      "scaler(StandardScaler)",
+      "clf(LogisticRegression)"
+    ],
+    "calibration": "uncalibrated",
+    "calibration_note": "Disebut 'uncalibrated' bila Platt/isotonic tidak lolos aturan parsimoni; reliabilitas probabilitas tetap diuji dan dicatat pada model_card.",
+    "decision_threshold_p_star": 0.09090909090909091,
+    "validation_optimal_threshold": 0.06999999999999999,
+    "bayes_threshold": 0.09090909090909091,
+    "target_station": "GLOFAS-STG",
+    "target_definition": "Biner: max(debit GloFAS Sintang t+1..t+3) > P90 historis data latih. 1 = debit melewati ambang (Siaga) diperkirakan terjadi dalam horizon 3 hari.",
+    "horizon_days": 3,
+    "units": "m3/s (debit GloFAS), bukan tinggi muka air AWLR dan bukan luas genangan",
+    "data_source": "Open-Meteo Flood API (GloFAS v4, resolusi ±5 km)",
+    "trained_at_utc": "2026-12-08T11:47:34.513791+00:00",
+    "seed": 42,
+    "cost_assumptions": {
+      "cFP": 1,
+      "cFN": 10,
+      "p_star": 0.09090909090909091,
+      "formula": "p* = cFP / (cFP + cFN)"
+    },
+    "thresholds_m3s": {
+      "P75_waspada": 3621.43,
+      "P90_siaga": 4344.1,
+      "P95_awas": 4725.07
+    }
+  },
+  "prediction_formula": {
+    "input": "vektor 19 fitur sesuai 'features[].name' (urutan wajib sama)",
+    "step_1_impute": "x_i = x_i asli; jika null -> features[i].imputer_median_fill",
+    "step_2_scale": "z_i = (x_i - features[i].scaler_mean) / features[i].scaler_scale",
+    "step_3_linear": "linear_z = logreg_intercept + sum(features[i].logreg_coef * z_i)",
+    "step_4_probability": "probability = 1 / (1 + exp(-linear_z))",
+    "step_5_alert": "predicted_alert = probability >= decision_threshold_p_star",
+    "important": "Tanpa langkah 1 dan 2, koefisien TIDAK bisa dipakai langsung pada nilai m3/s mentah."
+  },
+  "imputer": {
+    "strategy": "median (SimpleImputer, keep_empty_features=True)",
+    "fill_values": [
+      2823.88,
+      2823.88,
+      2823.88,
+      2823.88,
+      2823.88,
+      2831.480000000001,
+      2849.555714285714,
+      3175.87,
+      198.17955994754337,
+      -21.9699999999998,
+      -48.70999999999913,
+      743.73,
+      743.73,
+      743.73,
+      743.73,
+      752.5614285714286,
+      -18.08000000000004,
+      0.10303137904317879,
+      0.03547255575312556
+    ]
+  },
+  "scaler": {
+    "mean": [
+      2875.5861250640696,
+      2875.532670425423,
+      2875.412757560225,
+      2875.3148539210656,
+      2874.9298821117372,
+      2875.51051768324,
+      2875.325016475068,
+      3206.881071245515,
+      244.65230143999545,
+      0.053454638646847984,
+      0.27127114300358696,
+      743.5707380830344,
+      743.6769861609431,
+      743.6834546386469,
+      743.6604869297795,
+      743.6601003148569,
+      -0.11271655561250636,
+      0.04893957440733705,
+      0.018663051524598694
+    ],
+    "scale": [
+      1157.6498340159176,
+      1157.6780611973015,
+      1157.7419279670744,
+      1157.7954583692529,
+      1158.068597586418,
+      1149.8773223351777,
+      1123.515305860009,
+      1219.3194213611075,
+      177.18690663308925,
+      170.39674197114272,
+      451.4536981229317,
+      285.1779190229783,
+      285.1438498224766,
+      285.1407689559981,
+      285.1532317348967,
+      273.15760567048187,
+      101.57832434799319,
+      0.7119911524842053,
+      0.7002322524340278
+    ]
+  },
+  "logreg": {
+    "intercept": -6.937548486059652,
+    "coef": [
+      0.9957090505815764,
+      0.8025393544347457,
+      1.192957241234832,
+      0.8219292591427719,
+      0.22576222975965293,
+      1.003846575687302,
+      0.47518459081493747,
+      -0.3549336046142691,
+      0.29594278238799515,
+      1.3122329140261992,
+      0.4453534318880614,
+      0.9979145492941888,
+      -2.3431697164671443,
+      0.7202369992992619,
+      1.2948915865816248,
+      -0.14242031223280704,
+      0.7798343123710274,
+      -0.10401709539179248,
+      0.10895887639679641
+    ],
+    "feature_order": [
+      "q_stg_lag_0",
+      "q_stg_lag_1",
+      "q_stg_lag_2",
+      "q_stg_lag_3",
+      "q_stg_lag_7",
+      "q_stg_roll_mean_3",
+      "q_stg_roll_mean_7",
+      "q_stg_roll_max_7",
+      "q_stg_roll_std_7",
+      "q_stg_diff_1",
+      "q_stg_diff_3",
+      "q_kh_lag_0",
+      "q_kh_lag_1",
+      "q_kh_lag_2",
+      "q_kh_lag_3",
+      "q_kh_roll_mean_7",
+      "q_kh_diff_2",
+      "doy_sin",
+      "doy_cos"
+    ]
+  },
+  "rf_comparison": {
+    "note": "PENTING: ini model PEMBANDING (Random Forest), bukan model yang dipakai produksi. Jangan mencampur importance ini dengan koefisien Logistic Regression.",
+    "model_name": "Random Forest",
+    "threshold": 0.039999999999999994,
+    "feature_importances": [
+      0.2442235045652207,
+      0.10017290138493837,
+      0.03941291460071983,
+      0.016913547841377934,
+      0.010345040559302344,
+      0.11421113395579019,
+      0.026650101171723027,
+      0.06006050705073793,
+      0.01066798587405964,
+      0.0468107180834066,
+      0.023100594051545454,
+      0.11667911195444641,
+      0.06776279463095226,
+      0.02640259550260711,
+      0.009113093257729538,
+      0.021799955287170863,
+      0.03799807382829344,
+      0.01612742406844581,
+      0.01154800233153261
+    ],
+    "feature_order": [
+      "q_stg_lag_0",
+      "q_stg_lag_1",
+      "q_stg_lag_2",
+      "q_stg_lag_3",
+      "q_stg_lag_7",
+      "q_stg_roll_mean_3",
+      "q_stg_roll_mean_7",
+      "q_stg_roll_max_7",
+      "q_stg_roll_std_7",
+      "q_stg_diff_1",
+      "q_stg_diff_3",
+      "q_kh_lag_0",
+      "q_kh_lag_1",
+      "q_kh_lag_2",
+      "q_kh_lag_3",
+      "q_kh_roll_mean_7",
+      "q_kh_diff_2",
+      "doy_sin",
+      "doy_cos"
+    ]
+  },
+  "features": [
+    {
+      "name": "q_stg_lag_0",
+      "group": "discharge_downstream",
+      "description": "Debit Sintang hari t (m3/s)",
+      "imputer_median_fill": 2823.88,
+      "scaler_mean": 2875.5861250640696,
+      "scaler_scale": 1157.6498340159176,
+      "logreg_coef": 0.9957090505815764,
+      "abs_coef_rank": 7,
+      "rf_importance_comparison_only": 0.2442235045652207,
+      "inactive_during_training": false
+    },
+    {
+      "name": "q_stg_lag_1",
+      "group": "discharge_downstream",
+      "description": "Debit Sintang hari t-1 (m3/s)",
+      "imputer_median_fill": 2823.88,
+      "scaler_mean": 2875.532670425423,
+      "scaler_scale": 1157.6780611973015,
+      "logreg_coef": 0.8025393544347457,
+      "abs_coef_rank": 9,
+      "rf_importance_comparison_only": 0.10017290138493837,
+      "inactive_during_training": false
+    },
+    {
+      "name": "q_stg_lag_2",
+      "group": "discharge_downstream",
+      "description": "Debit Sintang hari t-2 (m3/s)",
+      "imputer_median_fill": 2823.88,
+      "scaler_mean": 2875.412757560225,
+      "scaler_scale": 1157.7419279670744,
+      "logreg_coef": 1.192957241234832,
+      "abs_coef_rank": 4,
+      "rf_importance_comparison_only": 0.03941291460071983,
+      "inactive_during_training": false
+    },
+    {
+      "name": "q_stg_lag_3",
+      "group": "discharge_downstream",
+      "description": "Debit Sintang hari t-3 (m3/s)",
+      "imputer_median_fill": 2823.88,
+      "scaler_mean": 2875.3148539210656,
+      "scaler_scale": 1157.7954583692529,
+      "logreg_coef": 0.8219292591427719,
+      "abs_coef_rank": 8,
+      "rf_importance_comparison_only": 0.016913547841377934,
+      "inactive_during_training": false
+    },
+    {
+      "name": "q_stg_lag_7",
+      "group": "discharge_downstream",
+      "description": "Debit Sintang hari t-7 (m3/s)",
+      "imputer_median_fill": 2823.88,
+      "scaler_mean": 2874.9298821117372,
+      "scaler_scale": 1158.068597586418,
+      "logreg_coef": 0.22576222975965293,
+      "abs_coef_rank": 16,
+      "rf_importance_comparison_only": 0.010345040559302344,
+      "inactive_during_training": false
+    },
+    {
+      "name": "q_stg_roll_mean_3",
+      "group": "discharge_downstream",
+      "description": "Rata-rata debit Sintang 3 hari sampai t (m3/s)",
+      "imputer_median_fill": 2831.480000000001,
+      "scaler_mean": 2875.51051768324,
+      "scaler_scale": 1149.8773223351777,
+      "logreg_coef": 1.003846575687302,
+      "abs_coef_rank": 5,
+      "rf_importance_comparison_only": 0.11421113395579019,
+      "inactive_during_training": false
+    },
+    {
+      "name": "q_stg_roll_mean_7",
+      "group": "discharge_downstream",
+      "description": "Rata-rata debit Sintang 7 hari sampai t (m3/s)",
+      "imputer_median_fill": 2849.555714285714,
+      "scaler_mean": 2875.325016475068,
+      "scaler_scale": 1123.515305860009,
+      "logreg_coef": 0.47518459081493747,
+      "abs_coef_rank": 12,
+      "rf_importance_comparison_only": 0.026650101171723027,
+      "inactive_during_training": false
+    },
+    {
+      "name": "q_stg_roll_max_7",
+      "group": "discharge_downstream",
+      "description": "Debit Sintang maksimum 7 hari sampai t (m3/s)",
+      "imputer_median_fill": 3175.87,
+      "scaler_mean": 3206.881071245515,
+      "scaler_scale": 1219.3194213611075,
+      "logreg_coef": -0.3549336046142691,
+      "abs_coef_rank": 14,
+      "rf_importance_comparison_only": 0.06006050705073793,
+      "inactive_during_training": false
+    },
+    {
+      "name": "q_stg_roll_std_7",
+      "group": "discharge_downstream",
+      "description": "Simpangan baku debit Sintang 7 hari sampai t (m3/s)",
+      "imputer_median_fill": 198.17955994754337,
+      "scaler_mean": 244.65230143999545,
+      "scaler_scale": 177.18690663308925,
+      "logreg_coef": 0.29594278238799515,
+      "abs_coef_rank": 15,
+      "rf_importance_comparison_only": 0.01066798587405964,
+      "inactive_during_training": false
+    },
+    {
+      "name": "q_stg_diff_1",
+      "group": "discharge_downstream",
+      "description": "Perubahan debit Sintang 1 hari (t - t-1), m3/s",
+      "imputer_median_fill": -21.9699999999998,
+      "scaler_mean": 0.053454638646847984,
+      "scaler_scale": 170.39674197114272,
+      "logreg_coef": 1.3122329140261992,
+      "abs_coef_rank": 2,
+      "rf_importance_comparison_only": 0.0468107180834066,
+      "inactive_during_training": false
+    },
+    {
+      "name": "q_stg_diff_3",
+      "group": "discharge_downstream",
+      "description": "Perubahan debit Sintang 3 hari (t - t-3), m3/s",
+      "imputer_median_fill": -48.70999999999913,
+      "scaler_mean": 0.27127114300358696,
+      "scaler_scale": 451.4536981229317,
+      "logreg_coef": 0.4453534318880614,
+      "abs_coef_rank": 13,
+      "rf_importance_comparison_only": 0.023100594051545454,
+      "inactive_during_training": false
+    },
+    {
+      "name": "q_kh_lag_0",
+      "group": "discharge_upstream",
+      "description": "Debit Kapuas Hulu (hulu) hari t (m3/s)",
+      "imputer_median_fill": 743.73,
+      "scaler_mean": 743.5707380830344,
+      "scaler_scale": 285.1779190229783,
+      "logreg_coef": 0.9979145492941888,
+      "abs_coef_rank": 6,
+      "rf_importance_comparison_only": 0.11667911195444641,
+      "inactive_during_training": false
+    },
+    {
+      "name": "q_kh_lag_1",
+      "group": "discharge_upstream",
+      "description": "Debit Kapuas Hulu (hulu) hari t-1 (m3/s)",
+      "imputer_median_fill": 743.73,
+      "scaler_mean": 743.6769861609431,
+      "scaler_scale": 285.1438498224766,
+      "logreg_coef": -2.3431697164671443,
+      "abs_coef_rank": 1,
+      "rf_importance_comparison_only": 0.06776279463095226,
+      "inactive_during_training": false
+    },
+    {
+      "name": "q_kh_lag_2",
+      "group": "discharge_upstream",
+      "description": "Debit Kapuas Hulu (hulu) hari t-2 (m3/s)",
+      "imputer_median_fill": 743.73,
+      "scaler_mean": 743.6834546386469,
+      "scaler_scale": 285.1407689559981,
+      "logreg_coef": 0.7202369992992619,
+      "abs_coef_rank": 11,
+      "rf_importance_comparison_only": 0.02640259550260711,
+      "inactive_during_training": false
+    },
+    {
+      "name": "q_kh_lag_3",
+      "group": "discharge_upstream",
+      "description": "Debit Kapuas Hulu (hulu) hari t-3 (m3/s)",
+      "imputer_median_fill": 743.73,
+      "scaler_mean": 743.6604869297795,
+      "scaler_scale": 285.1532317348967,
+      "logreg_coef": 1.2948915865816248,
+      "abs_coef_rank": 3,
+      "rf_importance_comparison_only": 0.009113093257729538,
+      "inactive_during_training": false
+    },
+    {
+      "name": "q_kh_roll_mean_7",
+      "group": "discharge_upstream",
+      "description": "Rata-rata debit Kapuas Hulu 7 hari sampai t (m3/s)",
+      "imputer_median_fill": 752.5614285714286,
+      "scaler_mean": 743.6601003148569,
+      "scaler_scale": 273.15760567048187,
+      "logreg_coef": -0.14242031223280704,
+      "abs_coef_rank": 17,
+      "rf_importance_comparison_only": 0.021799955287170863,
+      "inactive_during_training": false
+    },
+    {
+      "name": "q_kh_diff_2",
+      "group": "discharge_upstream",
+      "description": "Perubahan debit Kapuas Hulu 2 hari (t - t-2), m3/s",
+      "imputer_median_fill": -18.08000000000004,
+      "scaler_mean": -0.11271655561250636,
+      "scaler_scale": 101.57832434799319,
+      "logreg_coef": 0.7798343123710274,
+      "abs_coef_rank": 10,
+      "rf_importance_comparison_only": 0.03799807382829344,
+      "inactive_during_training": false
+    },
+    {
+      "name": "doy_sin",
+      "group": "seasonality",
+      "description": "sin(2*pi*hari_dalam_tahun/365.25)",
+      "imputer_median_fill": 0.10303137904317879,
+      "scaler_mean": 0.04893957440733705,
+      "scaler_scale": 0.7119911524842053,
+      "logreg_coef": -0.10401709539179248,
+      "abs_coef_rank": 19,
+      "rf_importance_comparison_only": 0.01612742406844581,
+      "inactive_during_training": false
+    },
+    {
+      "name": "doy_cos",
+      "group": "seasonality",
+      "description": "cos(2*pi*hari_dalam_tahun/365.25)",
+      "imputer_median_fill": 0.03547255575312556,
+      "scaler_mean": 0.018663051524598694,
+      "scaler_scale": 0.7002322524340278,
+      "logreg_coef": 0.10895887639679641,
+      "abs_coef_rank": 18,
+      "rf_importance_comparison_only": 0.01154800233153261,
+      "inactive_during_training": false
+    }
+  ],
+  "tiering": {
+    "decision_threshold_p_star": 0.09090909090909091,
+    "thresholds_m3s": {
+      "P75_waspada": 3621.43,
+      "P90_siaga": 4344.1,
+      "P95_awas": 4725.07
+    },
+    "tier_rank": {
+      "NORMAL": 0,
+      "WASPADA": 1,
+      "SIAGA": 2,
+      "AWAS": 3
+    },
+    "tier_severity": {
+      "0": "NORMAL",
+      "1": "WASPADA",
+      "2": "SIAGA",
+      "3": "AWAS"
+    },
+    "rules_text": [
+      "NORMAL  : P < p*",
+      "WASPADA : P >= p* DAN guardrail fisik BELUM terpenuhi (peringatan internal, belum evakuasi)",
+      "SIAGA   : P >= p* DAN guardrail fisik terpenuhi, yaitu forecast_max_3d_m3s >= P90 ATAU critical_trend",
+      "AWAS    : SIAGA DAN forecast_max_3d_m3s >= P95",
+      "Catatan: jika forecast tidak tersedia (null) tetapi critical_trend true -> SIAGA."
+    ],
+    "critical_trend": {
+      "definition": "Debit sedang naik dan proyeksi linear 3 hari mencapai P90.",
+      "formula": "diff_1_m3s > 0 AND (current_q_m3s + horizon_days * diff_1_m3s) >= P90_m3s",
+      "horizon_days": 3
+    },
+    "pseudocode": "def classify_tier(P, p_star, forecast_max_3d_m3s, P90, P95, critical_trend=False):\n    if P is None or P < p_star:\n        return 'NORMAL'\n    guardrail = (forecast_max_3d_m3s is not None and forecast_max_3d_m3s >= P90) or critical_trend\n    if not guardrail:\n        return 'WASPADA'\n    if forecast_max_3d_m3s is not None and forecast_max_3d_m3s >= P95:\n        return 'AWAS'\n    return 'SIAGA'\n",
+    "examples": [
+      {
+        "probability": 0.05,
+        "forecast_max_3d_m3s": 4257.22,
+        "critical_trend": false,
+        "expected_tier": "NORMAL",
+        "computed_tier": "NORMAL",
+        "matches": true
+      },
+      {
+        "probability": 0.2,
+        "forecast_max_3d_m3s": 4126.9,
+        "critical_trend": false,
+        "expected_tier": "WASPADA",
+        "computed_tier": "WASPADA",
+        "matches": true
+      },
+      {
+        "probability": 0.2,
+        "forecast_max_3d_m3s": 4387.54,
+        "critical_trend": false,
+        "expected_tier": "SIAGA",
+        "computed_tier": "SIAGA",
+        "matches": true
+      },
+      {
+        "probability": 0.2,
+        "forecast_max_3d_m3s": 4725.07,
+        "critical_trend": false,
+        "expected_tier": "AWAS",
+        "computed_tier": "AWAS",
+        "matches": true
+      },
+      {
+        "probability": 0.2,
+        "forecast_max_3d_m3s": 4126.9,
+        "critical_trend": true,
+        "expected_tier": "SIAGA",
+        "computed_tier": "SIAGA",
+        "matches": true
+      },
+      {
+        "probability": 0.2,
+        "forecast_max_3d_m3s": null,
+        "critical_trend": false,
+        "expected_tier": "WASPADA",
+        "computed_tier": "WASPADA",
+        "matches": true
+      },
+      {
+        "probability": 0.2,
+        "forecast_max_3d_m3s": null,
+        "critical_trend": true,
+        "expected_tier": "SIAGA",
+        "computed_tier": "SIAGA",
+        "matches": true
+      }
+    ],
+    "source_file": "src/tiering.py",
+    "source_code": "\"\"\"\nAturan tiga tingkat peringatan (R1/R2) berbasis probabilitas terkalibrasi + guardrail fisik.\n\nDefinisi resmi kelompok (satuan debit m3/s):\n- NORMAL  : P_kalibrasi < p*\n- WASPADA : P_kalibrasi >= p* tetapi prakiraan debit maksimum 3 hari belum mencapai P90\n            (peringatan internal, belum memicu evakuasi)\n- SIAGA   : P_kalibrasi >= p* DAN guardrail fisik terpenuhi\n            (prakiraan debit 3 hari >= P90 ATAU tren debit kritis)\n- AWAS    : SIAGA DAN prakiraan debit 3 hari >= P95\n\np* diturunkan dari rasio biaya: p* = cFP / (cFP + cFN).\nDengan cFP=1 dan cFN=10 -> p* ~= 0,0909.\n\"\"\"\nfrom __future__ import annotations\n\nTIER_RANK = {\"NORMAL\": 0, \"WASPADA\": 1, \"SIAGA\": 2, \"AWAS\": 3}\nTIER_SEVERITY = {0: \"NORMAL\", 1: \"WASPADA\", 2: \"SIAGA\", 3: \"AWAS\"}\n\n\ndef is_critical_trend(\n    current_discharge_m3s: float,\n    discharge_diff_1_m3s: float,\n    p90_m3s: float,\n    horizon_days: int = 3,\n) -> bool:\n    \"\"\"\n    Guardrail alternatif: debit sedang naik dan proyeksi linear 3 hari mencapai P90.\n\n    Proyeksi = q(t) + horizon x (q(t) - q(t-1)), hanya jika tren positif.\n    \"\"\"\n    if discharge_diff_1_m3s <= 0:\n        return False\n    projected_3d = current_discharge_m3s + horizon_days * discharge_diff_1_m3s\n    return bool(projected_3d >= p90_m3s)\n\n\ndef classify_tier(\n    probability: float,\n    p_star: float,\n    forecast_max_3d_m3s: float | None,\n    p90_m3s: float,\n    p95_m3s: float,\n    critical_trend: bool = False,\n) -> str:\n    \"\"\"Mengembalikan NORMAL / WASPADA / SIAGA / AWAS sesuai aturan di atas.\"\"\"\n    if probability is None or probability < p_star:\n        return \"NORMAL\"\n\n    forecast_meets_p90 = forecast_max_3d_m3s is not None and forecast_max_3d_m3s >= p90_m3s\n    guardrail = forecast_meets_p90 or bool(critical_trend)\n    if not guardrail:\n        return \"WASPADA\"\n\n    if forecast_max_3d_m3s is not None and forecast_max_3d_m3s >= p95_m3s:\n        return \"AWAS\"\n    return \"SIAGA\"\n"
+  },
+  "golden_test_vector": {
+    "description": "Satu baris fitur nyata. Probabilitas dihitung dua cara: (a) pipeline scikit-learn asli, (b) manual dari JSON ini. Keduanya harus sama (max_abs_diff ~ 0). Gunakan vektor ini untuk memverifikasi reimplementasi Anda.",
+    "selection_reason": "Dipilih otomatis: probabilitas pertengahan (0,2-0,8), paling dekat 0,5. Sigmoid tidak jenuh sehingga paling sensitif menguji koefisien, dan guardrail fisik ikut teruji.",
+    "reference_date": "2020-03-19",
+    "feature_order": [
+      "q_stg_lag_0",
+      "q_stg_lag_1",
+      "q_stg_lag_2",
+      "q_stg_lag_3",
+      "q_stg_lag_7",
+      "q_stg_roll_mean_3",
+      "q_stg_roll_mean_7",
+      "q_stg_roll_max_7",
+      "q_stg_roll_std_7",
+      "q_stg_diff_1",
+      "q_stg_diff_3",
+      "q_kh_lag_0",
+      "q_kh_lag_1",
+      "q_kh_lag_2",
+      "q_kh_lag_3",
+      "q_kh_roll_mean_7",
+      "q_kh_diff_2",
+      "doy_sin",
+      "doy_cos"
+    ],
+    "raw_feature_values": [
+      4225.69,
+      4016.91,
+      3836.07,
+      3740.11,
+      3766.04,
+      4026.223333333334,
+      3778.924285714286,
+      4225.69,
+      267.3972065958382,
+      208.77999999999975,
+      485.5799999999995,
+      817.47,
+      815.58,
+      821.24,
+      809.96,
+      812.0328571428572,
+      -3.769999999999982,
+      0.9776530844816641,
+      0.2102247521189836
+    ],
+    "imputed_values": [
+      4225.69,
+      4016.91,
+      3836.07,
+      3740.11,
+      3766.04,
+      4026.223333333334,
+      3778.924285714286,
+      4225.69,
+      267.3972065958382,
+      208.77999999999975,
+      485.5799999999995,
+      817.47,
+      815.58,
+      821.24,
+      809.96,
+      812.0328571428572,
+      -3.769999999999982,
+      0.9776530844816641,
+      0.2102247521189836
+    ],
+    "standardized_values": [
+      1.1662454701456522,
+      0.9859194605399484,
+      0.8297680331286194,
+      0.746932577622124,
+      0.7694795625625845,
+      1.0007265934362628,
+      0.8042607559738996,
+      0.835555401567543,
+      0.12836673763339576,
+      1.2249444616535066,
+      1.074991147209177,
+      0.25913388445411584,
+      0.25216400032412395,
+      0.2719938844428147,
+      0.23250486297086176,
+      0.2503051550044717,
+      -0.036004565618331444,
+      1.304389116120273,
+      0.273568805105036
+    ],
+    "linear_z": 0.0018909580184320873,
+    "probability_pipeline": 0.5004727393637428,
+    "probability_manual_from_json": 0.5004727393637426,
+    "max_abs_diff": 2.220446049250313e-16,
+    "decision_threshold": 0.09090909090909091,
+    "predicted_alert": true,
+    "guardrail_inputs": {
+      "current_discharge_m3s": 4225.69,
+      "discharge_diff_1_m3s": 208.77999999999975,
+      "forecast_max_3d_m3s": 4225.69,
+      "forecast_source": "persistence_q_t",
+      "critical_trend": true,
+      "critical_trend_formula": "diff_1 > 0 AND (current_q + horizon_days * diff_1) >= P90"
+    },
+    "alert_tier": "SIAGA",
+    "reproduction_steps": [
+      "x_i = raw_feature_values[i]; jika null -> imputer_median_fill",
+      "z_i = (x_i - scaler_mean[i]) / scaler_scale[i]",
+      "linear_z = logreg_intercept + sum(coef_i * z_i)",
+      "probability = 1 / (1 + exp(-linear_z))",
+      "predicted_alert = probability >= decision_threshold (p*)",
+      "alert_tier = terapkan aturan tiering pada probability + guardrail_inputs"
+    ],
+    "recent_raw_inputs": [
+      {
+        "date": "2026-11-16",
+        "q_stg_m3s": 2909.72,
+        "q_kh_m3s": 777.04
+      },
+      {
+        "date": "2026-11-17",
+        "q_stg_m3s": 3161.28,
+        "q_kh_m3s": 863.97
+      },
+      {
+        "date": "2026-11-18",
+        "q_stg_m3s": 3555.31,
+        "q_kh_m3s": 906.82
+      },
+      {
+        "date": "2026-11-19",
+        "q_stg_m3s": 3880.5,
+        "q_kh_m3s": 900.57
+      },
+      {
+        "date": "2026-11-20",
+        "q_stg_m3s": 4082.19,
+        "q_kh_m3s": 896.43
+      },
+      {
+        "date": "2026-11-21",
+        "q_stg_m3s": 4035.45,
+        "q_kh_m3s": 976.24
+      },
+      {
+        "date": "2026-11-22",
+        "q_stg_m3s": 3970.92,
+        "q_kh_m3s": 1017.59
+      },
+      {
+        "date": "2026-11-23",
+        "q_stg_m3s": 3970.92,
+        "q_kh_m3s": 996.7
+      },
+      {
+        "date": "2026-11-24",
+        "q_stg_m3s": 4284.49,
+        "q_kh_m3s": 956.19
+      },
+      {
+        "date": "2026-11-25",
+        "q_stg_m3s": 4158.11,
+        "q_kh_m3s": 908.91
+      },
+      {
+        "date": "2026-11-26",
+        "q_stg_m3s": 4119.98,
+        "q_kh_m3s": 965.05
+      },
+      {
+        "date": "2026-11-27",
+        "q_stg_m3s": 4110.5,
+        "q_kh_m3s": 951.8
+      },
+      {
+        "date": "2026-11-28",
+        "q_stg_m3s": 4119.98,
+        "q_kh_m3s": 949.6
+      },
+      {
+        "date": "2026-11-29",
+        "q_stg_m3s": 3961.78,
+        "q_kh_m3s": 902.65
+      },
+      {
+        "date": "2026-11-30",
+        "q_stg_m3s": 4139.0,
+        "q_kh_m3s": 973.99
+      },
+      {
+        "date": "2026-12-01",
+        "q_stg_m3s": 3952.67,
+        "q_kh_m3s": 1038.92
+      },
+      {
+        "date": "2026-12-02",
+        "q_stg_m3s": 3980.07,
+        "q_kh_m3s": 1085.43
+      },
+      {
+        "date": "2026-12-03",
+        "q_stg_m3s": 3998.45,
+        "q_kh_m3s": 1080.43
+      },
+      {
+        "date": "2026-12-04",
+        "q_stg_m3s": 4091.61,
+        "q_kh_m3s": 1179.32
+      },
+      {
+        "date": "2026-12-05",
+        "q_stg_m3s": 4101.04,
+        "q_kh_m3s": 1165.81
+      },
+      {
+        "date": "2026-12-06",
+        "q_stg_m3s": 4082.19,
+        "q_kh_m3s": 1149.8
+      }
+    ]
+  },
+  "latest_operational_snapshot": {
+    "note": "Inferensi pada data terbaru. Bukan golden vector; saat kemarau probabilitas bisa praktis 0 sehingga tidak sensitif untuk verifikasi.",
+    "reference_date": "2026-12-06",
+    "feature_order": [
+      "q_stg_lag_0",
+      "q_stg_lag_1",
+      "q_stg_lag_2",
+      "q_stg_lag_3",
+      "q_stg_lag_7",
+      "q_stg_roll_mean_3",
+      "q_stg_roll_mean_7",
+      "q_stg_roll_max_7",
+      "q_stg_roll_std_7",
+      "q_stg_diff_1",
+      "q_stg_diff_3",
+      "q_kh_lag_0",
+      "q_kh_lag_1",
+      "q_kh_lag_2",
+      "q_kh_lag_3",
+      "q_kh_roll_mean_7",
+      "q_kh_diff_2",
+      "doy_sin",
+      "doy_cos"
+    ],
+    "raw_feature_values": [
+      4082.19,
+      4101.04,
+      4091.61,
+      3998.45,
+      3961.78,
+      4091.613333333335,
+      4049.29,
+      4139.0,
+      71.07610639309351,
+      -18.84999999999991,
+      83.74000000000024,
+      1149.8,
+      1165.81,
+      1179.32,
+      1080.43,
+      1096.2428571428572,
+      -29.519999999999982,
+      -0.42083100859565564,
+      0.9071390534005044
+    ],
+    "imputed_values": [
+      4082.19,
+      4101.04,
+      4091.61,
+      3998.45,
+      3961.78,
+      4091.613333333335,
+      4049.29,
+      4139.0,
+      71.07610639309351,
+      -18.84999999999991,
+      83.74000000000024,
+      1149.8,
+      1165.81,
+      1179.32,
+      1080.43,
+      1096.2428571428572,
+      -29.519999999999982,
+      -0.42083100859565564,
+      0.9071390534005044
+    ],
+    "standardized_values": [
+      1.0422874339731818,
+      1.0585907867227997,
+      1.0504907985628062,
+      0.9700635271629606,
+      0.9385023651909873,
+      1.0575935293518324,
+      1.0449034182282952,
+      0.7644583629398561,
+      -0.9796220180441199,
+      -0.11093788777867668,
+      0.18488879192715785,
+      1.4244765629425662,
+      1.480421247387472,
+      1.527794664215761,
+      1.1810124367915664,
+      1.2907667570249952,
+      -0.28950352974560023,
+      -0.6597983435101941,
+      1.2688304470231657
+    ],
+    "linear_z": -1.47450655019151,
+    "probability_pipeline": 0.1862586067035888,
+    "probability_manual_from_json": 0.1862586067035888,
+    "max_abs_diff": 0.0,
+    "decision_threshold": 0.09090909090909091,
+    "predicted_alert": true,
+    "guardrail_inputs": {
+      "current_discharge_m3s": 4082.19,
+      "discharge_diff_1_m3s": -18.84999999999991,
+      "forecast_max_3d_m3s": 4091.61,
+      "forecast_source": "forecast_glofas_h1_h3 (Open-Meteo Flood, cache)",
+      "critical_trend": false,
+      "critical_trend_formula": "diff_1 > 0 AND (current_q + horizon_days * diff_1) >= P90"
+    },
+    "alert_tier": "WASPADA",
+    "reproduction_steps": [
+      "x_i = raw_feature_values[i]; jika null -> imputer_median_fill",
+      "z_i = (x_i - scaler_mean[i]) / scaler_scale[i]",
+      "linear_z = logreg_intercept + sum(coef_i * z_i)",
+      "probability = 1 / (1 + exp(-linear_z))",
+      "predicted_alert = probability >= decision_threshold (p*)",
+      "alert_tier = terapkan aturan tiering pada probability + guardrail_inputs"
+    ]
+  },
+  "caveats_for_ai": [
+    "Model produksi = Logistic Regression, bukan Random Forest.",
+    "Probabilitas disebut 'calibrated_probability' di database, tetapi tidak selalu memakai kalibrator tambahan; lihat model_card.calibration.",
+    "Pelatihan dan inferensi model hanya memakai debit GloFAS; tidak ada fitur hujan ERA5/BMKG.",
+    "Guardrail tier di deployment memakai prakiraan GloFAS H+1..H+3 dari cache bila tersedia, dengan fallback persistensi q(t).",
+    "p* = 0.0909 berasal dari rasio biaya cFP=1:cFN=10 (kebijakan kelompok).",
+    "Target adalah debit GloFAS ±5 km (proksi model hidrologi global), bukan pengukuran AWLR lokal dan bukan luas genangan.",
+    "Backtest memakai persistensi karena tidak ada arsip prakiraan GloFAS historis; hasil backtest bersifat konservatif.",
+    "Jumlah event debit ekstrem di holdout terbatas; metrik level-hari lebih stabil daripada level-event."
+  ],
+  "model_card": {
+    "model_version": "kapuas-flood-v4.0.0+20261208114734",
+    "generated_at_utc": "2026-12-08T11:47:34.513791+00:00",
+    "seed": 42,
+    "horizon_days": 3,
+    "target_station": "GLOFAS-STG",
+    "target_definition": "Biner: debit maksimum GloFAS Sintang (m3/s) melewati P90 historis data latih pada salah satu hari t+1..t+3.",
+    "training_data_scope": "Model hanya dilatih dari debit sungai Open-Meteo Flood (GloFAS v4, ±5 km). Curah hujan ERA5/BMKG tidak dipakai sebagai fitur. PetaBencana.id dan OpenStreetMap/Nominatim hanya dipakai pada lapisan spasial dashboard (R4).",
+    "data_sources": [
+      {
+        "name": "Open-Meteo Flood API (GloFAS v4, resolusi ±5 km)",
+        "role": "Debit sungai harian Sungai Kapuas Sintang (hilir, GLOFAS-STG) dan Kapuas Hulu (hulu, GLOFAS-KH), m3/s. Satu-satunya sumber fitur & target model."
+      },
+      {
+        "name": "PetaBencana.id",
+        "role": "Laporan genangan real-time untuk lapisan spasial dashboard (R4, CC BY-NC 4.0); tidak dipakai melatih model."
+      },
+      {
+        "name": "OpenStreetMap / Nominatim",
+        "role": "Batas kabupaten & fasilitas kritis untuk dashboard (R4, ODbL 1.0); tidak dipakai melatih model."
+      }
+    ],
+    "data_summary": {
+      "total_rows": 3252,
+      "fit_rows": 1951,
+      "validation_rows": 485,
+      "gap_rows": 3,
+      "test_rows": 810,
+      "fit_period": "2018-01-08 s/d 2023-05-12",
+      "validation_period": "2023-05-16 s/d 2024-09-11",
+      "test_period": "2024-09-15 s/d 2026-12-03",
+      "fit_positive_rate_pct": 12.66,
+      "validation_positive_rate_pct": 29.28,
+      "test_positive_rate_pct": 11.85,
+      "data_source": "Open-Meteo Flood API (GloFAS v4, resolusi ±5 km)",
+      "target_definition": "max(q_stg(t+1..t+3)) > P90 data latih (m3/s)"
+    },
+    "source_coverage": {
+      "open_meteo_flood_glofas": {
+        "file": "data/real_glofas_kapuas.csv",
+        "source": "Open-Meteo Flood API (GloFAS v4, resolusi ±5 km)",
+        "start_date": "2018-01-01",
+        "end_date": "2026-12-06",
+        "rows": 3262,
+        "stations": [
+          "GLOFAS-STG (Sungai Kapuas - Sintang, hilir)",
+          "GLOFAS-KH (Sungai Kapuas - Kapuas Hulu, hulu)"
+        ],
+        "notes": "Hanya debit GloFAS; curah hujan ERA5/BMKG tidak dipakai sebagai fitur model."
+      }
+    },
+    "feature_availability": {
+      "q_stg_lag_0": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "q_stg_lag_1": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "q_stg_lag_2": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "q_stg_lag_3": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "q_stg_lag_7": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "q_stg_roll_mean_3": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "q_stg_roll_mean_7": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "q_stg_roll_max_7": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "q_stg_roll_std_7": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "q_stg_diff_1": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "q_stg_diff_3": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "q_kh_lag_0": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "q_kh_lag_1": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "q_kh_lag_2": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "q_kh_lag_3": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "q_kh_roll_mean_7": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "q_kh_diff_2": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "doy_sin": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      },
+      "doy_cos": {
+        "non_null_fit": 1951,
+        "non_null_total": 3252
+      }
+    },
+    "thresholds_m3s": {
+      "waspada_p75": 3621.43,
+      "siaga_p90_target": 4344.1,
+      "awas_p95": 4725.07
+    },
+    "cost_assumptions": {
+      "cFP": 1,
+      "cFN": 10,
+      "p_star": 0.0909,
+      "rationale": "Alarm palsu (FP) menimbulkan biaya kesiapsiagaan logistik dan verifikasi lapangan (cFP=1), sedangkan kejadian banjir terlewat (FN) berisiko korban jiwa, kerusakan aset, dan terlambatnya evakuasi warga di bantaran Sungai Kapuas (cFN=10)."
+    },
+    "calibration": {
+      "selected_logistic_regression": "uncalibrated",
+      "selected_random_forest": "uncalibrated",
+      "logistic_regression_candidates": [
+        {
+          "method": "uncalibrated",
+          "brier": 0.0295,
+          "log_loss": 0.1021,
+          "ece": 0.0266
+        },
+        {
+          "method": "sigmoid",
+          "brier": 0.0518,
+          "log_loss": 0.1742,
+          "ece": 0.0827
+        },
+        {
+          "method": "isotonic",
+          "brier": 0.0458,
+          "log_loss": 0.1605,
+          "ece": 0.0649
+        }
+      ],
+      "random_forest_candidates": [
+        {
+          "method": "uncalibrated",
+          "brier": 0.0385,
+          "log_loss": 0.1412,
+          "ece": 0.0434
+        },
+        {
+          "method": "sigmoid",
+          "brier": 0.0445,
+          "log_loss": 0.1735,
+          "ece": 0.0441
+        },
+        {
+          "method": "isotonic",
+          "brier": 0.04,
+          "log_loss": 0.1624,
+          "ece": 0.0388
+        }
+      ],
+      "rationale": "Kalibrator dipilih dari validation set. Aturan parsimoni: model tanpa kalibrasi dipertahankan kecuali kandidat terkalibrasi menurunkan Brier minimal 0,002 tanpa memperburuk log-loss. Metode terpilih: uncalibrated. Regresi logistik tanpa class_weight sudah terkalibrasi secara empiris (ECE validation=0.0266, Brier=0.0295, log-loss=0.1021). Platt dan isotonic diuji pada validation yang sama; perbaikan Brier tidak material atau log-loss memburuk, sehingga kalibrator tambahan tidak diterapkan. Probabilitas tetap disebut P_kalibrasi karena telah diuji reliabilitasnya, bukan diasumsikan.",
+      "validation_reliability": {
+        "logistic_regression": {
+          "ece": 0.0266,
+          "n_bins": 10,
+          "bins": [
+            {
+              "bin": "0.0-0.1",
+              "count": 315,
+              "mean_probability": 0.0044,
+              "observed_frequency": 0.0063,
+              "abs_gap": 0.002
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 10,
+              "mean_probability": 0.1245,
+              "observed_frequency": 0.2,
+              "abs_gap": 0.0755
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 6,
+              "mean_probability": 0.2591,
+              "observed_frequency": 0.0,
+              "abs_gap": 0.2591
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 7,
+              "mean_probability": 0.3582,
+              "observed_frequency": 0.1429,
+              "abs_gap": 0.2153
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 9,
+              "mean_probability": 0.4496,
+              "observed_frequency": 0.6667,
+              "abs_gap": 0.217
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 6,
+              "mean_probability": 0.548,
+              "observed_frequency": 0.8333,
+              "abs_gap": 0.2854
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 7,
+              "mean_probability": 0.6495,
+              "observed_frequency": 0.7143,
+              "abs_gap": 0.0647
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 17,
+              "mean_probability": 0.7502,
+              "observed_frequency": 0.8235,
+              "abs_gap": 0.0733
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 15,
+              "mean_probability": 0.8455,
+              "observed_frequency": 1.0,
+              "abs_gap": 0.1545
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 93,
+              "mean_probability": 0.9806,
+              "observed_frequency": 0.9892,
+              "abs_gap": 0.0086
+            }
+          ]
+        },
+        "random_forest": {
+          "ece": 0.0434,
+          "n_bins": 10,
+          "bins": [
+            {
+              "bin": "0.0-0.1",
+              "count": 320,
+              "mean_probability": 0.0061,
+              "observed_frequency": 0.0156,
+              "abs_gap": 0.0095
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 7,
+              "mean_probability": 0.136,
+              "observed_frequency": 0.4286,
+              "abs_gap": 0.2926
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 5,
+              "mean_probability": 0.2524,
+              "observed_frequency": 0.4,
+              "abs_gap": 0.1476
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 7,
+              "mean_probability": 0.3378,
+              "observed_frequency": 0.1429,
+              "abs_gap": 0.1949
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 8,
+              "mean_probability": 0.4441,
+              "observed_frequency": 0.5,
+              "abs_gap": 0.0559
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 7,
+              "mean_probability": 0.5409,
+              "observed_frequency": 0.1429,
+              "abs_gap": 0.3981
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 2,
+              "mean_probability": 0.6342,
+              "observed_frequency": 0.5,
+              "abs_gap": 0.1342
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 23,
+              "mean_probability": 0.7574,
+              "observed_frequency": 0.913,
+              "abs_gap": 0.1557
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 38,
+              "mean_probability": 0.8586,
+              "observed_frequency": 0.9474,
+              "abs_gap": 0.0888
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 68,
+              "mean_probability": 0.9502,
+              "observed_frequency": 1.0,
+              "abs_gap": 0.0498
+            }
+          ]
+        }
+      },
+      "test_reliability": {
+        "logistic_regression": {
+          "ece": 0.0178,
+          "n_bins": 10,
+          "bins": [
+            {
+              "bin": "0.0-0.1",
+              "count": 653,
+              "mean_probability": 0.0053,
+              "observed_frequency": 0.0077,
+              "abs_gap": 0.0023
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 31,
+              "mean_probability": 0.1369,
+              "observed_frequency": 0.0968,
+              "abs_gap": 0.0401
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 15,
+              "mean_probability": 0.2529,
+              "observed_frequency": 0.1333,
+              "abs_gap": 0.1196
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 16,
+              "mean_probability": 0.3483,
+              "observed_frequency": 0.1875,
+              "abs_gap": 0.1608
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 10,
+              "mean_probability": 0.4482,
+              "observed_frequency": 0.3,
+              "abs_gap": 0.1482
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 3,
+              "mean_probability": 0.5372,
+              "observed_frequency": 1.0,
+              "abs_gap": 0.4628
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 10,
+              "mean_probability": 0.6544,
+              "observed_frequency": 0.8,
+              "abs_gap": 0.1456
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 11,
+              "mean_probability": 0.7403,
+              "observed_frequency": 0.7273,
+              "abs_gap": 0.013
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 10,
+              "mean_probability": 0.8421,
+              "observed_frequency": 1.0,
+              "abs_gap": 0.1579
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 51,
+              "mean_probability": 0.976,
+              "observed_frequency": 1.0,
+              "abs_gap": 0.024
+            }
+          ]
+        },
+        "random_forest": {
+          "ece": 0.0251,
+          "n_bins": 10,
+          "bins": [
+            {
+              "bin": "0.0-0.1",
+              "count": 632,
+              "mean_probability": 0.0089,
+              "observed_frequency": 0.0095,
+              "abs_gap": 0.0006
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 32,
+              "mean_probability": 0.1359,
+              "observed_frequency": 0.0312,
+              "abs_gap": 0.1046
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 30,
+              "mean_probability": 0.2473,
+              "observed_frequency": 0.0667,
+              "abs_gap": 0.1806
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 16,
+              "mean_probability": 0.351,
+              "observed_frequency": 0.25,
+              "abs_gap": 0.101
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 13,
+              "mean_probability": 0.4577,
+              "observed_frequency": 0.3077,
+              "abs_gap": 0.15
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 17,
+              "mean_probability": 0.5562,
+              "observed_frequency": 0.6471,
+              "abs_gap": 0.0908
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 6,
+              "mean_probability": 0.6528,
+              "observed_frequency": 0.8333,
+              "abs_gap": 0.1805
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 9,
+              "mean_probability": 0.7666,
+              "observed_frequency": 1.0,
+              "abs_gap": 0.2334
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 18,
+              "mean_probability": 0.8473,
+              "observed_frequency": 0.9444,
+              "abs_gap": 0.0971
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 37,
+              "mean_probability": 0.9691,
+              "observed_frequency": 1.0,
+              "abs_gap": 0.0309
+            }
+          ]
+        }
+      },
+      "test_candidates": {
+        "logistic_regression": [
+          {
+            "method": "uncalibrated",
+            "brier": 0.024,
+            "log_loss": 0.0832,
+            "ece": 0.0178
+          },
+          {
+            "method": "sigmoid",
+            "brier": 0.0316,
+            "log_loss": 0.114,
+            "ece": 0.0393
+          },
+          {
+            "method": "isotonic",
+            "brier": 0.0284,
+            "log_loss": 0.1034,
+            "ece": 0.0321
+          }
+        ],
+        "random_forest": [
+          {
+            "method": "uncalibrated",
+            "brier": 0.0278,
+            "log_loss": 0.1019,
+            "ece": 0.0251
+          },
+          {
+            "method": "sigmoid",
+            "brier": 0.0262,
+            "log_loss": 0.1081,
+            "ece": 0.0295
+          },
+          {
+            "method": "isotonic",
+            "brier": 0.0271,
+            "log_loss": 0.1118,
+            "ece": 0.0209
+          }
+        ]
+      },
+      "selection_protocol": "Kandidat diuji di validation. Model tanpa kalibrasi dipertahankan kecuali kalibrator menurunkan Brier >= 0,002 tanpa memperburuk log-loss. Metrik test untuk semua kandidat hanya bukti generalisasi, bukan dasar pemilihan.",
+      "note": "Dipilih dari validation set; test tidak dipakai memilih kalibrator. ECE membantu memeriksa apakah probabilitas dapat ditafsirkan sebagai peluang kejadian; p* = cFP/(cFP+cFN) hanya bermakna jika probabilitas terkalibrasi."
+    },
+    "selected_model": {
+      "name": "Logistic Regression",
+      "calibration": "uncalibrated",
+      "threshold_used": 0.0909,
+      "validation_optimal_threshold": 0.07,
+      "roc_auc_test": 0.9882,
+      "brier_test": 0.024,
+      "log_loss_test": 0.0832,
+      "TP": 92,
+      "FP": 70,
+      "FN": 4,
+      "TN": 644,
+      "precision": 0.5679,
+      "recall": 0.9583,
+      "f1": 0.7132,
+      "accuracy": 0.9086,
+      "total_cost": 110
+    },
+    "comparison_model": {
+      "name": "Random Forest",
+      "calibration": "uncalibrated",
+      "threshold_used": 0.04,
+      "roc_auc_test": 0.9826,
+      "brier_test": 0.0278,
+      "log_loss_test": 0.1019,
+      "TP": 94,
+      "FP": 136,
+      "FN": 2,
+      "TN": 578,
+      "precision": 0.4087,
+      "recall": 0.9792,
+      "f1": 0.5767,
+      "accuracy": 0.8296,
+      "total_cost": 156
+    },
+    "baseline": {
+      "name": "Baseline Persistensi (Debit(t) > P90)",
+      "TP": 69,
+      "FP": 9,
+      "FN": 27,
+      "TN": 705,
+      "precision": 0.8846,
+      "recall": 0.7188,
+      "f1": 0.7931,
+      "accuracy": 0.9556,
+      "total_cost": 279
+    },
+    "b1_table": [
+      {
+        "model": "Logistic Regression",
+        "threshold": "0.50",
+        "TP": 80,
+        "FP": 5,
+        "FN": 16,
+        "TN": 709,
+        "precision": 0.9412,
+        "recall": 0.8333,
+        "f1": 0.884,
+        "accuracy": 0.9741,
+        "total_cost": 165
+      },
+      {
+        "model": "Logistic Regression",
+        "threshold": "0.30",
+        "TP": 86,
+        "FP": 25,
+        "FN": 10,
+        "TN": 689,
+        "precision": 0.7748,
+        "recall": 0.8958,
+        "f1": 0.8309,
+        "accuracy": 0.9568,
+        "total_cost": 125
+      },
+      {
+        "model": "Logistic Regression",
+        "threshold": "0.10",
+        "TP": 91,
+        "FP": 66,
+        "FN": 5,
+        "TN": 648,
+        "precision": 0.5796,
+        "recall": 0.9479,
+        "f1": 0.7194,
+        "accuracy": 0.9123,
+        "total_cost": 116
+      },
+      {
+        "model": "Logistic Regression",
+        "threshold": "0.091 (p*)",
+        "TP": 92,
+        "FP": 70,
+        "FN": 4,
+        "TN": 644,
+        "precision": 0.5679,
+        "recall": 0.9583,
+        "f1": 0.7132,
+        "accuracy": 0.9086,
+        "total_cost": 110
+      },
+      {
+        "model": "Baseline Persistensi",
+        "threshold": "Debit(t) > P90",
+        "TP": 69,
+        "FP": 9,
+        "FN": 27,
+        "TN": 705,
+        "precision": 0.8846,
+        "recall": 0.7188,
+        "f1": 0.7931,
+        "accuracy": 0.9556,
+        "total_cost": 279
+      }
+    ],
+    "comparison_table": [
+      {
+        "model": "Baseline Persistensi",
+        "threshold": "Debit(t) > P90",
+        "TP": 69,
+        "FP": 9,
+        "FN": 27,
+        "TN": 705,
+        "precision": 0.8846,
+        "recall": 0.7188,
+        "f1": 0.7931,
+        "accuracy": 0.9556,
+        "total_cost": 279
+      },
+      {
+        "model": "Logistic Regression",
+        "threshold": "0.50",
+        "TP": 80,
+        "FP": 5,
+        "FN": 16,
+        "TN": 709,
+        "precision": 0.9412,
+        "recall": 0.8333,
+        "f1": 0.884,
+        "accuracy": 0.9741,
+        "total_cost": 165
+      },
+      {
+        "model": "Logistic Regression",
+        "threshold": "0.30",
+        "TP": 86,
+        "FP": 25,
+        "FN": 10,
+        "TN": 689,
+        "precision": 0.7748,
+        "recall": 0.8958,
+        "f1": 0.8309,
+        "accuracy": 0.9568,
+        "total_cost": 125
+      },
+      {
+        "model": "Logistic Regression",
+        "threshold": "0.10",
+        "TP": 91,
+        "FP": 66,
+        "FN": 5,
+        "TN": 648,
+        "precision": 0.5796,
+        "recall": 0.9479,
+        "f1": 0.7194,
+        "accuracy": 0.9123,
+        "total_cost": 116
+      },
+      {
+        "model": "Logistic Regression",
+        "threshold": "0.091 (p*)",
+        "TP": 92,
+        "FP": 70,
+        "FN": 4,
+        "TN": 644,
+        "precision": 0.5679,
+        "recall": 0.9583,
+        "f1": 0.7132,
+        "accuracy": 0.9086,
+        "total_cost": 110
+      },
+      {
+        "model": "Random Forest",
+        "threshold": "0.50",
+        "TP": 79,
+        "FP": 8,
+        "FN": 17,
+        "TN": 706,
+        "precision": 0.908,
+        "recall": 0.8229,
+        "f1": 0.8634,
+        "accuracy": 0.9691,
+        "total_cost": 178
+      },
+      {
+        "model": "Random Forest",
+        "threshold": "0.30",
+        "TP": 87,
+        "FP": 29,
+        "FN": 9,
+        "TN": 685,
+        "precision": 0.75,
+        "recall": 0.9062,
+        "f1": 0.8208,
+        "accuracy": 0.9531,
+        "total_cost": 119
+      },
+      {
+        "model": "Random Forest",
+        "threshold": "0.10",
+        "TP": 90,
+        "FP": 88,
+        "FN": 6,
+        "TN": 626,
+        "precision": 0.5056,
+        "recall": 0.9375,
+        "f1": 0.6569,
+        "accuracy": 0.884,
+        "total_cost": 148
+      },
+      {
+        "model": "Random Forest",
+        "threshold": "0.04 (val)",
+        "TP": 94,
+        "FP": 136,
+        "FN": 2,
+        "TN": 578,
+        "precision": 0.4087,
+        "recall": 0.9792,
+        "f1": 0.5767,
+        "accuracy": 0.8296,
+        "total_cost": 156
+      },
+      {
+        "model": "Dummy Selalu Aman (0)",
+        "threshold": "-",
+        "TP": 0,
+        "FP": 0,
+        "FN": 96,
+        "TN": 714,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.8815,
+        "total_cost": 960
+      }
+    ],
+    "model_comparison": [
+      {
+        "model": "Baseline Persistensi",
+        "threshold": "Debit(t) > P90",
+        "TP": 69,
+        "FP": 9,
+        "FN": 27,
+        "TN": 705,
+        "precision": 0.8846,
+        "recall": 0.7188,
+        "f1": 0.7931,
+        "total_cost": 279
+      },
+      {
+        "model": "Logistic Regression",
+        "calibration": "uncalibrated",
+        "threshold": 0.0909,
+        "roc_auc": 0.9882,
+        "brier": 0.024,
+        "TP": 92,
+        "FP": 70,
+        "FN": 4,
+        "TN": 644,
+        "precision": 0.5679,
+        "recall": 0.9583,
+        "f1": 0.7132,
+        "total_cost": 110
+      },
+      {
+        "model": "Random Forest",
+        "calibration": "uncalibrated",
+        "threshold": 0.04,
+        "roc_auc": 0.9826,
+        "brier": 0.0278,
+        "TP": 94,
+        "FP": 136,
+        "FN": 2,
+        "TN": 578,
+        "precision": 0.4087,
+        "recall": 0.9792,
+        "f1": 0.5767,
+        "total_cost": 156
+      }
+    ],
+    "validation_threshold_sweep": {
+      "selected_p_star": 0.0909,
+      "logistic_regression_optimal": {
+        "threshold": 0.07,
+        "total_cost": 42,
+        "recall": 0.993
+      },
+      "random_forest_optimal": {
+        "threshold": 0.04,
+        "total_cost": 49,
+        "recall": 0.993
+      }
+    },
+    "sensitivity": [
+      {
+        "cFP": 1,
+        "cFN": 3,
+        "ratio": "1:3",
+        "p_star": 0.25,
+        "TP": 87,
+        "FP": 33,
+        "FN": 9,
+        "TN": 681,
+        "precision": 0.725,
+        "recall": 0.9062,
+        "f1": 0.8056,
+        "total_cost": 60
+      },
+      {
+        "cFP": 1,
+        "cFN": 5,
+        "ratio": "1:5",
+        "p_star": 0.1667,
+        "TP": 88,
+        "FP": 43,
+        "FN": 8,
+        "TN": 671,
+        "precision": 0.6718,
+        "recall": 0.9167,
+        "f1": 0.7753,
+        "total_cost": 83
+      },
+      {
+        "cFP": 1,
+        "cFN": 10,
+        "ratio": "1:10",
+        "p_star": 0.0909,
+        "TP": 92,
+        "FP": 70,
+        "FN": 4,
+        "TN": 644,
+        "precision": 0.5679,
+        "recall": 0.9583,
+        "f1": 0.7132,
+        "total_cost": 110
+      },
+      {
+        "cFP": 1,
+        "cFN": 20,
+        "ratio": "1:20",
+        "p_star": 0.0476,
+        "TP": 94,
+        "FP": 87,
+        "FN": 2,
+        "TN": 627,
+        "precision": 0.5193,
+        "recall": 0.9792,
+        "f1": 0.6787,
+        "total_cost": 127
+      }
+    ],
+    "event_level": {
+      "threshold": 0.0909,
+      "horizon_days": 3,
+      "flood_days": 78,
+      "events": 9,
+      "events_warned_1_to_3_days": 9,
+      "events_same_day_only": 0,
+      "events_missed": 0,
+      "event_recall_strict": 1.0,
+      "event_recall_including_same_day": 1.0,
+      "lead_time_distribution": {
+        "1": 1,
+        "2": 2,
+        "3": 6
+      },
+      "lead_time_median": 3.0,
+      "predicted_episodes": 28,
+      "hit_episodes": 9,
+      "false_alarm_episodes": 19,
+      "false_alarm_episodes_per_year": {
+        "2024": 4,
+        "2025": 9,
+        "2026": 6
+      },
+      "event_detail": [
+        {
+          "start": "2024-10-18",
+          "end": "2024-10-25",
+          "lead_days": 2
+        },
+        {
+          "start": "2024-11-23",
+          "end": "2024-12-06",
+          "lead_days": 3
+        },
+        {
+          "start": "2025-01-24",
+          "end": "2025-02-09",
+          "lead_days": 3
+        },
+        {
+          "start": "2025-03-06",
+          "end": "2025-03-29",
+          "lead_days": 3
+        },
+        {
+          "start": "2025-09-16",
+          "end": "2025-09-22",
+          "lead_days": 3
+        },
+        {
+          "start": "2025-10-24",
+          "end": "2025-10-25",
+          "lead_days": 1
+        },
+        {
+          "start": "2026-01-06",
+          "end": "2026-01-08",
+          "lead_days": 3
+        },
+        {
+          "start": "2026-05-21",
+          "end": "2026-05-21",
+          "lead_days": 3
+        },
+        {
+          "start": "2026-05-26",
+          "end": "2026-05-27",
+          "lead_days": 2
+        }
+      ],
+      "false_alarm_detail": [
+        {
+          "start": "2024-10-07",
+          "end": "2024-10-08",
+          "year": 2024
+        },
+        {
+          "start": "2024-10-10",
+          "end": "2024-10-11",
+          "year": 2024
+        },
+        {
+          "start": "2024-11-08",
+          "end": "2024-11-13",
+          "year": 2024
+        },
+        {
+          "start": "2024-12-11",
+          "end": "2024-12-11",
+          "year": 2024
+        },
+        {
+          "start": "2025-01-14",
+          "end": "2025-01-14",
+          "year": 2025
+        },
+        {
+          "start": "2025-03-01",
+          "end": "2025-03-01",
+          "year": 2025
+        },
+        {
+          "start": "2025-04-03",
+          "end": "2025-04-03",
+          "year": 2025
+        },
+        {
+          "start": "2025-04-06",
+          "end": "2025-04-14",
+          "year": 2025
+        },
+        {
+          "start": "2025-04-17",
+          "end": "2025-04-19",
+          "year": 2025
+        },
+        {
+          "start": "2025-08-23",
+          "end": "2025-08-23",
+          "year": 2025
+        },
+        {
+          "start": "2025-09-05",
+          "end": "2025-09-05",
+          "year": 2025
+        },
+        {
+          "start": "2025-10-26",
+          "end": "2025-10-27",
+          "year": 2025
+        },
+        {
+          "start": "2025-12-29",
+          "end": "2025-12-29",
+          "year": 2025
+        },
+        {
+          "start": "2026-01-11",
+          "end": "2026-01-14",
+          "year": 2026
+        },
+        {
+          "start": "2026-05-11",
+          "end": "2026-05-12",
+          "year": 2026
+        },
+        {
+          "start": "2026-05-16",
+          "end": "2026-05-16",
+          "year": 2026
+        },
+        {
+          "start": "2026-11-18",
+          "end": "2026-11-24",
+          "year": 2026
+        },
+        {
+          "start": "2026-11-26",
+          "end": "2026-11-28",
+          "year": 2026
+        },
+        {
+          "start": "2026-11-30",
+          "end": "2026-12-03",
+          "year": 2026
+        }
+      ]
+    },
+    "tier_backtest": {
+      "guardrail_forecast": "persistence_q_t",
+      "p_star": 0.0909,
+      "by_tier": {
+        "NORMAL": {
+          "days": 648,
+          "actual_flood_days_within_3d": 4,
+          "precision_day_level": 0.0062
+        },
+        "WASPADA": {
+          "days": 51,
+          "actual_flood_days_within_3d": 7,
+          "precision_day_level": 0.1373
+        },
+        "SIAGA": {
+          "days": 61,
+          "actual_flood_days_within_3d": 35,
+          "precision_day_level": 0.5738
+        },
+        "AWAS": {
+          "days": 50,
+          "actual_flood_days_within_3d": 50,
+          "precision_day_level": 1.0
+        }
+      },
+      "by_year_tier": {
+        "2024": {
+          "SIAGA": {
+            "episodes": 2,
+            "false_alarms": 2
+          },
+          "WASPADA": {
+            "episodes": 2,
+            "false_alarms": 2
+          },
+          "AWAS": {
+            "episodes": 2,
+            "false_alarms": 0
+          }
+        },
+        "2025": {
+          "SIAGA": {
+            "episodes": 6,
+            "false_alarms": 5
+          },
+          "AWAS": {
+            "episodes": 3,
+            "false_alarms": 0
+          },
+          "WASPADA": {
+            "episodes": 4,
+            "false_alarms": 4
+          }
+        },
+        "2026": {
+          "SIAGA": {
+            "episodes": 7,
+            "false_alarms": 4
+          },
+          "WASPADA": {
+            "episodes": 2,
+            "false_alarms": 2
+          }
+        }
+      },
+      "false_alarm_total_by_tier": {
+        "WASPADA": 8,
+        "SIAGA": 11,
+        "AWAS": 0
+      },
+      "episodes_total_by_tier": {
+        "WASPADA": 8,
+        "SIAGA": 15,
+        "AWAS": 5
+      },
+      "false_alarm_per_year_by_tier": {
+        "WASPADA": 2.67,
+        "SIAGA": 3.67,
+        "AWAS": 0.0
+      },
+      "years_in_test": 3
+    },
+    "walk_forward": {
+      "calibration_method": "uncalibrated",
+      "p_star": 0.0909,
+      "years": [
+        {
+          "year": 2020,
+          "train_rows": 720,
+          "test_rows": 366,
+          "p90_m3s": 4140.91,
+          "positive_rate_test_pct": 24.32,
+          "roc_auc": 0.9674,
+          "events": 10,
+          "events_warned_1_to_3_days": 10,
+          "events_missed": 0,
+          "false_alarm_episodes": 11
+        },
+        {
+          "year": 2021,
+          "train_rows": 1086,
+          "test_rows": 365,
+          "p90_m3s": 4245.2,
+          "positive_rate_test_pct": 8.49,
+          "roc_auc": 0.9911,
+          "events": 1,
+          "events_warned_1_to_3_days": 1,
+          "events_missed": 0,
+          "false_alarm_episodes": 4
+        },
+        {
+          "year": 2022,
+          "train_rows": 1451,
+          "test_rows": 365,
+          "p90_m3s": 4245.2,
+          "positive_rate_test_pct": 25.48,
+          "roc_auc": 0.9854,
+          "events": 8,
+          "events_warned_1_to_3_days": 8,
+          "events_missed": 0,
+          "false_alarm_episodes": 6
+        },
+        {
+          "year": 2023,
+          "train_rows": 1816,
+          "test_rows": 365,
+          "p90_m3s": 4349.11,
+          "positive_rate_test_pct": 7.67,
+          "roc_auc": 0.9916,
+          "events": 2,
+          "events_warned_1_to_3_days": 2,
+          "events_missed": 0,
+          "false_alarm_episodes": 4
+        },
+        {
+          "year": 2024,
+          "train_rows": 2181,
+          "test_rows": 366,
+          "p90_m3s": 4304.27,
+          "positive_rate_test_pct": 44.26,
+          "roc_auc": 0.9869,
+          "events": 9,
+          "events_warned_1_to_3_days": 9,
+          "events_missed": 0,
+          "false_alarm_episodes": 4
+        },
+        {
+          "year": 2025,
+          "train_rows": 2547,
+          "test_rows": 365,
+          "p90_m3s": 4622.81,
+          "positive_rate_test_pct": 12.88,
+          "roc_auc": 0.9818,
+          "events": 5,
+          "events_warned_1_to_3_days": 5,
+          "events_missed": 0,
+          "false_alarm_episodes": 5
+        },
+        {
+          "year": 2026,
+          "train_rows": 2912,
+          "test_rows": 337,
+          "p90_m3s": 4622.81,
+          "positive_rate_test_pct": 0.0,
+          "roc_auc": null,
+          "events": 0,
+          "events_warned_1_to_3_days": 0,
+          "events_missed": 0,
+          "false_alarm_episodes": 10
+        }
+      ],
+      "total_events": 35,
+      "total_events_warned_1_to_3_days": 35,
+      "total_events_same_day_only": 0,
+      "total_events_missed": 0,
+      "event_recall_strict": 1.0,
+      "lead_time_distribution": {
+        "1": 2,
+        "2": 10,
+        "3": 23
+      },
+      "false_alarm_episodes": 44,
+      "false_alarm_episodes_per_year": 6.29
+    },
+    "accuracy_paradox_demo": {
+      "model": "Dummy Selalu Aman (0)",
+      "threshold": null,
+      "TP": 0,
+      "FP": 0,
+      "FN": 96,
+      "TN": 714,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.8815,
+      "total_cost": 960
+    },
+    "feature_cols": [
+      "q_stg_lag_0",
+      "q_stg_lag_1",
+      "q_stg_lag_2",
+      "q_stg_lag_3",
+      "q_stg_lag_7",
+      "q_stg_roll_mean_3",
+      "q_stg_roll_mean_7",
+      "q_stg_roll_max_7",
+      "q_stg_roll_std_7",
+      "q_stg_diff_1",
+      "q_stg_diff_3",
+      "q_kh_lag_0",
+      "q_kh_lag_1",
+      "q_kh_lag_2",
+      "q_kh_lag_3",
+      "q_kh_roll_mean_7",
+      "q_kh_diff_2",
+      "doy_sin",
+      "doy_cos"
+    ],
+    "limitations": [
+      "Target model adalah debit maksimum GloFAS Sintang (m3/s), bukan tinggi muka air AWLR lokal, luas genangan, atau kedalaman banjir observasi lapangan.",
+      "Titik grid GloFAS ±5 km adalah proksi model hidrologi global (reanalysis/prakiraan), bukan pengukuran AWLR di lokasi sungai sebenarnya; grid dapat meleset dari alur sungai.",
+      "Pelatihan model hanya memakai debit multi-stasiun hulu-hilir dari Open-Meteo Flood (GloFAS v4); curah hujan ERA5/BMKG tidak dipakai sebagai fitur, sehingga sinyal hujan tidak eksplisit.",
+      "Backtest guardrail tier memakai persistensi q(t) karena tidak tersedia arsip prakiraan GloFAS historis; inferensi operasional memakai prakiraan H+1..H+3 dari cache bila tersedia.",
+      "Label 3 hari menyebabkan autokorelasi kuat; jumlah event pada holdout terbatas sehingga metrik level-hari lebih stabil daripada metrik level-event.",
+      "Asumsi biaya cFP=1 dan cFN=10 adalah kebijakan kelompok; tabel sensitivitas 1:3, 1:5, 1:10, 1:20 disediakan.",
+      "Kalibrasi memakai validation set tunggal; hasil perlu diverifikasi ulang saat riwayat GloFAS bertambah."
+    ]
+  }
+}

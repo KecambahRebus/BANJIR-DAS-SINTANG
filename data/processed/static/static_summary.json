@@ -1,0 +1,486 @@
+{
+  "kabupaten_area_deg2": 1.819838,
+  "river_length_km": 167.9,
+  "n_stations": 4,
+  "n_villages": 70,
+  "n_facilities": 8,
+  "n_critical_facilities": 3,
+  "flood_scenarios": [
+    {
+      "level": "waspada",
+      "width_m": 300,
+      "area_km2": 54.44
+    },
+    {
+      "level": "siaga",
+      "width_m": 750,
+      "area_km2": 152.01
+    },
+    {
+      "level": "awas",
+      "width_m": 1500,
+      "area_km2": 319.55
+    }
+  ],
+  "villages": [
+    {
+      "id": "DS-001",
+      "name": "Sintang",
+      "lat": 0.0635957,
+      "lon": 111.4866203
+    },
+    {
+      "id": "DS-002",
+      "name": "Mensiap Baru",
+      "lat": 0.1487848,
+      "lon": 111.3463018
+    },
+    {
+      "id": "DS-003",
+      "name": "Tempunak Kapuas",
+      "lat": 0.0484792,
+      "lon": 111.3705626
+    },
+    {
+      "id": "DS-004",
+      "name": "Baning Kota",
+      "lat": 0.0630359,
+      "lon": 111.4951549
+    },
+    {
+      "id": "DS-005",
+      "name": "Kenuak",
+      "lat": 0.3756401,
+      "lon": 111.6172317
+    },
+    {
+      "id": "DS-006",
+      "name": "Kapuas Kanan Hilir",
+      "lat": 0.0798363,
+      "lon": 111.4827055
+    },
+    {
+      "id": "DS-007",
+      "name": "Gernis Jaya",
+      "lat": -0.0010035,
+      "lon": 111.2515427
+    },
+    {
+      "id": "DS-008",
+      "name": "Binjai Hilir",
+      "lat": 0.2036376,
+      "lon": 111.4374442
+    },
+    {
+      "id": "DS-009",
+      "name": "Nanga Tempunak",
+      "lat": 0.0467268,
+      "lon": 111.3817929
+    },
+    {
+      "id": "DS-010",
+      "name": "Nanga Lebang",
+      "lat": 0.2175428,
+      "lon": 111.6437693
+    },
+    {
+      "id": "DS-011",
+      "name": "Kapuas Kiri Hilir",
+      "lat": 0.0909439,
+      "lon": 111.4792285
+    },
+    {
+      "id": "DS-012",
+      "name": "Tanjung Ria",
+      "lat": 0.064008,
+      "lon": 111.2081221
+    },
+    {
+      "id": "DS-013",
+      "name": "Sungai Ukoi",
+      "lat": -0.0252895,
+      "lon": 111.4490119
+    },
+    {
+      "id": "DS-014",
+      "name": "Teluk Kelansam",
+      "lat": 0.1380197,
+      "lon": 111.4165527
+    },
+    {
+      "id": "DS-015",
+      "name": "Ladang",
+      "lat": 0.069621,
+      "lon": 111.4890553
+    },
+    {
+      "id": "DS-016",
+      "name": "Telaga Dua",
+      "lat": 0.2038386,
+      "lon": 111.3947752
+    },
+    {
+      "id": "DS-017",
+      "name": "Mensiku",
+      "lat": 0.1986225,
+      "lon": 111.5027552
+    },
+    {
+      "id": "DS-018",
+      "name": "Sungai Risap",
+      "lat": 0.2392094,
+      "lon": 111.4034316
+    },
+    {
+      "id": "DS-019",
+      "name": "Kapuas Kanan Hulu",
+      "lat": 0.0665195,
+      "lon": 111.4773243
+    },
+    {
+      "id": "DS-020",
+      "name": "Kapuas Kiri Hulu",
+      "lat": 0.0823323,
+      "lon": 111.4935028
+    },
+    {
+      "id": "DS-021",
+      "name": "Ensabang",
+      "lat": 0.2329033,
+      "lon": 111.274257
+    },
+    {
+      "id": "DS-022",
+      "name": "Kenyauk",
+      "lat": 0.0883794,
+      "lon": 111.1334776
+    },
+    {
+      "id": "DS-023",
+      "name": "Balai Harapan",
+      "lat": 0.0179315,
+      "lon": 111.356524
+    },
+    {
+      "id": "DS-024",
+      "name": "Dak Jaya",
+      "lat": 0.1763358,
+      "lon": 111.4872587
+    },
+    {
+      "id": "DS-025",
+      "name": "Binjai Hulu",
+      "lat": 0.2006433,
+      "lon": 111.4710261
+    },
+    {
+      "id": "DS-026",
+      "name": "Tertung",
+      "lat": 0.0306685,
+      "lon": 111.5409966
+    },
+    {
+      "id": "DS-027",
+      "name": "Telaga Satu",
+      "lat": 0.1760264,
+      "lon": 111.358402
+    },
+    {
+      "id": "DS-028",
+      "name": "Manis Raya",
+      "lat": -0.0180476,
+      "lon": 111.1681181
+    },
+    {
+      "id": "DS-029",
+      "name": "Tanjung Puri",
+      "lat": 0.0794517,
+      "lon": 111.5066338
+    },
+    {
+      "id": "DS-030",
+      "name": "Tanjung Baung",
+      "lat": 0.2992724,
+      "lon": 111.6379311
+    },
+    {
+      "id": "DS-031",
+      "name": "Suka Jaya",
+      "lat": -0.0308111,
+      "lon": 111.3402884
+    },
+    {
+      "id": "DS-032",
+      "name": "Tanjung Perada",
+      "lat": 0.0638004,
+      "lon": 111.3338599
+    },
+    {
+      "id": "DS-033",
+      "name": "Akcaya",
+      "lat": 0.080831,
+      "lon": 111.5373659
+    },
+    {
+      "id": "DS-034",
+      "name": "Lalang Baru",
+      "lat": 0.0273156,
+      "lon": 111.5117563
+    },
+    {
+      "id": "DS-035",
+      "name": "Jerora Satu",
+      "lat": 0.0849401,
+      "lon": 111.5553689
+    },
+    {
+      "id": "DS-036",
+      "name": "Kebiau Baru",
+      "lat": 0.1286813,
+      "lon": 111.571601
+    },
+    {
+      "id": "DS-037",
+      "name": "Alai",
+      "lat": 0.0756383,
+      "lon": 111.4924121
+    },
+    {
+      "id": "DS-038",
+      "name": "Sungai Ana",
+      "lat": 0.0630426,
+      "lon": 111.5133977
+    },
+    {
+      "id": "DS-039",
+      "name": "Merti Guna",
+      "lat": 0.0366873,
+      "lon": 111.4817101
+    },
+    {
+      "id": "DS-040",
+      "name": "Mengkurai",
+      "lat": 0.0859272,
+      "lon": 111.4685619
+    },
+    {
+      "id": "DS-041",
+      "name": "Kedabang",
+      "lat": 0.0917555,
+      "lon": 111.4441567
+    },
+    {
+      "id": "DS-042",
+      "name": "Rawa Mambok",
+      "lat": 0.0559428,
+      "lon": 111.4772871
+    },
+    {
+      "id": "DS-043",
+      "name": "Sengkuang",
+      "lat": 0.0491809,
+      "lon": 111.4703537
+    },
+    {
+      "id": "DS-044",
+      "name": "Anggah Jaya",
+      "lat": 0.0794363,
+      "lon": 111.4308125
+    },
+    {
+      "id": "DS-045",
+      "name": "Tanjung Kelansam",
+      "lat": 0.1267825,
+      "lon": 111.3970435
+    },
+    {
+      "id": "DS-046",
+      "name": "Batu Lalau",
+      "lat": 0.108726,
+      "lon": 111.4110124
+    },
+    {
+      "id": "DS-047",
+      "name": "Mekar Jaya",
+      "lat": 0.1074599,
+      "lon": 111.4453984
+    },
+    {
+      "id": "DS-048",
+      "name": "Menyumbung Tengah",
+      "lat": 0.0858414,
+      "lon": 111.5029907
+    },
+    {
+      "id": "DS-049",
+      "name": "Ulak Jaya",
+      "lat": 0.0950361,
+      "lon": 111.5145778
+    },
+    {
+      "id": "DS-050",
+      "name": "Mail Jampong",
+      "lat": 0.0360489,
+      "lon": 111.5955001
+    },
+    {
+      "id": "DS-051",
+      "name": "Tebing Raya",
+      "lat": 0.0060618,
+      "lon": 111.5700997
+    },
+    {
+      "id": "DS-052",
+      "name": "Sungai Jaung",
+      "lat": 0.1724926,
+      "lon": 111.2672406
+    },
+    {
+      "id": "DS-053",
+      "name": "Sukau Bersatu",
+      "lat": 0.1056253,
+      "lon": 111.2922174
+    },
+    {
+      "id": "DS-054",
+      "name": "Mensiap Jaya",
+      "lat": 0.1065587,
+      "lon": 111.3329065
+    },
+    {
+      "id": "DS-055",
+      "name": "Temiang Kapuas",
+      "lat": 0.0558436,
+      "lon": 111.309995
+    },
+    {
+      "id": "DS-056",
+      "name": "Paoh Benua",
+      "lat": -0.0172627,
+      "lon": 111.2942505
+    },
+    {
+      "id": "DS-057",
+      "name": "Sinar Harapan",
+      "lat": 0.0276911,
+      "lon": 111.1423624
+    },
+    {
+      "id": "DS-058",
+      "name": "Sepulut",
+      "lat": -4.83e-05,
+      "lon": 111.1816031
+    },
+    {
+      "id": "DS-059",
+      "name": "Lengkenat",
+      "lat": 0.0119466,
+      "lon": 111.2182045
+    },
+    {
+      "id": "DS-060",
+      "name": "Tanjung Hulu",
+      "lat": 0.0223267,
+      "lon": 111.2096858
+    },
+    {
+      "id": "DS-061",
+      "name": "Sungai Raya",
+      "lat": 0.093947,
+      "lon": 111.2304944
+    },
+    {
+      "id": "DS-062",
+      "name": "Nanga Sepauk",
+      "lat": 0.0694585,
+      "lon": 111.2011778
+    },
+    {
+      "id": "DS-063",
+      "name": "Kunyai",
+      "lat": -0.0392139,
+      "lon": 111.4223099
+    },
+    {
+      "id": "DS-064",
+      "name": "Balai Agung",
+      "lat": 0.0111151,
+      "lon": 111.4507413
+    },
+    {
+      "id": "DS-065",
+      "name": "Karya Jaya Bhakti",
+      "lat": 0.1855495,
+      "lon": 111.6522664
+    },
+    {
+      "id": "DS-066",
+      "name": "Mandiri Jaya",
+      "lat": 0.2653446,
+      "lon": 111.6426802
+    },
+    {
+      "id": "DS-067",
+      "name": "Empaka Kabiau Raya",
+      "lat": 0.1335632,
+      "lon": 111.5978658
+    },
+    {
+      "id": "DS-068",
+      "name": "Simba Raya",
+      "lat": 0.1448713,
+      "lon": 111.5040636
+    },
+    {
+      "id": "DS-069",
+      "name": "Nanga Ketungau",
+      "lat": 0.3572572,
+      "lon": 111.6184652
+    },
+    {
+      "id": "DS-070",
+      "name": "Ampar Bedang",
+      "lat": 0.1415872,
+      "lon": 111.5589096
+    }
+  ],
+  "stations": [
+    {
+      "id": "STA-KPS-01",
+      "name": "Hulu Kapuas",
+      "short": "Hulu",
+      "lat": 0.326205,
+      "lon": 111.626236,
+      "kecamatan": "Sintang",
+      "nearest_village": "Tanjung Baung"
+    },
+    {
+      "id": "STA-KPS-02",
+      "name": "Sintang",
+      "short": "Sintang",
+      "lat": 0.135093,
+      "lon": 111.497136,
+      "kecamatan": "Sintang",
+      "nearest_village": "Simba Raya"
+    },
+    {
+      "id": "STA-KPS-03",
+      "name": "Tanjung Perada",
+      "short": "T. Perada",
+      "lat": 0.0786,
+      "lon": 111.31932,
+      "kecamatan": "Sintang",
+      "nearest_village": "Tanjung Perada"
+    },
+    {
+      "id": "STA-KPS-04",
+      "name": "Nanga Sepauk",
+      "short": "N. Sepauk",
+      "lat": 0.081899,
+      "lon": 111.225103,
+      "kecamatan": "Sepauk",
+      "nearest_village": "Sungai Raya"
+    }
+  ],
+  "label_note": "Poligon desa & genangan = SIMULASI; titik/nama desa, sungai, fasilitas, batas kabupaten = nyata."
+}

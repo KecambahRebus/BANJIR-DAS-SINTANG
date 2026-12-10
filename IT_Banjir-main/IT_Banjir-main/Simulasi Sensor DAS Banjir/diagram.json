@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -144, "left": 619.24, "attrs": {} },
+    { "type": "wokwi-microsd-card", "id": "sd1", "top": 29.03, "left": 355.27, "attrs": {} },
+    { "type": "wokwi-ds1307", "id": "rtc1", "top": -82.2, "left": 854.5, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -160.8,
+      "left": 462.6,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -138,
+      "left": 397.8,
+      "attrs": { "color": "red", "flip": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -138,
+      "left": 426.2,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -15.25,
+      "left": 489.6,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -44.05,
+      "left": 489.6,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-slide-switch", "id": "sw1", "top": -206.8, "left": 655.9, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": 134.9,
+      "left": 592.5,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "chip-rain-gauge",
+      "id": "rain1",
+      "top": 30.0,
+      "left": 854.5,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "sd1:VCC", "esp:5V", "red", [ "h9.6", "v0.14", "h38.4", "v-19.2" ] ],
+    [ "sd1:CS", "esp:5", "orange", [ "h307.2", "v-124.74" ] ],
+    [ "sd1:SCK", "esp:18", "#8f4814", [ "h28.8", "v-0.01", "h288", "v-105.6" ] ],
+    [ "esp:23", "sd1:DI", "green", [ "h38.4", "v192.09" ] ],
+    [ "esp:19", "sd1:DO", "blue", [ "h48", "v124.8", "h-278.4", "v-28.91" ] ],
+    [ "esp:5V", "rtc1:5V", "red", [ "h230.55", "v-115.2", "h9.6" ] ],
+    [ "esp:21", "rtc1:SDA", "#8f4814", [ "h124.8", "v19.5" ] ],
+    [ "esp:22", "rtc1:SCL", "orange", [ "h9.6", "v38.4", "h105.6", "v19.4" ] ],
+    [ "esp:GND.2", "rtc1:GND", "black", [ "h57.6", "v38.4", "h86.4" ] ],
+    [ "esp:26", "r1:2", "white", [ "h-19.05", "v-9.6" ] ],
+    [ "esp:27", "r2:2", "white", [ "h-19.05", "v9.6" ] ],
+    [ "r2:1", "led2:A", "white", [ "h-38.4", "v-19.2" ] ],
+    [ "r1:1", "led1:A", "white", [ "h-76.8", "v-86.4" ] ],
+    [ "esp:GND.1", "sd1:GND", "black", [ "h-9.45", "h-144", "v47.89" ] ],
+    [ "esp:GND.1", "led1:C", "black", [ "h0" ] ],
+    [ "esp:GND.1", "led2:C", "black", [ "h-182.65" ] ],
+    [ "esp:GND.1", "bz1:1", "black", [ "h-134.25", "v-67.2" ] ],
+    [ "esp:25", "bz1:2", "white", [ "h-9.45", "v-9.6", "h-95.6" ] ],
+    [ "esp:3V3", "sw1:1", "red", [ "v-57.6", "h38.55" ] ],
+    [ "esp:32", "sw1:2", "#8f4814", [ "h0" ] ],
+    [ "esp:GND.2", "sw1:3", "black", [ "v0" ] ],
+    [ "esp:5V", "ultrasonic1:VCC", "red", [ "h0" ] ],
+    [ "esp:GND.1", "ultrasonic1:GND", "black", [ "h-9.45", "v96", "h46.8" ] ],
+    [ "esp:34", "ultrasonic1:ECHO", "gold", [ "h-28.65", "v192", "h76" ] ],
+    [ "esp:33", "ultrasonic1:TRIG", "violet", [ "h57.75", "v172.8", "h-0.4" ] ],
+    [ "rain1:VCC", "esp:3V3", "red", [ "h-28.8", "v-144" ] ],
+    [ "rain1:GND", "esp:GND.2", "black", [ "h-19.2", "v-48" ] ],
+    [ "rain1:OUT", "esp:14", "cyan", [ "h-38.4", "v-28.8" ] ]
+  ],
+  "dependencies": {}
+}

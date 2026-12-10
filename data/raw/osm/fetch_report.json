@@ -1,0 +1,18 @@
+{
+  "river": {
+    "ok": true,
+    "n": 4
+  },
+  "places": {
+    "ok": true,
+    "n": 115
+  },
+  "facilities": {
+    "ok": true,
+    "n": 18
+  },
+  "hospital_nominatim": {
+    "ok": true,
+    "n": 1
+  }
+}

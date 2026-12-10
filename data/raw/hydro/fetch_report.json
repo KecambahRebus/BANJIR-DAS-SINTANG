@@ -1,0 +1,66 @@
+[
+  {
+    "station_id": "STA-KPS-01",
+    "name": "Hulu Kapuas",
+    "requested_lat": 0.3262,
+    "requested_lon": 111.6262,
+    "glofas_grid_lat": 0.32500076,
+    "glofas_grid_lon": 111.625,
+    "era5_grid_lat": 0.31634447,
+    "era5_grid_lon": 111.65625,
+    "rows": 4350,
+    "date_min": "2015-01-01",
+    "date_max": "2026-11-28",
+    "attribution": {
+      "flood": "Open-Meteo Flood API / GloFAS (Copernicus EMS) \u2014 CC BY 4.0",
+      "rain": "Open-Meteo Archive API / ERA5 (ECMWF) \u2014 CC BY 4.0",
+      "forecast": "Open-Meteo Forecast API \u2014 CC BY 4.0"
+    },
+    "fetched_at_utc": "2026-11-29T07:38:13+00:00",
+    "note": "Titik grid GloFAS \u00b15 km dapat meleset dari lokasi stasiun sebenarnya."
+  },
+  {
+    "station_id": "STA-KPS-02",
+    "error": "GET gagal setelah 4 percobaan: https://flood-api.open-meteo.com/v1/flood (None)"
+  },
+  {
+    "station_id": "STA-KPS-03",
+    "name": "Tanjung Perada",
+    "requested_lat": 0.0786,
+    "requested_lon": 111.3193,
+    "glofas_grid_lat": 0.07500076,
+    "glofas_grid_lon": 111.32501,
+    "era5_grid_lat": 0.10544816,
+    "era5_grid_lon": 111.32501,
+    "rows": 4350,
+    "date_min": "2015-01-01",
+    "date_max": "2026-11-28",
+    "attribution": {
+      "flood": "Open-Meteo Flood API / GloFAS (Copernicus EMS) \u2014 CC BY 4.0",
+      "rain": "Open-Meteo Archive API / ERA5 (ECMWF) \u2014 CC BY 4.0",
+      "forecast": "Open-Meteo Forecast API \u2014 CC BY 4.0"
+    },
+    "fetched_at_utc": "2026-11-29T07:39:00+00:00",
+    "note": "Titik grid GloFAS \u00b15 km dapat meleset dari lokasi stasiun sebenarnya."
+  },
+  {
+    "station_id": "STA-KPS-04",
+    "name": "Sepauk",
+    "requested_lat": 0.1035,
+    "requested_lon": 111.1505,
+    "glofas_grid_lat": 0.12500381,
+    "glofas_grid_lon": 111.17502,
+    "era5_grid_lat": 0.10544816,
+    "era5_grid_lon": 111.18472,
+    "rows": 4350,
+    "date_min": "2015-01-01",
+    "date_max": "2026-11-28",
+    "attribution": {
+      "flood": "Open-Meteo Flood API / GloFAS (Copernicus EMS) \u2014 CC BY 4.0",
+      "rain": "Open-Meteo Archive API / ERA5 (ECMWF) \u2014 CC BY 4.0",
+      "forecast": "Open-Meteo Forecast API \u2014 CC BY 4.0"
+    },
+    "fetched_at_utc": "2026-11-29T07:39:04+00:00",
+    "note": "Titik grid GloFAS \u00b15 km dapat meleset dari lokasi stasiun sebenarnya."
+  }
+]

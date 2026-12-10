@@ -1,0 +1,19 @@
+{
+  "name": "Tipping Bucket Rain Gauge",
+  "author": "Custom User",
+  "pins": [
+    "VCC",
+    "GND",
+    "OUT"
+  ],
+  "controls": [
+    {
+      "id": "rainRate",
+      "label": "Curah Hujan (mm/jam)",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  ]
+}

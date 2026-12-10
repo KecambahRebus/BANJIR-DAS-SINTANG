@@ -1,0 +1,503 @@
+{
+  "generated_at_utc": "2026-11-29T07:43:53+00:00",
+  "protocol": {
+    "split": "kronologis 70/15/15 per tanggal",
+    "purge_days": 3,
+    "horizon_days": 3,
+    "threshold_percentile_siaga": 90,
+    "cost_fp": 1.0,
+    "cost_fn": 10.0,
+    "seed": 42
+  },
+  "date_ranges": {
+    "train": [
+      "2015-01-16",
+      "2023-05-04"
+    ],
+    "val": [
+      "2023-05-08",
+      "2025-02-12"
+    ],
+    "test": [
+      "2025-02-16",
+      "2026-11-28"
+    ],
+    "purge_days": 3
+  },
+  "n_rows": {
+    "train": 12124,
+    "val": 2588,
+    "test": 2596
+  },
+  "prevalence": {
+    "train": 0.1231,
+    "val": 0.2577,
+    "test": 0.0562
+  },
+  "station_thresholds": {
+    "STA-KPS-01": {
+      "waspada": 3197.9,
+      "siaga": 3915.5190000000007,
+      "awas": 4344.1,
+      "n_train_days": 3042
+    },
+    "STA-KPS-02": {
+      "waspada": 3627.6925,
+      "siaga": 4435.09,
+      "awas": 4907.515499999998,
+      "n_train_days": 3042
+    },
+    "STA-KPS-03": {
+      "waspada": 5635.38,
+      "siaga": 6806.69,
+      "awas": 7602.26,
+      "n_train_days": 3042
+    },
+    "STA-KPS-04": {
+      "waspada": 5635.38,
+      "siaga": 6822.39,
+      "awas": 7619.79,
+      "n_train_days": 3042
+    }
+  },
+  "validation_candidates": [
+    {
+      "model": "logistic",
+      "threshold": 0.5,
+      "tp": 646,
+      "fp": 157,
+      "fn": 21,
+      "tn": 1764,
+      "precision": 0.8045,
+      "recall": 0.9685,
+      "f1": 0.8789,
+      "cost": 367.0,
+      "predicted_positive_rate": 0.3103
+    },
+    {
+      "model": "logistic",
+      "threshold": 0.3,
+      "tp": 658,
+      "fp": 225,
+      "fn": 9,
+      "tn": 1696,
+      "precision": 0.7452,
+      "recall": 0.9865,
+      "f1": 0.849,
+      "cost": 315.0,
+      "predicted_positive_rate": 0.3412
+    },
+    {
+      "model": "logistic",
+      "threshold": 0.1,
+      "tp": 667,
+      "fp": 383,
+      "fn": 0,
+      "tn": 1538,
+      "precision": 0.6352,
+      "recall": 1.0,
+      "f1": 0.7769,
+      "cost": 383.0,
+      "predicted_positive_rate": 0.4057
+    },
+    {
+      "model": "random_forest",
+      "threshold": 0.5,
+      "tp": 589,
+      "fp": 64,
+      "fn": 78,
+      "tn": 1857,
+      "precision": 0.902,
+      "recall": 0.8831,
+      "f1": 0.8924,
+      "cost": 844.0,
+      "predicted_positive_rate": 0.2523
+    },
+    {
+      "model": "random_forest",
+      "threshold": 0.3,
+      "tp": 626,
+      "fp": 152,
+      "fn": 41,
+      "tn": 1769,
+      "precision": 0.8046,
+      "recall": 0.9385,
+      "f1": 0.8664,
+      "cost": 562.0,
+      "predicted_positive_rate": 0.3006
+    },
+    {
+      "model": "random_forest",
+      "threshold": 0.1,
+      "tp": 661,
+      "fp": 361,
+      "fn": 6,
+      "tn": 1560,
+      "precision": 0.6468,
+      "recall": 0.991,
+      "f1": 0.7827,
+      "cost": 421.0,
+      "predicted_positive_rate": 0.3949
+    }
+  ],
+  "selected": {
+    "model": "logistic",
+    "threshold": 0.3,
+    "val": {
+      "threshold": 0.3,
+      "tp": 658,
+      "fp": 225,
+      "fn": 9,
+      "tn": 1696,
+      "precision": 0.7452,
+      "recall": 0.9865,
+      "f1": 0.849,
+      "cost": 315.0,
+      "predicted_positive_rate": 0.3412
+    },
+    "test": {
+      "threshold": 0.3,
+      "tp": 143,
+      "fp": 223,
+      "fn": 3,
+      "tn": 2227,
+      "precision": 0.3907,
+      "recall": 0.9795,
+      "f1": 0.5586,
+      "cost": 253.0,
+      "predicted_positive_rate": 0.141
+    }
+  },
+  "table_b1_test": [
+    {
+      "model": "logistic",
+      "threshold": 0.5,
+      "tp": 137,
+      "fp": 139,
+      "fn": 9,
+      "tn": 2311,
+      "precision": 0.4964,
+      "recall": 0.9384,
+      "f1": 0.6493,
+      "cost": 229.0,
+      "predicted_positive_rate": 0.1063
+    },
+    {
+      "model": "logistic",
+      "threshold": 0.3,
+      "tp": 143,
+      "fp": 223,
+      "fn": 3,
+      "tn": 2227,
+      "precision": 0.3907,
+      "recall": 0.9795,
+      "f1": 0.5586,
+      "cost": 253.0,
+      "predicted_positive_rate": 0.141
+    },
+    {
+      "model": "logistic",
+      "threshold": 0.1,
+      "tp": 145,
+      "fp": 358,
+      "fn": 1,
+      "tn": 2092,
+      "precision": 0.2883,
+      "recall": 0.9932,
+      "f1": 0.4468,
+      "cost": 368.0,
+      "predicted_positive_rate": 0.1938
+    },
+    {
+      "model": "baseline_persistensi",
+      "threshold": 0.5,
+      "tp": 107,
+      "fp": 13,
+      "fn": 39,
+      "tn": 2437,
+      "precision": 0.8917,
+      "recall": 0.7329,
+      "f1": 0.8045,
+      "cost": 403.0,
+      "predicted_positive_rate": 0.0462
+    }
+  ],
+  "baseline_test": {
+    "threshold": 0.5,
+    "tp": 107,
+    "fp": 13,
+    "fn": 39,
+    "tn": 2437,
+    "precision": 0.8917,
+    "recall": 0.7329,
+    "f1": 0.8045,
+    "cost": 403.0,
+    "predicted_positive_rate": 0.0462
+  },
+  "per_station_test": [
+    {
+      "station_id": "STA-KPS-01",
+      "name": "Hulu Kapuas",
+      "n": 649,
+      "threshold": 0.3,
+      "tp": 40,
+      "fp": 50,
+      "fn": 1,
+      "tn": 558,
+      "precision": 0.4444,
+      "recall": 0.9756,
+      "f1": 0.6107,
+      "cost": 60.0,
+      "predicted_positive_rate": 0.1387
+    },
+    {
+      "station_id": "STA-KPS-02",
+      "name": "Sintang",
+      "n": 649,
+      "threshold": 0.3,
+      "tp": 41,
+      "fp": 51,
+      "fn": 2,
+      "tn": 555,
+      "precision": 0.4457,
+      "recall": 0.9535,
+      "f1": 0.6074,
+      "cost": 71.0,
+      "predicted_positive_rate": 0.1418
+    },
+    {
+      "station_id": "STA-KPS-03",
+      "name": "Tanjung Perada",
+      "n": 649,
+      "threshold": 0.3,
+      "tp": 31,
+      "fp": 61,
+      "fn": 0,
+      "tn": 557,
+      "precision": 0.337,
+      "recall": 1.0,
+      "f1": 0.5041,
+      "cost": 61.0,
+      "predicted_positive_rate": 0.1418
+    },
+    {
+      "station_id": "STA-KPS-04",
+      "name": "Nanga Sepauk",
+      "n": 649,
+      "threshold": 0.3,
+      "tp": 31,
+      "fp": 61,
+      "fn": 0,
+      "tn": 557,
+      "precision": 0.337,
+      "recall": 1.0,
+      "f1": 0.5041,
+      "cost": 61.0,
+      "predicted_positive_rate": 0.1418
+    }
+  ],
+  "feature_importance_top20": [
+    {
+      "feature": "q_ratio",
+      "importance": 0.1377
+    },
+    {
+      "feature": "q_ratio_lag1",
+      "importance": 0.1008
+    },
+    {
+      "feature": "q_roll3_max",
+      "importance": 0.0822
+    },
+    {
+      "feature": "q_roll3_mean",
+      "importance": 0.0606
+    },
+    {
+      "feature": "q_ratio_lag2",
+      "importance": 0.0602
+    },
+    {
+      "feature": "q_change_1",
+      "importance": 0.0545
+    },
+    {
+      "feature": "q_roll3_min",
+      "importance": 0.0427
+    },
+    {
+      "feature": "q_roll14_max",
+      "importance": 0.0405
+    },
+    {
+      "feature": "q_change_3",
+      "importance": 0.0356
+    },
+    {
+      "feature": "q_roll7_max",
+      "importance": 0.0346
+    },
+    {
+      "feature": "q_roll7_mean",
+      "importance": 0.0322
+    },
+    {
+      "feature": "q_ratio_lag3",
+      "importance": 0.0297
+    },
+    {
+      "feature": "q_roll7_min",
+      "importance": 0.02
+    },
+    {
+      "feature": "p_roll3_sum",
+      "importance": 0.0194
+    },
+    {
+      "feature": "q_change_7",
+      "importance": 0.017
+    },
+    {
+      "feature": "p_roll7_sum",
+      "importance": 0.0161
+    },
+    {
+      "feature": "q_roll14_mean",
+      "importance": 0.0141
+    },
+    {
+      "feature": "q_roll30_max",
+      "importance": 0.0138
+    },
+    {
+      "feature": "q_ratio_lag5",
+      "importance": 0.0119
+    },
+    {
+      "feature": "p_roll14_sum",
+      "importance": 0.0111
+    }
+  ],
+  "latest_predictions": [
+    {
+      "station_id": "STA-KPS-01",
+      "name": "Hulu Kapuas",
+      "as_of_date": "2026-11-28",
+      "q_current": 3748.7,
+      "q_ratio": 0.957,
+      "probability_3d": 0.2451,
+      "forecast_max_3d": 4591.0,
+      "level": "SIAGA",
+      "reason": "prakiraan GloFAS melewati ambang siaga (tanpa dukungan model)",
+      "thresholds": {
+        "waspada": 3197.9,
+        "siaga": 3915.5,
+        "awas": 4344.1
+      }
+    },
+    {
+      "station_id": "STA-KPS-02",
+      "name": "Sintang",
+      "as_of_date": "2026-11-28",
+      "q_current": 4110.5,
+      "q_ratio": 0.927,
+      "probability_3d": 0.1572,
+      "forecast_max_3d": 4896.8,
+      "level": "SIAGA",
+      "reason": "prakiraan GloFAS melewati ambang siaga (tanpa dukungan model)",
+      "thresholds": {
+        "waspada": 3627.7,
+        "siaga": 4435.1,
+        "awas": 4907.5
+      }
+    },
+    {
+      "station_id": "STA-KPS-03",
+      "name": "Tanjung Perada",
+      "as_of_date": "2026-11-28",
+      "q_current": 5941.9,
+      "q_ratio": 0.873,
+      "probability_3d": 0.1022,
+      "forecast_max_3d": 6853.9,
+      "level": "SIAGA",
+      "reason": "prakiraan GloFAS melewati ambang siaga (tanpa dukungan model)",
+      "thresholds": {
+        "waspada": 5635.4,
+        "siaga": 6806.7,
+        "awas": 7602.3
+      }
+    },
+    {
+      "station_id": "STA-KPS-04",
+      "name": "Nanga Sepauk",
+      "as_of_date": "2026-11-28",
+      "q_current": 5941.9,
+      "q_ratio": 0.871,
+      "probability_3d": 0.1119,
+      "forecast_max_3d": 6759.8,
+      "level": "WASPADA",
+      "reason": "prakiraan mendekati ambang waspada",
+      "thresholds": {
+        "waspada": 5635.4,
+        "siaga": 6822.4,
+        "awas": 7619.8
+      }
+    }
+  ],
+  "features": [
+    "q_ratio",
+    "q_ratio_lag1",
+    "q_ratio_lag2",
+    "q_ratio_lag3",
+    "q_ratio_lag4",
+    "q_ratio_lag5",
+    "q_ratio_lag6",
+    "q_ratio_lag7",
+    "q_ratio_lag8",
+    "q_ratio_lag9",
+    "q_ratio_lag10",
+    "q_ratio_lag11",
+    "q_ratio_lag12",
+    "q_ratio_lag13",
+    "q_ratio_lag14",
+    "precip_lag1",
+    "precip_lag2",
+    "precip_lag3",
+    "precip_lag4",
+    "precip_lag5",
+    "precip_lag6",
+    "precip_lag7",
+    "q_roll3_mean",
+    "q_roll3_std",
+    "q_roll3_min",
+    "q_roll3_max",
+    "q_roll7_mean",
+    "q_roll7_std",
+    "q_roll7_min",
+    "q_roll7_max",
+    "q_roll14_mean",
+    "q_roll14_std",
+    "q_roll14_min",
+    "q_roll14_max",
+    "q_roll30_mean",
+    "q_roll30_std",
+    "q_roll30_min",
+    "q_roll30_max",
+    "p_roll3_sum",
+    "p_roll7_sum",
+    "p_roll14_sum",
+    "p_roll30_sum",
+    "q_change_1",
+    "q_change_3",
+    "q_change_7",
+    "dry_days",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "notes": [
+    "Ambang Q90 dihitung hanya dari periode latih untuk mencegah kebocoran.",
+    "Label memakai max debit H+1..H+3; baris 3 hari terakhir tidak dipakai untuk latih/uji.",
+    "Data uji adalah periode paling akhir, bukan acak \u2014 performa mencerminkan kondisi masa depan.",
+    "GloFAS beresolusi \u00b15 km sehingga dua stasiun berdekatan dapat memiliki hidrograf hampir identik."
+  ]
+}

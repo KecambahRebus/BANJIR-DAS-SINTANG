@@ -1,0 +1,20 @@
+{
+  "station_id": "STA-KPS-02",
+  "name": "Sintang",
+  "requested_lat": 0.1351,
+  "requested_lon": 111.4971,
+  "glofas_grid_lat": 0.12500381,
+  "glofas_grid_lon": 111.475006,
+  "era5_grid_lat": 0.17574692,
+  "era5_grid_lon": 111.482056,
+  "rows": 4350,
+  "date_min": "2015-01-01",
+  "date_max": "2026-11-28",
+  "attribution": {
+    "flood": "Open-Meteo Flood API / GloFAS (Copernicus EMS) \u2014 CC BY 4.0",
+    "rain": "Open-Meteo Archive API / ERA5 (ECMWF) \u2014 CC BY 4.0",
+    "forecast": "Open-Meteo Forecast API \u2014 CC BY 4.0"
+  },
+  "fetched_at_utc": "2026-11-29T07:40:11+00:00",
+  "note": "Titik grid GloFAS \u00b15 km dapat meleset dari lokasi stasiun sebenarnya."
+}

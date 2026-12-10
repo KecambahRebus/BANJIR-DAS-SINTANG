@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SIGAP KAPUAS â€” Command Center (Prototipe)</title>
+<link rel="stylesheet" href="/vendor/leaflet.css" />
+<link rel="stylesheet" href="/styles.css?v=8" />
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="38" height="38">
+        <path d="M4 30c6-6 10 6 16 0s10 6 16 0 8 2 8 2v8H4z" fill="#38bdf8" opacity=".9"/>
+        <path d="M4 20c6-6 10 6 16 0s10 6 16 0 8 2 8 2" fill="none" stroke="#7dd3fc" stroke-width="2.4"/>
+        <circle cx="34" cy="12" r="6" fill="#f5c542"/>
+      </svg>
+    </div>
+    <div>
+      <h1>SIGAP KAPUAS <span class="tagline">Command Center</span></h1>
+      <p>Sistem Informasi Gerak Cepat Peringatan Banjir DAS Kapuas Â· Kabupaten Sintang</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="sim-badge" title="Seluruh perangkat sensor dan poligon genangan adalah simulasi">SIMULASI</span>
+    <div class="clock"><span id="clock">--:--:--</span><small>WIB</small></div>
+    <div id="conn" class="conn conn-wait" role="status" aria-live="polite">
+      <span class="dot"></span><span id="connText">Menghubungkanâ€¦</span>
+    </div>
+  </div>
+</header>
+
+<div class="disclaimer" role="note">
+  <strong>PROTOTIPE PEMBELAJARAN</strong> â€” bukan sistem resmi dan tidak boleh dipakai sebagai dasar keputusan nyata.
+  Data hidrologi/cuaca/peta = nyata &amp; diatribusikan; sensor, batas desa (Voronoi), dan genangan = <b>SIMULASI</b>.
+</div>
+
+<div id="apiBanner" class="api-banner" hidden>
+  <span class="shape shape-awas" aria-hidden="true"></span>
+  <b>KONEKSI API TERPUTUS</b> â€” menampilkan data terakhir yang tersimpan. Jangan mengambil keputusan dari layar ini.
+</div>
+
+<main id="main">
+  <!-- STATUS -->
+  <section class="status-strip" aria-label="Status sistem">
+    <div class="status-hero" id="statusHero">
+      <div class="status-shape shape shape-normal" id="statusShape" aria-hidden="true"></div>
+      <div class="status-copy">
+        <span class="eyebrow">STATUS SAAT INI</span>
+        <strong id="statusLevel">MEMUAT</strong>
+        <small id="statusSub">Mengambil status stasiunâ€¦</small>
+      </div>
+    </div>
+    <div class="status-meta">
+      <div><span>Kesegaran data</span><strong id="freshness">â€”</strong></div>
+      <div><span>MQTT / gateway</span><strong id="mqttState">â€”</strong></div>
+      <div><span>Antrean node lokal</span><strong id="bufferState">â€”</strong></div>
+      <div><span>Sumber tercatat</span><strong id="sourceState">â€”</strong></div>
+    </div>
+  </section>
+
+  <section class="source-toolbar" aria-label="Sumber observasi utama">
+    <div>
+      <strong>Sumber observasi utama</strong>
+      <p class="muted">Mengubah sumber status, KPI, tabel, grafik historis, dan alert. Marker Wokwi hanya ditampilkan pada mode Node SIMULASI; prakiraan model tetap dari GloFAS.</p>
+    </div>
+    <label class="source-switch">
+      <span class="source-option on" id="sourceGlofasLabel">GloFAS</span>
+      <input id="sourceToggle" type="checkbox" role="switch" aria-label="Gunakan data node simulasi">
+      <span class="switch-track" aria-hidden="true"><i></i></span>
+      <span class="source-option" id="sourceNodeLabel">Node SIMULASI</span>
+    </label>
+  </section>
+
+  <!-- KPI -->
+  <section class="kpis" id="kpis" aria-label="Indikator utama">
+    <div class="kpi"><span class="kpi-label" id="kpiStationsLabel">Stasiun â‰¥ SIAGA</span><strong id="kpiStations">â€”</strong><small id="kpiStationsSub">dari 4 stasiun</small></div>
+    <div class="kpi"><span class="kpi-label">Desa terdampak</span><strong id="kpiVillages">â€”</strong><small id="kpiVillagesSub">skenario siaga</small></div>
+    <div class="kpi"><span class="kpi-label">Fasilitas â‰¤ 3 km</span><strong id="kpiFacilities">â€”</strong><small>dari area genangan</small></div>
+    <div class="kpi"><span class="kpi-label">Fasilitas kritis</span><strong id="kpiCritical">â€”</strong><small>RS / puskesmas / kepolisian</small></div>
+    <div class="kpi"><span class="kpi-label">Probabilitas 3 hari</span><strong id="kpiProb">â€”</strong><small>Model GloFAS · maksimum stasiun</small></div>
+    <div class="kpi"><span class="kpi-label">Data terakhir</span><strong id="kpiAge">â€”</strong><small id="kpiAgeSub">menunggu node</small></div>
+  </section>
+
+  <!-- PETA + ALERT + STASIUN -->
+  <section class="grid grid-main">
+    <div class="panel map-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Peta Situasi</h2>
+          <small class="map-scenario-note" id="mapScenarioNote">Menentukan genangan dari status stasiun…</small>
+          <p class="muted">Sungai Kapuas Â· koridor Sintangâ€“Sepauk Â· <span class="sim-inline">SIMULASI</span> untuk genangan &amp; batas desa</p>
+        </div>
+        <div class="layer-toggles" id="layerToggles" aria-label="Kontrol layer peta">
+          <label><input type="checkbox" data-layer="flood" checked> Genangan</label>
+          <label><input type="checkbox" data-layer="zone" checked> Zona 2 km</label>
+          <label><input type="checkbox" data-layer="villages" checked> Desa</label>
+          <label><input type="checkbox" data-layer="facilities" checked> Fasilitas</label>
+          <label><input type="checkbox" data-layer="stations" checked> Stasiun</label>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <div id="map" role="application" aria-label="Peta interaktif Sungai Kapuas dan area terdampak"></div>
+        <div class="map-legend" aria-label="Legenda peta">
+          <div><span class="shape shape-awas"></span> AWAS</div>
+          <div><span class="shape shape-siaga"></span> SIAGA</div>
+          <div><span class="shape shape-waspada"></span> WASPADA</div>
+          <div><span class="shape shape-normal"></span> NORMAL</div>
+          <div class="legend-sep"></div>
+          <div><span class="legend-dot wokwi"></span> Wokwi (simulasi)</div>
+          <div><span class="legend-poly flood"></span> Genangan <b>SIMULASI</b></div>
+          <div><span class="legend-poly zone"></span> Zona waspada 2 km</div>
+          <div><span class="legend-dot fac"></span> Fasilitas (OSM)</div>
+        </div>
+        <div class="map-stamp">SIMULASI</div>
+      </div>
+    </div>
+
+    <aside class="dashboard-side" aria-label="Alert dan ringkasan stasiun">
+      <div class="panel alerts-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Alert Berjenjang</h2>
+            <p class="muted">Urut prioritas Â· format CAP (apa, di mana, kepastian, tindakan, berlaku)</p>
+          </div>
+          <span class="pill" id="alertCount">0</span>
+        </div>
+        <div id="alertAgg" class="alert-agg"></div>
+        <div id="alerts" class="alerts" aria-live="polite"></div>
+      </div>
+
+      <div class="panel stations-panel">
+        <div class="panel-head">
+          <div><h2>Stasiun Debit Air</h2><p class="muted">Klik baris untuk melihat grafik</p></div>
+        </div>
+        <div class="table-wrap">
+          <table class="stations-table">
+            <thead><tr><th>Stasiun</th><th>Debit Air</th><th>Status</th><th>Model 3h</th><th>Baterai</th><th>Data</th></tr></thead>
+            <tbody id="stationRows"></tbody>
+          </table>
+        </div>
+        <div class="station-note" id="stationNote"></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- DETAIL GRAFIK -->
+  <section class="grid chart-section">
+    <div class="panel chart-panel">
+      <div class="panel-head">
+        <div>
+          <h2 id="chartHeading">Debit Air</h2>
+          <p class="muted" id="chartSub">Riwayat debit GloFAS + live node SIMULASI + prakiraan</p>
+        </div>
+        <div class="station-tabs" id="stationTabs" role="tablist"></div>
+      </div>
+      <div class="chart-latest" id="chartLatest" role="status">Menunggu data Supabase…</div>
+      <div class="chart-block">
+        <div class="chart-title">
+          <span id="historyMetricLabel">14 hari terakhir · debit air (m³/s)</span>
+          <span class="chart-tools">
+            <span class="seg seg-sm" id="sourceSeg" role="group" aria-label="Pilih sumber data grafik">
+              <button data-source="all" type="button">Gabung</button>
+              <button data-source="glofas" class="on" type="button">GloFAS</button>
+              <button data-source="node" type="button">Node SIMULASI</button>
+            </span>
+            <span class="chart-legend"><i class="lg-glofas"></i>GloFAS <i class="lg-live"></i>Node SIMULASI <i class="lg-fc"></i>Prakiraan</span>
+          </span>
+        </div>
+        <svg id="chartHistory" viewBox="0 0 900 260" role="img" aria-label="Grafik 14 hari"></svg>
+      </div>
+      <div class="chart-block">
+        <div class="chart-title"><span id="liveMetricLabel">Live 15 menit · debit air (m³/s) <span class="sim-inline">SIMULASI</span></span><span class="chart-legend"><i class="lg-live"></i>pembacaan node</span></div>
+        <svg id="chartLive" viewBox="0 0 900 170" role="img" aria-label="Grafik live 15 menit"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES + MODEL + BMKG -->
+  <section class="grid grid-three">
+    <div class="panel sources-panel">
+      <div class="panel-head"><div><h2>Sumber Data</h2><p class="muted">Atribusi &amp; kesegaran</p></div></div>
+      <div id="sources" class="sources"></div>
+    </div>
+    <div class="panel model-panel">
+      <div class="panel-head"><div><h2>Model Prediksi · IT_Banjir</h2><p class="muted" id="modelSub">Mode GloFAS · risiko debit melewati P90 dalam 3 hari</p></div></div>
+      <div id="modelBox" class="model-box"></div>
+    </div>
+    <div class="panel bmkg-panel">
+      <div class="panel-head"><div><h2>Prakiraan BMKG</h2><p class="muted" id="bmkgLoc">Desa Ladang, Sintang</p></div></div>
+      <div id="bmkg" class="bmkg"></div>
+      <div class="attrib" id="bmkgAttrib"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div>Prototipe SK3104 Â· IT in Disaster Management Â· Kelompok 3â€“4 orang Â· 2026</div>
+  <div>Data: Open-Meteo GloFAS/ERA5 (CC BY 4.0) Â· BMKG Â· Â© OpenStreetMap contributors (ODbL) Â· geoBoundaries (CC BY 4.0) Â· PetaBencana (CC BY-NC, rujukan)</div>
+</footer>
+
+<script src="/vendor/leaflet.js"></script>
+<script src="/app.js?v=17"></script>
+</body>
+</html>

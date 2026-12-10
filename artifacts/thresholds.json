@@ -1,0 +1,26 @@
+{
+  "STA-KPS-01": {
+    "waspada": 3197.9,
+    "siaga": 3915.5190000000007,
+    "awas": 4344.1,
+    "n_train_days": 3042
+  },
+  "STA-KPS-02": {
+    "waspada": 3627.6925,
+    "siaga": 4435.09,
+    "awas": 4907.515499999998,
+    "n_train_days": 3042
+  },
+  "STA-KPS-03": {
+    "waspada": 5635.38,
+    "siaga": 6806.69,
+    "awas": 7602.26,
+    "n_train_days": 3042
+  },
+  "STA-KPS-04": {
+    "waspada": 5635.38,
+    "siaga": 6822.39,
+    "awas": 7619.79,
+    "n_train_days": 3042
+  }
+}
