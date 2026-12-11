@@ -1,0 +1,4299 @@
+{
+  "started_at_utc": "2026-11-30T19:01:25+00:00",
+  "config": {
+    "duration_s": 20,
+    "interval_s": 0.5,
+    "warmup_s": 10.0,
+    "sample_s": 3.0,
+    "api": "http://127.0.0.1:8090",
+    "node_pid": 18988
+  },
+  "baseline": {
+    "readings_sim": 1641,
+    "readings_sim_distinct": 1641,
+    "alerts_node": 84,
+    "alerts_forecast": 4,
+    "gateway_received": 1725,
+    "recv_min": 1,
+    "recv_max": 1725,
+    "duplicates_stat": 964
+  },
+  "baseline_buffer": {
+    "total_outbox": 0,
+    "total_unsent_alarms": 0,
+    "total_readings": 0
+  },
+  "steps": {
+    "1_broker_stop": {
+      "at_utc": "2026-11-30T19:01:39+00:00",
+      "endpoint": {
+        "action": "stop",
+        "broker_up": false,
+        "started": false,
+        "now_utc": "2026-11-30T19:01:36.634409+00:00"
+      },
+      "mqtt_connected": false,
+      "broker_up": false
+    },
+    "2_outage": {
+      "at_utc": "2026-11-30T19:01:59+00:00",
+      "samples": [
+        {
+          "t_s": 0.0,
+          "at_utc": "2026-11-30T19:01:39+00:00",
+          "outbox": 36,
+          "unsent_alarms": 5,
+          "edge_readings": 96,
+          "data_age_s": 4.0,
+          "stale": false,
+          "mqtt_connected": false
+        },
+        {
+          "t_s": 3.1,
+          "at_utc": "2026-11-30T19:01:42+00:00",
+          "outbox": 61,
+          "unsent_alarms": 6,
+          "edge_readings": 120,
+          "data_age_s": 7.1,
+          "stale": false,
+          "mqtt_connected": false
+        },
+        {
+          "t_s": 6.2,
+          "at_utc": "2026-11-30T19:01:45+00:00",
+          "outbox": 85,
+          "unsent_alarms": 6,
+          "edge_readings": 144,
+          "data_age_s": 10.1,
+          "stale": false,
+          "mqtt_connected": false
+        },
+        {
+          "t_s": 9.2,
+          "at_utc": "2026-11-30T19:01:48+00:00",
+          "outbox": 109,
+          "unsent_alarms": 6,
+          "edge_readings": 168,
+          "data_age_s": 13.2,
+          "stale": false,
+          "mqtt_connected": false
+        },
+        {
+          "t_s": 12.3,
+          "at_utc": "2026-11-30T19:01:51+00:00",
+          "outbox": 133,
+          "unsent_alarms": 6,
+          "edge_readings": 192,
+          "data_age_s": 16.3,
+          "stale": false,
+          "mqtt_connected": false
+        },
+        {
+          "t_s": 15.4,
+          "at_utc": "2026-11-30T19:01:55+00:00",
+          "outbox": 158,
+          "unsent_alarms": 6,
+          "edge_readings": 217,
+          "data_age_s": 19.3,
+          "stale": false,
+          "mqtt_connected": false
+        },
+        {
+          "t_s": 18.4,
+          "at_utc": "2026-11-30T19:01:58+00:00",
+          "outbox": 182,
+          "unsent_alarms": 6,
+          "edge_readings": 241,
+          "data_age_s": 22.4,
+          "stale": false,
+          "mqtt_connected": false
+        }
+      ],
+      "max_outbox": 182,
+      "max_unsent_alarms": 6,
+      "max_data_age_s": 22.4,
+      "stale_seen": false,
+      "buffer": {
+        "total_outbox": 197,
+        "total_unsent_alarms": 6,
+        "total_readings": 256
+      },
+      "report": {
+        "readings_sim": 1707,
+        "readings_sim_distinct": 1707,
+        "alerts_node": 90,
+        "alerts_forecast": 4,
+        "gateway_received": 1797,
+        "recv_min": 1,
+        "recv_max": 1797,
+        "duplicates_stat": 964
+      },
+      "alarms_total_edge": 12,
+      "alarms_sent_edge": 6
+    },
+    "3_backlog": {
+      "at_utc": "2026-11-30T19:01:59+00:00",
+      "edge_readings": 256,
+      "alarms_total_edge": 12,
+      "outbox": 197,
+      "unsent_alarms": 6
+    },
+    "4_recovery": {
+      "at_utc": "2026-11-30T19:04:08+00:00",
+      "broker_start": {
+        "action": "start",
+        "broker_up": true,
+        "started": true,
+        "now_utc": "2026-11-30T19:02:00.853411+00:00"
+      },
+      "reconnected": true,
+      "t_reconnect_s": 15.9,
+      "t_live_s": 27.4,
+      "rto_s": 129.0,
+      "drained_live": true,
+      "final_drained": false,
+      "drain_samples": [
+        {
+          "t_s": 0.0,
+          "outbox": 306,
+          "unsent_alarms": 5
+        },
+        {
+          "t_s": 1.0,
+          "outbox": 274,
+          "unsent_alarms": 5
+        },
+        {
+          "t_s": 2.1,
+          "outbox": 237,
+          "unsent_alarms": 0
+        },
+        {
+          "t_s": 3.1,
+          "outbox": 205,
+          "unsent_alarms": 0
+        },
+        {
+          "t_s": 4.2,
+          "outbox": 173,
+          "unsent_alarms": 0
+        },
+        {
+          "t_s": 5.2,
+          "outbox": 136,
+          "unsent_alarms": 0
+        },
+        {
+          "t_s": 6.3,
+          "outbox": 104,
+          "unsent_alarms": 0
+        },
+        {
+          "t_s": 7.3,
+          "outbox": 60,
+          "unsent_alarms": 0
+        },
+        {
+          "t_s": 8.3,
+          "outbox": 25,
+          "unsent_alarms": 0
+        },
+        {
+          "t_s": 9.4,
+          "outbox": 28,
+          "unsent_alarms": 0
+        },
+        {
+          "t_s": 10.4,
+          "outbox": 23,
+          "unsent_alarms": 0
+        },
+        {
+          "t_s": 11.4,
+          "outbox": 0,
+          "unsent_alarms": 0
+        }
+      ],
+      "final_outbox": 1,
+      "final_unsent_alarms": 0,
+      "rows_after_restart": [
+        {
+          "recv_order": 1798,
+          "received_at": "2026-12-01T02:02:15.052000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-04",
+          "msg_id": "ALT-STA-KPS-04-WASPADA-20261130190202-69"
+        },
+        {
+          "recv_order": 1799,
+          "received_at": "2026-12-01T02:02:15.089000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-03",
+          "msg_id": "ALT-STA-KPS-03-SIAGA-20261130190135-17"
+        },
+        {
+          "recv_order": 1800,
+          "received_at": "2026-12-01T02:02:15.117000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-02",
+          "msg_id": "ALT-STA-KPS-02-SIAGA-20261130190136-19"
+        },
+        {
+          "recv_order": 1801,
+          "received_at": "2026-12-01T02:02:15.142000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-04",
+          "msg_id": "ALT-STA-KPS-04-SIAGA-20261130190204-73"
+        },
+        {
+          "recv_order": 1802,
+          "received_at": "2026-12-01T02:02:15.166000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-03",
+          "msg_id": "ALT-STA-KPS-03-AWAS-20261130190137-20"
+        },
+        {
+          "recv_order": 1803,
+          "received_at": "2026-12-01T02:02:15.191000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-02",
+          "msg_id": "ALT-STA-KPS-02-AWAS-20261130190137-21"
+        },
+        {
+          "recv_order": 1804,
+          "received_at": "2026-12-01T02:02:15.215000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-04",
+          "msg_id": "ALT-STA-KPS-04-AWAS-20261130190206-77"
+        },
+        {
+          "recv_order": 1805,
+          "received_at": "2026-12-01T02:02:15.239000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-03",
+          "msg_id": "ALT-STA-KPS-03-WASPADA-20261130190203-72"
+        },
+        {
+          "recv_order": 1806,
+          "received_at": "2026-12-01T02:02:15.263000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-02",
+          "msg_id": "ALT-STA-KPS-02-WASPADA-20261130190204-74"
+        },
+        {
+          "recv_order": 1807,
+          "received_at": "2026-12-01T02:02:15.287000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000094-ef19d4"
+        },
+        {
+          "recv_order": 1808,
+          "received_at": "2026-12-01T02:02:15.310000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-03",
+          "msg_id": "ALT-STA-KPS-03-SIAGA-20261130190206-77"
+        },
+        {
+          "recv_order": 1809,
+          "received_at": "2026-12-01T02:02:15.334000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-02",
+          "msg_id": "ALT-STA-KPS-02-SIAGA-20261130190207-79"
+        },
+        {
+          "recv_order": 1810,
+          "received_at": "2026-12-01T02:02:15.358000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000093-50a7a8"
+        },
+        {
+          "recv_order": 1811,
+          "received_at": "2026-12-01T02:02:15.384000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-03",
+          "msg_id": "ALT-STA-KPS-03-AWAS-20261130190207-80"
+        },
+        {
+          "recv_order": 1812,
+          "received_at": "2026-12-01T02:02:15.410000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-02",
+          "msg_id": "ALT-STA-KPS-02-AWAS-20261130190208-82"
+        },
+        {
+          "recv_order": 1813,
+          "received_at": "2026-12-01T02:02:15.432000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000092-52dd7c"
+        },
+        {
+          "recv_order": 1814,
+          "received_at": "2026-12-01T02:02:15.455000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000094-af169b"
+        },
+        {
+          "recv_order": 1815,
+          "received_at": "2026-12-01T02:02:15.476000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000094-e60400"
+        },
+        {
+          "recv_order": 1816,
+          "received_at": "2026-12-01T02:02:15.499000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000091-6b96cf"
+        },
+        {
+          "recv_order": 1817,
+          "received_at": "2026-12-01T02:02:15.521000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000093-c4584a"
+        },
+        {
+          "recv_order": 1818,
+          "received_at": "2026-12-01T02:02:15.544000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000093-26939c"
+        },
+        {
+          "recv_order": 1819,
+          "received_at": "2026-12-01T02:02:15.567000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000090-736da2"
+        },
+        {
+          "recv_order": 1820,
+          "received_at": "2026-12-01T02:02:15.590000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000092-2e0f5b"
+        },
+        {
+          "recv_order": 1821,
+          "received_at": "2026-12-01T02:02:15.616000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000089-588161"
+        },
+        {
+          "recv_order": 1822,
+          "received_at": "2026-12-01T02:02:15.648000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000092-82a3d5"
+        },
+        {
+          "recv_order": 1823,
+          "received_at": "2026-12-01T02:02:15.671000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000091-bfbf1d"
+        },
+        {
+          "recv_order": 1824,
+          "received_at": "2026-12-01T02:02:15.697000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000088-fa28bc"
+        },
+        {
+          "recv_order": 1825,
+          "received_at": "2026-12-01T02:02:15.725000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000091-f66b8e"
+        },
+        {
+          "recv_order": 1826,
+          "received_at": "2026-12-01T02:02:15.755000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000090-ba832f"
+        },
+        {
+          "recv_order": 1827,
+          "received_at": "2026-12-01T02:02:15.778000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000087-95bdf8"
+        },
+        {
+          "recv_order": 1828,
+          "received_at": "2026-12-01T02:02:15.799000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000090-22b7e1"
+        },
+        {
+          "recv_order": 1829,
+          "received_at": "2026-12-01T02:02:15.822000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000089-17470e"
+        },
+        {
+          "recv_order": 1830,
+          "received_at": "2026-12-01T02:02:15.844000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000086-5c3824"
+        },
+        {
+          "recv_order": 1831,
+          "received_at": "2026-12-01T02:02:15.867000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000089-d1acee"
+        },
+        {
+          "recv_order": 1832,
+          "received_at": "2026-12-01T02:02:15.892000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000088-f656f1"
+        },
+        {
+          "recv_order": 1833,
+          "received_at": "2026-12-01T02:02:15.917000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000085-5ce9a0"
+        },
+        {
+          "recv_order": 1834,
+          "received_at": "2026-12-01T02:02:15.943000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000088-4c3536"
+        },
+        {
+          "recv_order": 1835,
+          "received_at": "2026-12-01T02:02:15.966000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000084-24db86"
+        },
+        {
+          "recv_order": 1836,
+          "received_at": "2026-12-01T02:02:15.989000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000087-61ffdf"
+        },
+        {
+          "recv_order": 1837,
+          "received_at": "2026-12-01T02:02:16.010000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000087-1c1519"
+        },
+        {
+          "recv_order": 1838,
+          "received_at": "2026-12-01T02:02:16.031000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000083-1423c9"
+        },
+        {
+          "recv_order": 1839,
+          "received_at": "2026-12-01T02:02:16.055000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000086-0f3786"
+        },
+        {
+          "recv_order": 1840,
+          "received_at": "2026-12-01T02:02:16.080000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000086-b76130"
+        },
+        {
+          "recv_order": 1841,
+          "received_at": "2026-12-01T02:02:16.104000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000082-b21ce4"
+        },
+        {
+          "recv_order": 1842,
+          "received_at": "2026-12-01T02:02:16.127000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000085-e3323f"
+        },
+        {
+          "recv_order": 1843,
+          "received_at": "2026-12-01T02:02:16.148000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000085-2b1fde"
+        },
+        {
+          "recv_order": 1844,
+          "received_at": "2026-12-01T02:02:16.180000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000084-57004e"
+        },
+        {
+          "recv_order": 1845,
+          "received_at": "2026-12-01T02:02:16.211000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000081-8eac2d"
+        },
+        {
+          "recv_order": 1846,
+          "received_at": "2026-12-01T02:02:16.235000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000084-0cc8ca"
+        },
+        {
+          "recv_order": 1847,
+          "received_at": "2026-12-01T02:02:16.259000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000083-d4e472"
+        },
+        {
+          "recv_order": 1848,
+          "received_at": "2026-12-01T02:02:16.284000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000080-1c0334"
+        },
+        {
+          "recv_order": 1849,
+          "received_at": "2026-12-01T02:02:16.307000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000083-0f2350"
+        },
+        {
+          "recv_order": 1850,
+          "received_at": "2026-12-01T02:02:16.332000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000082-d0bd32"
+        },
+        {
+          "recv_order": 1851,
+          "received_at": "2026-12-01T02:02:16.354000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000079-9e1319"
+        },
+        {
+          "recv_order": 1852,
+          "received_at": "2026-12-01T02:02:16.376000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000082-a2accb"
+        },
+        {
+          "recv_order": 1853,
+          "received_at": "2026-12-01T02:02:16.399000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000081-13ab1d"
+        },
+        {
+          "recv_order": 1854,
+          "received_at": "2026-12-01T02:02:16.420000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000078-4389be"
+        },
+        {
+          "recv_order": 1855,
+          "received_at": "2026-12-01T02:02:16.442000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000081-0e915d"
+        },
+        {
+          "recv_order": 1856,
+          "received_at": "2026-12-01T02:02:16.468000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000080-2d3387"
+        },
+        {
+          "recv_order": 1857,
+          "received_at": "2026-12-01T02:02:16.491000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000077-c48e78"
+        },
+        {
+          "recv_order": 1858,
+          "received_at": "2026-12-01T02:02:16.514000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000080-1c66d5"
+        },
+        {
+          "recv_order": 1859,
+          "received_at": "2026-12-01T02:02:16.537000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000079-612f1d"
+        },
+        {
+          "recv_order": 1860,
+          "received_at": "2026-12-01T02:02:16.560000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000076-cd221b"
+        },
+        {
+          "recv_order": 1861,
+          "received_at": "2026-12-01T02:02:16.582000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000079-e36434"
+        },
+        {
+          "recv_order": 1862,
+          "received_at": "2026-12-01T02:02:16.604000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000078-036f07"
+        },
+        {
+          "recv_order": 1863,
+          "received_at": "2026-12-01T02:02:16.626000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000075-3f62d7"
+        },
+        {
+          "recv_order": 1864,
+          "received_at": "2026-12-01T02:02:16.651000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000078-df6499"
+        },
+        {
+          "recv_order": 1865,
+          "received_at": "2026-12-01T02:02:16.674000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000077-d04d1f"
+        },
+        {
+          "recv_order": 1866,
+          "received_at": "2026-12-01T02:02:16.696000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000074-3c47c9"
+        },
+        {
+          "recv_order": 1867,
+          "received_at": "2026-12-01T02:02:16.720000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000077-212dc9"
+        },
+        {
+          "recv_order": 1868,
+          "received_at": "2026-12-01T02:02:16.744000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000076-669b6c"
+        },
+        {
+          "recv_order": 1869,
+          "received_at": "2026-12-01T02:02:16.767000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000073-d09265"
+        },
+        {
+          "recv_order": 1870,
+          "received_at": "2026-12-01T02:02:16.792000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000076-c7663d"
+        },
+        {
+          "recv_order": 1871,
+          "received_at": "2026-12-01T02:02:16.816000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000075-04b154"
+        },
+        {
+          "recv_order": 1872,
+          "received_at": "2026-12-01T02:02:16.838000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000072-1ee2b0"
+        },
+        {
+          "recv_order": 1873,
+          "received_at": "2026-12-01T02:02:16.861000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000075-0a044f"
+        },
+        {
+          "recv_order": 1874,
+          "received_at": "2026-12-01T02:02:16.886000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000074-f68d71"
+        },
+        {
+          "recv_order": 1875,
+          "received_at": "2026-12-01T02:02:16.908000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000071-6cb810"
+        },
+        {
+          "recv_order": 1876,
+          "received_at": "2026-12-01T02:02:16.931000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000074-4a2461"
+        },
+        {
+          "recv_order": 1877,
+          "received_at": "2026-12-01T02:02:16.952000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000073-d899be"
+        },
+        {
+          "recv_order": 1878,
+          "received_at": "2026-12-01T02:02:16.977000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000070-5c069e"
+        },
+        {
+          "recv_order": 1879,
+          "received_at": "2026-12-01T02:02:17.003000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000073-1305cb"
+        },
+        {
+          "recv_order": 1880,
+          "received_at": "2026-12-01T02:02:17.025000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000072-5c3aec"
+        },
+        {
+          "recv_order": 1881,
+          "received_at": "2026-12-01T02:02:17.047000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000069-966b8b"
+        },
+        {
+          "recv_order": 1882,
+          "received_at": "2026-12-01T02:02:17.068000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000072-2cc977"
+        },
+        {
+          "recv_order": 1883,
+          "received_at": "2026-12-01T02:02:17.091000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000071-7f6fd1"
+        },
+        {
+          "recv_order": 1884,
+          "received_at": "2026-12-01T02:02:17.115000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000068-46f8cf"
+        },
+        {
+          "recv_order": 1885,
+          "received_at": "2026-12-01T02:02:17.137000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000071-3b90e4"
+        },
+        {
+          "recv_order": 1886,
+          "received_at": "2026-12-01T02:02:17.162000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000070-24d43e"
+        },
+        {
+          "recv_order": 1887,
+          "received_at": "2026-12-01T02:02:17.184000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000070-bddf45"
+        },
+        {
+          "recv_order": 1888,
+          "received_at": "2026-12-01T02:02:17.209000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-01",
+          "msg_id": "ALT-STA-KPS-01-SIAGA-20261130190138-22"
+        },
+        {
+          "recv_order": 1889,
+          "received_at": "2026-12-01T02:02:17.233000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-01",
+          "msg_id": "ALT-STA-KPS-01-AWAS-20261130190139-25"
+        },
+        {
+          "recv_order": 1890,
+          "received_at": "2026-12-01T02:02:17.257000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-01",
+          "msg_id": "ALT-STA-KPS-01-WASPADA-20261130190206-77"
+        },
+        {
+          "recv_order": 1891,
+          "received_at": "2026-12-01T02:02:17.280000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-01",
+          "msg_id": "ALT-STA-KPS-01-SIAGA-20261130190208-82"
+        },
+        {
+          "recv_order": 1892,
+          "received_at": "2026-12-01T02:02:17.303000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-01",
+          "msg_id": "ALT-STA-KPS-01-AWAS-20261130190210-86"
+        },
+        {
+          "recv_order": 1893,
+          "received_at": "2026-12-01T02:02:17.327000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000095-0583aa"
+        },
+        {
+          "recv_order": 1894,
+          "received_at": "2026-12-01T02:02:17.351000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000094-6930e8"
+        },
+        {
+          "recv_order": 1895,
+          "received_at": "2026-12-01T02:02:17.373000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000093-b35dec"
+        },
+        {
+          "recv_order": 1896,
+          "received_at": "2026-12-01T02:02:17.398000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000092-b4ac52"
+        },
+        {
+          "recv_order": 1897,
+          "received_at": "2026-12-01T02:02:17.423000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000091-01a6c1"
+        },
+        {
+          "recv_order": 1898,
+          "received_at": "2026-12-01T02:02:17.444000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000090-df321f"
+        },
+        {
+          "recv_order": 1899,
+          "received_at": "2026-12-01T02:02:17.467000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000089-bb2872"
+        },
+        {
+          "recv_order": 1900,
+          "received_at": "2026-12-01T02:02:17.489000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000088-5afa63"
+        },
+        {
+          "recv_order": 1901,
+          "received_at": "2026-12-01T02:02:17.512000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000087-38e7f5"
+        },
+        {
+          "recv_order": 1902,
+          "received_at": "2026-12-01T02:02:17.534000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000086-8eb23f"
+        },
+        {
+          "recv_order": 1903,
+          "received_at": "2026-12-01T02:02:17.556000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000085-48c2f4"
+        },
+        {
+          "recv_order": 1904,
+          "received_at": "2026-12-01T02:02:17.583000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000084-251c99"
+        },
+        {
+          "recv_order": 1905,
+          "received_at": "2026-12-01T02:02:17.608000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000083-3bed79"
+        },
+        {
+          "recv_order": 1906,
+          "received_at": "2026-12-01T02:02:17.635000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000082-6ca891"
+        },
+        {
+          "recv_order": 1907,
+          "received_at": "2026-12-01T02:02:17.663000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000081-cd8788"
+        },
+        {
+          "recv_order": 1908,
+          "received_at": "2026-12-01T02:02:17.687000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000080-21d7f2"
+        },
+        {
+          "recv_order": 1909,
+          "received_at": "2026-12-01T02:02:17.715000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000079-0550a5"
+        },
+        {
+          "recv_order": 1910,
+          "received_at": "2026-12-01T02:02:17.740000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000078-a028b1"
+        },
+        {
+          "recv_order": 1911,
+          "received_at": "2026-12-01T02:02:17.762000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000077-cc6f99"
+        },
+        {
+          "recv_order": 1912,
+          "received_at": "2026-12-01T02:02:17.786000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000076-ac558b"
+        },
+        {
+          "recv_order": 1913,
+          "received_at": "2026-12-01T02:02:17.811000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000075-ce9730"
+        },
+        {
+          "recv_order": 1914,
+          "received_at": "2026-12-01T02:02:17.838000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000074-c60636"
+        },
+        {
+          "recv_order": 1915,
+          "received_at": "2026-12-01T02:02:17.862000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000073-83064e"
+        },
+        {
+          "recv_order": 1916,
+          "received_at": "2026-12-01T02:02:17.887000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000072-8eb35a"
+        },
+        {
+          "recv_order": 1917,
+          "received_at": "2026-12-01T02:02:17.908000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000071-54f032"
+        },
+        {
+          "recv_order": 1918,
+          "received_at": "2026-12-01T02:02:17.932000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000095-f21e7b"
+        },
+        {
+          "recv_order": 1919,
+          "received_at": "2026-12-01T02:02:17.954000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000095-ded4a3"
+        },
+        {
+          "recv_order": 1920,
+          "received_at": "2026-12-01T02:02:17.977000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000095-18ee29"
+        },
+        {
+          "recv_order": 1921,
+          "received_at": "2026-12-01T02:02:17.999000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000069-633940"
+        },
+        {
+          "recv_order": 1922,
+          "received_at": "2026-12-01T02:02:18.020000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000067-5b7d3b"
+        },
+        {
+          "recv_order": 1923,
+          "received_at": "2026-12-01T02:02:18.043000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000069-22aa4f"
+        },
+        {
+          "recv_order": 1924,
+          "received_at": "2026-12-01T02:02:18.066000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000068-ff65e5"
+        },
+        {
+          "recv_order": 1925,
+          "received_at": "2026-12-01T02:02:18.089000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000066-6f0006"
+        },
+        {
+          "recv_order": 1926,
+          "received_at": "2026-12-01T02:02:18.112000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000068-f06037"
+        },
+        {
+          "recv_order": 1927,
+          "received_at": "2026-12-01T02:02:18.134000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000067-527f55"
+        },
+        {
+          "recv_order": 1928,
+          "received_at": "2026-12-01T02:02:18.156000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000067-c5c342"
+        },
+        {
+          "recv_order": 1929,
+          "received_at": "2026-12-01T02:02:18.180000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000065-2ab7c2"
+        },
+        {
+          "recv_order": 1930,
+          "received_at": "2026-12-01T02:02:18.203000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000066-8f02b9"
+        },
+        {
+          "recv_order": 1931,
+          "received_at": "2026-12-01T02:02:18.228000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000064-dd8361"
+        },
+        {
+          "recv_order": 1932,
+          "received_at": "2026-12-01T02:02:18.251000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000066-47e7a2"
+        },
+        {
+          "recv_order": 1933,
+          "received_at": "2026-12-01T02:02:18.274000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000065-f4b968"
+        },
+        {
+          "recv_order": 1934,
+          "received_at": "2026-12-01T02:02:18.295000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000063-aaec3d"
+        },
+        {
+          "recv_order": 1935,
+          "received_at": "2026-12-01T02:02:18.318000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000065-e23f68"
+        },
+        {
+          "recv_order": 1936,
+          "received_at": "2026-12-01T02:02:18.344000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000064-81f57c"
+        },
+        {
+          "recv_order": 1937,
+          "received_at": "2026-12-01T02:02:18.369000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000062-485f1b"
+        },
+        {
+          "recv_order": 1938,
+          "received_at": "2026-12-01T02:02:18.391000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000064-16c7b2"
+        },
+        {
+          "recv_order": 1939,
+          "received_at": "2026-12-01T02:02:18.413000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000063-94c2a3"
+        },
+        {
+          "recv_order": 1940,
+          "received_at": "2026-12-01T02:02:18.435000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000061-0a5c2a"
+        },
+        {
+          "recv_order": 1941,
+          "received_at": "2026-12-01T02:02:18.457000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000063-a7f9c2"
+        },
+        {
+          "recv_order": 1942,
+          "received_at": "2026-12-01T02:02:18.480000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000062-d8ae5b"
+        },
+        {
+          "recv_order": 1943,
+          "received_at": "2026-12-01T02:02:18.503000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000060-9fa133"
+        },
+        {
+          "recv_order": 1944,
+          "received_at": "2026-12-01T02:02:18.524000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000062-60086a"
+        },
+        {
+          "recv_order": 1945,
+          "received_at": "2026-12-01T02:02:18.546000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000061-c31e3b"
+        },
+        {
+          "recv_order": 1946,
+          "received_at": "2026-12-01T02:02:18.568000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000059-555a95"
+        },
+        {
+          "recv_order": 1947,
+          "received_at": "2026-12-01T02:02:18.590000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000061-5723ae"
+        },
+        {
+          "recv_order": 1948,
+          "received_at": "2026-12-01T02:02:18.612000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000060-279835"
+        },
+        {
+          "recv_order": 1949,
+          "received_at": "2026-12-01T02:02:18.636000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000058-68a2d0"
+        },
+        {
+          "recv_order": 1950,
+          "received_at": "2026-12-01T02:02:18.659000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000059-b9fd7e"
+        },
+        {
+          "recv_order": 1951,
+          "received_at": "2026-12-01T02:02:18.683000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000060-08dac5"
+        },
+        {
+          "recv_order": 1952,
+          "received_at": "2026-12-01T02:02:18.705000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000057-60fa6f"
+        },
+        {
+          "recv_order": 1953,
+          "received_at": "2026-12-01T02:02:18.729000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000058-e014db"
+        },
+        {
+          "recv_order": 1954,
+          "received_at": "2026-12-01T02:02:18.754000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000059-f8cf5e"
+        },
+        {
+          "recv_order": 1955,
+          "received_at": "2026-12-01T02:02:18.777000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000056-a60404"
+        },
+        {
+          "recv_order": 1956,
+          "received_at": "2026-12-01T02:02:18.800000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000057-462daf"
+        },
+        {
+          "recv_order": 1957,
+          "received_at": "2026-12-01T02:02:18.823000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000055-2f01fe"
+        },
+        {
+          "recv_order": 1958,
+          "received_at": "2026-12-01T02:02:18.847000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000058-bcbe48"
+        },
+        {
+          "recv_order": 1959,
+          "received_at": "2026-12-01T02:02:18.874000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000056-e0b641"
+        },
+        {
+          "recv_order": 1960,
+          "received_at": "2026-12-01T02:02:18.900000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000054-803fea"
+        },
+        {
+          "recv_order": 1961,
+          "received_at": "2026-12-01T02:02:18.923000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000057-99c44c"
+        },
+        {
+          "recv_order": 1962,
+          "received_at": "2026-12-01T02:02:18.947000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000055-1ae45f"
+        },
+        {
+          "recv_order": 1963,
+          "received_at": "2026-12-01T02:02:18.969000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000053-c9c2ca"
+        },
+        {
+          "recv_order": 1964,
+          "received_at": "2026-12-01T02:02:18.993000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000056-f5d3cd"
+        },
+        {
+          "recv_order": 1965,
+          "received_at": "2026-12-01T02:02:19.016000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000054-a3cc5a"
+        },
+        {
+          "recv_order": 1966,
+          "received_at": "2026-12-01T02:02:19.039000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000052-baae2b"
+        },
+        {
+          "recv_order": 1967,
+          "received_at": "2026-12-01T02:02:19.062000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000055-523402"
+        },
+        {
+          "recv_order": 1968,
+          "received_at": "2026-12-01T02:02:19.086000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000053-093a08"
+        },
+        {
+          "recv_order": 1969,
+          "received_at": "2026-12-01T02:02:19.112000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000051-3719f4"
+        },
+        {
+          "recv_order": 1970,
+          "received_at": "2026-12-01T02:02:19.138000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000054-4016f3"
+        },
+        {
+          "recv_order": 1971,
+          "received_at": "2026-12-01T02:02:19.161000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000050-c7acbb"
+        },
+        {
+          "recv_order": 1972,
+          "received_at": "2026-12-01T02:02:19.184000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000052-cf9cad"
+        },
+        {
+          "recv_order": 1973,
+          "received_at": "2026-12-01T02:02:19.206000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000053-5f9e13"
+        },
+        {
+          "recv_order": 1974,
+          "received_at": "2026-12-01T02:02:19.230000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000049-dba2c1"
+        },
+        {
+          "recv_order": 1975,
+          "received_at": "2026-12-01T02:02:19.255000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000051-fec3b0"
+        },
+        {
+          "recv_order": 1976,
+          "received_at": "2026-12-01T02:02:19.279000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000052-cf54a3"
+        },
+        {
+          "recv_order": 1977,
+          "received_at": "2026-12-01T02:02:19.303000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000048-f4c50a"
+        },
+        {
+          "recv_order": 1978,
+          "received_at": "2026-12-01T02:02:19.326000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000050-b2d68d"
+        },
+        {
+          "recv_order": 1979,
+          "received_at": "2026-12-01T02:02:19.350000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000051-e36367"
+        },
+        {
+          "recv_order": 1980,
+          "received_at": "2026-12-01T02:02:19.372000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000047-dabbdc"
+        },
+        {
+          "recv_order": 1981,
+          "received_at": "2026-12-01T02:02:19.396000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000050-889951"
+        },
+        {
+          "recv_order": 1982,
+          "received_at": "2026-12-01T02:02:19.420000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000049-832893"
+        },
+        {
+          "recv_order": 1983,
+          "received_at": "2026-12-01T02:02:19.447000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000046-97678c"
+        },
+        {
+          "recv_order": 1984,
+          "received_at": "2026-12-01T02:02:19.469000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000049-d3bcaf"
+        },
+        {
+          "recv_order": 1985,
+          "received_at": "2026-12-01T02:02:19.493000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000048-d4f117"
+        },
+        {
+          "recv_order": 1986,
+          "received_at": "2026-12-01T02:02:19.517000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000045-c6c98f"
+        },
+        {
+          "recv_order": 1987,
+          "received_at": "2026-12-01T02:02:19.540000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000048-db9c62"
+        },
+        {
+          "recv_order": 1988,
+          "received_at": "2026-12-01T02:02:19.564000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000044-2ae8b7"
+        },
+        {
+          "recv_order": 1989,
+          "received_at": "2026-12-01T02:02:19.591000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000047-e41068"
+        },
+        {
+          "recv_order": 1990,
+          "received_at": "2026-12-01T02:02:19.616000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000047-eea6a5"
+        },
+        {
+          "recv_order": 1991,
+          "received_at": "2026-12-01T02:02:19.640000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000043-d62792"
+        },
+        {
+          "recv_order": 1992,
+          "received_at": "2026-12-01T02:02:19.666000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000046-a11c3d"
+        },
+        {
+          "recv_order": 1993,
+          "received_at": "2026-12-01T02:02:19.693000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000046-f88a00"
+        },
+        {
+          "recv_order": 1994,
+          "received_at": "2026-12-01T02:02:19.719000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000042-551cfb"
+        },
+        {
+          "recv_order": 1995,
+          "received_at": "2026-12-01T02:02:19.742000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000045-80c617"
+        },
+        {
+          "recv_order": 1996,
+          "received_at": "2026-12-01T02:02:19.768000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000045-5d4de7"
+        },
+        {
+          "recv_order": 1997,
+          "received_at": "2026-12-01T02:02:19.792000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000041-2b8099"
+        },
+        {
+          "recv_order": 1998,
+          "received_at": "2026-12-01T02:02:19.816000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000044-363275"
+        },
+        {
+          "recv_order": 1999,
+          "received_at": "2026-12-01T02:02:19.839000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000044-4eca55"
+        },
+        {
+          "recv_order": 2000,
+          "received_at": "2026-12-01T02:02:19.863000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000040-9351b1"
+        },
+        {
+          "recv_order": 2001,
+          "received_at": "2026-12-01T02:02:19.889000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000043-a708aa"
+        },
+        {
+          "recv_order": 2002,
+          "received_at": "2026-12-01T02:02:19.916000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000043-6fbb1b"
+        },
+        {
+          "recv_order": 2003,
+          "received_at": "2026-12-01T02:02:19.940000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000039-eb7819"
+        },
+        {
+          "recv_order": 2004,
+          "received_at": "2026-12-01T02:02:19.963000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000042-f6108e"
+        },
+        {
+          "recv_order": 2005,
+          "received_at": "2026-12-01T02:02:19.987000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000042-f5110d"
+        },
+        {
+          "recv_order": 2006,
+          "received_at": "2026-12-01T02:02:20.011000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000041-87f609"
+        },
+        {
+          "recv_order": 2007,
+          "received_at": "2026-12-01T02:02:20.034000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000041-a32343"
+        },
+        {
+          "recv_order": 2008,
+          "received_at": "2026-12-01T02:02:20.063000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000096-455749"
+        },
+        {
+          "recv_order": 2009,
+          "received_at": "2026-12-01T02:02:20.087000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000070-7d862a"
+        },
+        {
+          "recv_order": 2010,
+          "received_at": "2026-12-01T02:02:20.112000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000069-0e0d81"
+        },
+        {
+          "recv_order": 2011,
+          "received_at": "2026-12-01T02:02:20.135000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000068-fd27f2"
+        },
+        {
+          "recv_order": 2012,
+          "received_at": "2026-12-01T02:02:20.159000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000067-c2711f"
+        },
+        {
+          "recv_order": 2013,
+          "received_at": "2026-12-01T02:02:20.184000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000066-6a34b1"
+        },
+        {
+          "recv_order": 2014,
+          "received_at": "2026-12-01T02:02:20.207000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000065-a83c04"
+        },
+        {
+          "recv_order": 2015,
+          "received_at": "2026-12-01T02:02:20.231000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000064-36664c"
+        },
+        {
+          "recv_order": 2016,
+          "received_at": "2026-12-01T02:02:20.256000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000063-6077f3"
+        },
+        {
+          "recv_order": 2017,
+          "received_at": "2026-12-01T02:02:20.281000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000062-45b51a"
+        },
+        {
+          "recv_order": 2018,
+          "received_at": "2026-12-01T02:02:20.305000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000061-29c286"
+        },
+        {
+          "recv_order": 2019,
+          "received_at": "2026-12-01T02:02:20.328000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000060-6670c7"
+        },
+        {
+          "recv_order": 2020,
+          "received_at": "2026-12-01T02:02:20.352000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000059-3b39f2"
+        },
+        {
+          "recv_order": 2021,
+          "received_at": "2026-12-01T02:02:20.375000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000058-1cdf60"
+        },
+        {
+          "recv_order": 2022,
+          "received_at": "2026-12-01T02:02:20.400000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000057-5c3a3b"
+        },
+        {
+          "recv_order": 2023,
+          "received_at": "2026-12-01T02:02:20.423000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000056-a915e3"
+        },
+        {
+          "recv_order": 2024,
+          "received_at": "2026-12-01T02:02:20.446000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000055-b2bd95"
+        },
+        {
+          "recv_order": 2025,
+          "received_at": "2026-12-01T02:02:20.469000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000054-3f2256"
+        },
+        {
+          "recv_order": 2026,
+          "received_at": "2026-12-01T02:02:20.493000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000053-b54261"
+        },
+        {
+          "recv_order": 2027,
+          "received_at": "2026-12-01T02:02:20.517000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000052-3292f2"
+        },
+        {
+          "recv_order": 2028,
+          "received_at": "2026-12-01T02:02:20.540000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000051-4d1e1f"
+        },
+        {
+          "recv_order": 2029,
+          "received_at": "2026-12-01T02:02:20.563000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000050-72a6c1"
+        },
+        {
+          "recv_order": 2030,
+          "received_at": "2026-12-01T02:02:20.589000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000049-fd8c64"
+        },
+        {
+          "recv_order": 2031,
+          "received_at": "2026-12-01T02:02:20.614000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000048-6de09e"
+        },
+        {
+          "recv_order": 2032,
+          "received_at": "2026-12-01T02:02:20.637000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000047-9a51c5"
+        },
+        {
+          "recv_order": 2033,
+          "received_at": "2026-12-01T02:02:20.661000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000046-77399d"
+        },
+        {
+          "recv_order": 2034,
+          "received_at": "2026-12-01T02:02:20.686000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000045-fcf9a3"
+        },
+        {
+          "recv_order": 2035,
+          "received_at": "2026-12-01T02:02:20.712000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000044-8edf26"
+        },
+        {
+          "recv_order": 2036,
+          "received_at": "2026-12-01T02:02:20.735000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000043-89691d"
+        },
+        {
+          "recv_order": 2037,
+          "received_at": "2026-12-01T02:02:20.761000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000042-7001e0"
+        },
+        {
+          "recv_order": 2038,
+          "received_at": "2026-12-01T02:02:20.784000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000096-12fcfa"
+        },
+        {
+          "recv_order": 2039,
+          "received_at": "2026-12-01T02:02:20.808000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000096-bf4ed2"
+        },
+        {
+          "recv_order": 2040,
+          "received_at": "2026-12-01T02:02:20.831000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000038-2ffc34"
+        },
+        {
+          "recv_order": 2041,
+          "received_at": "2026-12-01T02:02:20.855000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000096-fa9b2e"
+        },
+        {
+          "recv_order": 2042,
+          "received_at": "2026-12-01T02:02:20.878000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000040-eb21e6"
+        },
+        {
+          "recv_order": 2043,
+          "received_at": "2026-12-01T02:02:20.905000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000037-b380f3"
+        },
+        {
+          "recv_order": 2044,
+          "received_at": "2026-12-01T02:02:20.929000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000040-b1e4e1"
+        },
+        {
+          "recv_order": 2045,
+          "received_at": "2026-12-01T02:02:20.960000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000039-3fbaa5"
+        },
+        {
+          "recv_order": 2046,
+          "received_at": "2026-12-01T02:02:20.984000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000036-38852c"
+        },
+        {
+          "recv_order": 2047,
+          "received_at": "2026-12-01T02:02:21.009000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000039-1cc1cd"
+        },
+        {
+          "recv_order": 2048,
+          "received_at": "2026-12-01T02:02:21.035000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000038-eebc9a"
+        },
+        {
+          "recv_order": 2049,
+          "received_at": "2026-12-01T02:02:21.058000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000038-0d1cf3"
+        },
+        {
+          "recv_order": 2050,
+          "received_at": "2026-12-01T02:02:21.083000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000037-34cc8e"
+        },
+        {
+          "recv_order": 2051,
+          "received_at": "2026-12-01T02:02:21.107000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000037-31e66a"
+        },
+        {
+          "recv_order": 2052,
+          "received_at": "2026-12-01T02:02:21.131000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000036-a57ac6"
+        },
+        {
+          "recv_order": 2053,
+          "received_at": "2026-12-01T02:02:21.154000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000035-212ce0"
+        },
+        {
+          "recv_order": 2054,
+          "received_at": "2026-12-01T02:02:21.180000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000036-0077ab"
+        },
+        {
+          "recv_order": 2055,
+          "received_at": "2026-12-01T02:02:21.203000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000035-ffe71b"
+        },
+        {
+          "recv_order": 2056,
+          "received_at": "2026-12-01T02:02:21.226000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000035-2b2e4e"
+        },
+        {
+          "recv_order": 2057,
+          "received_at": "2026-12-01T02:02:21.250000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000034-22e3a2"
+        },
+        {
+          "recv_order": 2058,
+          "received_at": "2026-12-01T02:02:21.281000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000034-65822c"
+        },
+        {
+          "recv_order": 2059,
+          "received_at": "2026-12-01T02:02:21.311000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000034-d58530"
+        },
+        {
+          "recv_order": 2060,
+          "received_at": "2026-12-01T02:02:21.334000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000033-7d0807"
+        },
+        {
+          "recv_order": 2061,
+          "received_at": "2026-12-01T02:02:21.357000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000033-1e60f0"
+        },
+        {
+          "recv_order": 2062,
+          "received_at": "2026-12-01T02:02:21.381000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000033-7dd6af"
+        },
+        {
+          "recv_order": 2063,
+          "received_at": "2026-12-01T02:02:21.405000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000032-b5aee0"
+        },
+        {
+          "recv_order": 2064,
+          "received_at": "2026-12-01T02:02:21.430000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000032-b15240"
+        },
+        {
+          "recv_order": 2065,
+          "received_at": "2026-12-01T02:02:21.458000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000032-6d310a"
+        },
+        {
+          "recv_order": 2066,
+          "received_at": "2026-12-01T02:02:21.485000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000031-81d1b5"
+        },
+        {
+          "recv_order": 2067,
+          "received_at": "2026-12-01T02:02:21.509000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000031-5bea10"
+        },
+        {
+          "recv_order": 2068,
+          "received_at": "2026-12-01T02:02:21.534000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000031-0fdaf8"
+        },
+        {
+          "recv_order": 2069,
+          "received_at": "2026-12-01T02:02:21.562000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000030-6cf1d9"
+        },
+        {
+          "recv_order": 2070,
+          "received_at": "2026-12-01T02:02:21.593000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000030-44b455"
+        },
+        {
+          "recv_order": 2071,
+          "received_at": "2026-12-01T02:02:21.621000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000029-ad8a69"
+        },
+        {
+          "recv_order": 2072,
+          "received_at": "2026-12-01T02:02:21.649000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000030-1be1da"
+        },
+        {
+          "recv_order": 2073,
+          "received_at": "2026-12-01T02:02:21.677000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000029-e444cf"
+        },
+        {
+          "recv_order": 2074,
+          "received_at": "2026-12-01T02:02:21.705000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000028-c5ec7e"
+        },
+        {
+          "recv_order": 2075,
+          "received_at": "2026-12-01T02:02:21.732000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000027-092f01"
+        },
+        {
+          "recv_order": 2076,
+          "received_at": "2026-12-01T02:02:21.760000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000028-44266b"
+        },
+        {
+          "recv_order": 2077,
+          "received_at": "2026-12-01T02:02:21.788000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000029-0c18bb"
+        },
+        {
+          "recv_order": 2078,
+          "received_at": "2026-12-01T02:02:21.819000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000026-ae9fa5"
+        },
+        {
+          "recv_order": 2079,
+          "received_at": "2026-12-01T02:02:21.846000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000027-0b8cc1"
+        },
+        {
+          "recv_order": 2080,
+          "received_at": "2026-12-01T02:02:21.873000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000028-b5dcbf"
+        },
+        {
+          "recv_order": 2081,
+          "received_at": "2026-12-01T02:02:21.901000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000025-4b329b"
+        },
+        {
+          "recv_order": 2082,
+          "received_at": "2026-12-01T02:02:21.923000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000026-635e4b"
+        },
+        {
+          "recv_order": 2083,
+          "received_at": "2026-12-01T02:02:21.948000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000027-6ea852"
+        },
+        {
+          "recv_order": 2084,
+          "received_at": "2026-12-01T02:02:21.976000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000024-617d15"
+        },
+        {
+          "recv_order": 2085,
+          "received_at": "2026-12-01T02:02:22.004000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000025-a41a38"
+        },
+        {
+          "recv_order": 2086,
+          "received_at": "2026-12-01T02:02:22.030000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000026-40c720"
+        },
+        {
+          "recv_order": 2087,
+          "received_at": "2026-12-01T02:02:22.053000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000023-26b58c"
+        },
+        {
+          "recv_order": 2088,
+          "received_at": "2026-12-01T02:02:22.077000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000024-a382f3"
+        },
+        {
+          "recv_order": 2089,
+          "received_at": "2026-12-01T02:02:22.101000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000025-3150c8"
+        },
+        {
+          "recv_order": 2090,
+          "received_at": "2026-12-01T02:02:22.125000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000022-bb3f80"
+        },
+        {
+          "recv_order": 2091,
+          "received_at": "2026-12-01T02:02:22.148000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000023-95d5da"
+        },
+        {
+          "recv_order": 2092,
+          "received_at": "2026-12-01T02:02:22.172000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000024-9606cc"
+        },
+        {
+          "recv_order": 2093,
+          "received_at": "2026-12-01T02:02:22.196000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000021-c99315"
+        },
+        {
+          "recv_order": 2094,
+          "received_at": "2026-12-01T02:02:22.219000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000022-265799"
+        },
+        {
+          "recv_order": 2095,
+          "received_at": "2026-12-01T02:02:22.242000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000023-436974"
+        },
+        {
+          "recv_order": 2096,
+          "received_at": "2026-12-01T02:02:22.266000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000020-bf77d5"
+        },
+        {
+          "recv_order": 2097,
+          "received_at": "2026-12-01T02:02:22.290000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000021-e1311b"
+        },
+        {
+          "recv_order": 2098,
+          "received_at": "2026-12-01T02:02:22.315000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000022-b78871"
+        },
+        {
+          "recv_order": 2099,
+          "received_at": "2026-12-01T02:02:22.339000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000019-4207a0"
+        },
+        {
+          "recv_order": 2100,
+          "received_at": "2026-12-01T02:02:22.362000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000020-f053ba"
+        },
+        {
+          "recv_order": 2101,
+          "received_at": "2026-12-01T02:02:22.386000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000021-7e6145"
+        },
+        {
+          "recv_order": 2102,
+          "received_at": "2026-12-01T02:02:22.410000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000018-a86dc6"
+        },
+        {
+          "recv_order": 2103,
+          "received_at": "2026-12-01T02:02:22.433000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000019-623f4e"
+        },
+        {
+          "recv_order": 2104,
+          "received_at": "2026-12-01T02:02:22.456000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000020-56d97c"
+        },
+        {
+          "recv_order": 2105,
+          "received_at": "2026-12-01T02:02:22.479000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000018-30a302"
+        },
+        {
+          "recv_order": 2106,
+          "received_at": "2026-12-01T02:02:22.504000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000017-c26935"
+        },
+        {
+          "recv_order": 2107,
+          "received_at": "2026-12-01T02:02:22.528000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000019-fbba21"
+        },
+        {
+          "recv_order": 2108,
+          "received_at": "2026-12-01T02:02:22.559000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000018-09366d"
+        },
+        {
+          "recv_order": 2109,
+          "received_at": "2026-12-01T02:02:22.589000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000017-42fa5b"
+        },
+        {
+          "recv_order": 2110,
+          "received_at": "2026-12-01T02:02:22.617000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000097-a30e57"
+        },
+        {
+          "recv_order": 2111,
+          "received_at": "2026-12-01T02:02:22.645000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000041-24e956"
+        },
+        {
+          "recv_order": 2112,
+          "received_at": "2026-12-01T02:02:22.668000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000040-6d41cc"
+        },
+        {
+          "recv_order": 2113,
+          "received_at": "2026-12-01T02:02:22.692000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000039-f4562d"
+        },
+        {
+          "recv_order": 2114,
+          "received_at": "2026-12-01T02:02:22.716000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000038-8f8cee"
+        },
+        {
+          "recv_order": 2115,
+          "received_at": "2026-12-01T02:02:22.741000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000037-791a8d"
+        },
+        {
+          "recv_order": 2116,
+          "received_at": "2026-12-01T02:02:22.764000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000036-7b18fa"
+        },
+        {
+          "recv_order": 2117,
+          "received_at": "2026-12-01T02:02:22.788000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000035-48f8d5"
+        },
+        {
+          "recv_order": 2118,
+          "received_at": "2026-12-01T02:02:22.812000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000034-a3fb28"
+        },
+        {
+          "recv_order": 2119,
+          "received_at": "2026-12-01T02:02:22.837000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000033-735dbf"
+        },
+        {
+          "recv_order": 2120,
+          "received_at": "2026-12-01T02:02:22.860000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000032-c31bd7"
+        },
+        {
+          "recv_order": 2121,
+          "received_at": "2026-12-01T02:02:22.882000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000031-dedb2d"
+        },
+        {
+          "recv_order": 2122,
+          "received_at": "2026-12-01T02:02:22.908000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000030-0e214a"
+        },
+        {
+          "recv_order": 2123,
+          "received_at": "2026-12-01T02:02:22.932000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000029-b8e0c5"
+        },
+        {
+          "recv_order": 2124,
+          "received_at": "2026-12-01T02:02:22.954000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000028-04a073"
+        },
+        {
+          "recv_order": 2125,
+          "received_at": "2026-12-01T02:02:22.977000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000027-931f73"
+        },
+        {
+          "recv_order": 2126,
+          "received_at": "2026-12-01T02:02:23.004000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000026-5d484d"
+        },
+        {
+          "recv_order": 2127,
+          "received_at": "2026-12-01T02:02:23.032000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000025-3decea"
+        },
+        {
+          "recv_order": 2128,
+          "received_at": "2026-12-01T02:02:23.057000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000024-275f50"
+        },
+        {
+          "recv_order": 2129,
+          "received_at": "2026-12-01T02:02:23.080000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000023-4478a9"
+        },
+        {
+          "recv_order": 2130,
+          "received_at": "2026-12-01T02:02:23.103000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000022-fb7247"
+        },
+        {
+          "recv_order": 2131,
+          "received_at": "2026-12-01T02:02:23.127000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000021-71a20f"
+        },
+        {
+          "recv_order": 2132,
+          "received_at": "2026-12-01T02:02:23.150000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000020-2a9eaa"
+        },
+        {
+          "recv_order": 2133,
+          "received_at": "2026-12-01T02:02:23.174000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000019-1059e8"
+        },
+        {
+          "recv_order": 2134,
+          "received_at": "2026-12-01T02:02:23.197000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000018-93bdf4"
+        },
+        {
+          "recv_order": 2135,
+          "received_at": "2026-12-01T02:02:23.225000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000097-6320f7"
+        },
+        {
+          "recv_order": 2136,
+          "received_at": "2026-12-01T02:02:23.249000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000097-b412fa"
+        },
+        {
+          "recv_order": 2137,
+          "received_at": "2026-12-01T02:02:23.272000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000097-5a2290"
+        },
+        {
+          "recv_order": 2138,
+          "received_at": "2026-12-01T02:02:23.294000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000098-0877cc"
+        },
+        {
+          "recv_order": 2139,
+          "received_at": "2026-12-01T02:02:23.320000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000098-d085ca"
+        },
+        {
+          "recv_order": 2140,
+          "received_at": "2026-12-01T02:02:23.347000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000098-fe2247"
+        },
+        {
+          "recv_order": 2141,
+          "received_at": "2026-12-01T02:02:23.370000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000098-e34ea9"
+        },
+        {
+          "recv_order": 2142,
+          "received_at": "2026-12-01T02:02:23.395000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000099-3d3d48"
+        },
+        {
+          "recv_order": 2143,
+          "received_at": "2026-12-01T02:02:23.420000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000099-751e15"
+        },
+        {
+          "recv_order": 2144,
+          "received_at": "2026-12-01T02:02:23.444000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000099-46f6bc"
+        },
+        {
+          "recv_order": 2145,
+          "received_at": "2026-12-01T02:02:23.467000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000099-39e155"
+        },
+        {
+          "recv_order": 2146,
+          "received_at": "2026-12-01T02:02:23.493000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000100-ca9b74"
+        },
+        {
+          "recv_order": 2147,
+          "received_at": "2026-12-01T02:02:23.519000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000100-d6ffec"
+        },
+        {
+          "recv_order": 2148,
+          "received_at": "2026-12-01T02:02:23.542000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000100-6f5b19"
+        },
+        {
+          "recv_order": 2149,
+          "received_at": "2026-12-01T02:02:23.566000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000100-36170b"
+        },
+        {
+          "recv_order": 2150,
+          "received_at": "2026-12-01T02:02:23.591000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000101-2ecb75"
+        },
+        {
+          "recv_order": 2151,
+          "received_at": "2026-12-01T02:02:23.616000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000101-233623"
+        },
+        {
+          "recv_order": 2152,
+          "received_at": "2026-12-01T02:02:23.641000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000101-68b0e2"
+        },
+        {
+          "recv_order": 2153,
+          "received_at": "2026-12-01T02:02:23.662000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000101-45bc28"
+        },
+        {
+          "recv_order": 2154,
+          "received_at": "2026-12-01T02:02:23.686000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000102-aeb8ff"
+        },
+        {
+          "recv_order": 2155,
+          "received_at": "2026-12-01T02:02:23.711000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000102-4b078c"
+        },
+        {
+          "recv_order": 2156,
+          "received_at": "2026-12-01T02:02:23.735000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000102-5e8e87"
+        },
+        {
+          "recv_order": 2157,
+          "received_at": "2026-12-01T02:02:23.758000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000102-8d1c94"
+        },
+        {
+          "recv_order": 2158,
+          "received_at": "2026-12-01T02:02:23.782000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000103-c249d7"
+        },
+        {
+          "recv_order": 2159,
+          "received_at": "2026-12-01T02:02:23.808000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000103-2eb593"
+        },
+        {
+          "recv_order": 2160,
+          "received_at": "2026-12-01T02:02:23.833000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000103-13cc43"
+        },
+        {
+          "recv_order": 2161,
+          "received_at": "2026-12-01T02:02:23.856000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000103-0caed4"
+        },
+        {
+          "recv_order": 2162,
+          "received_at": "2026-12-01T02:02:23.879000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000104-375718"
+        },
+        {
+          "recv_order": 2163,
+          "received_at": "2026-12-01T02:02:23.909000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000104-b28639"
+        },
+        {
+          "recv_order": 2164,
+          "received_at": "2026-12-01T02:02:23.932000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000104-62e90a"
+        },
+        {
+          "recv_order": 2165,
+          "received_at": "2026-12-01T02:02:23.955000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000104-9f1bc5"
+        },
+        {
+          "recv_order": 2166,
+          "received_at": "2026-12-01T02:02:23.978000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000105-4c5241"
+        },
+        {
+          "recv_order": 2167,
+          "received_at": "2026-12-01T02:02:24.003000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000105-32d9d9"
+        },
+        {
+          "recv_order": 2168,
+          "received_at": "2026-12-01T02:02:24.026000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000105-aaeac7"
+        },
+        {
+          "recv_order": 2169,
+          "received_at": "2026-12-01T02:02:24.050000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000105-46d73a"
+        },
+        {
+          "recv_order": 2170,
+          "received_at": "2026-12-01T02:02:24.078000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000106-74d641"
+        },
+        {
+          "recv_order": 2171,
+          "received_at": "2026-12-01T02:02:24.171000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000106-7b20cc"
+        },
+        {
+          "recv_order": 2172,
+          "received_at": "2026-12-01T02:02:24.194000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000106-bbd7ab"
+        },
+        {
+          "recv_order": 2173,
+          "received_at": "2026-12-01T02:02:24.236000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000106-c71488"
+        },
+        {
+          "recv_order": 2174,
+          "received_at": "2026-12-01T02:02:25.175000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000107-7c0771"
+        },
+        {
+          "recv_order": 2175,
+          "received_at": "2026-12-01T02:02:25.604000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000107-1e5ce4"
+        },
+        {
+          "recv_order": 2176,
+          "received_at": "2026-12-01T02:02:25.647000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000107-811b27"
+        },
+        {
+          "recv_order": 2177,
+          "received_at": "2026-12-01T02:02:25.671000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000107-562973"
+        },
+        {
+          "recv_order": 2178,
+          "received_at": "2026-12-01T02:02:25.726000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000108-55b538"
+        },
+        {
+          "recv_order": 2179,
+          "received_at": "2026-12-01T02:02:25.765000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000108-71d9e0"
+        },
+        {
+          "recv_order": 2180,
+          "received_at": "2026-12-01T02:02:25.803000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000108-a6d5db"
+        },
+        {
+          "recv_order": 2181,
+          "received_at": "2026-12-01T02:02:25.846000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000108-51d33d"
+        },
+        {
+          "recv_order": 2182,
+          "received_at": "2026-12-01T02:02:25.894000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000109-8028a4"
+        },
+        {
+          "recv_order": 2183,
+          "received_at": "2026-12-01T02:02:25.941000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000109-814b11"
+        },
+        {
+          "recv_order": 2184,
+          "received_at": "2026-12-01T02:02:25.983000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000109-936fa3"
+        },
+        {
+          "recv_order": 2185,
+          "received_at": "2026-12-01T02:02:26.023000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000109-b3b536"
+        },
+        {
+          "recv_order": 2186,
+          "received_at": "2026-12-01T02:02:26.063000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000110-9708a0"
+        },
+        {
+          "recv_order": 2187,
+          "received_at": "2026-12-01T02:02:26.104000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000110-e3773c"
+        },
+        {
+          "recv_order": 2188,
+          "received_at": "2026-12-01T02:02:26.147000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000110-256497"
+        },
+        {
+          "recv_order": 2189,
+          "received_at": "2026-12-01T02:02:26.188000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000110-dc9ee5"
+        },
+        {
+          "recv_order": 2190,
+          "received_at": "2026-12-01T02:02:26.230000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000111-1785a4"
+        },
+        {
+          "recv_order": 2191,
+          "received_at": "2026-12-01T02:02:26.271000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000111-4b64b5"
+        },
+        {
+          "recv_order": 2192,
+          "received_at": "2026-12-01T02:02:26.294000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000111-b495a5"
+        },
+        {
+          "recv_order": 2193,
+          "received_at": "2026-12-01T02:02:26.317000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000111-23ea14"
+        },
+        {
+          "recv_order": 2194,
+          "received_at": "2026-12-01T02:02:26.342000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000112-f77750"
+        },
+        {
+          "recv_order": 2195,
+          "received_at": "2026-12-01T02:02:26.368000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000112-481b22"
+        },
+        {
+          "recv_order": 2196,
+          "received_at": "2026-12-01T02:02:26.391000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000112-db669c"
+        },
+        {
+          "recv_order": 2197,
+          "received_at": "2026-12-01T02:02:26.416000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000112-6acc83"
+        },
+        {
+          "recv_order": 2198,
+          "received_at": "2026-12-01T02:02:26.441000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000113-272f45"
+        },
+        {
+          "recv_order": 2199,
+          "received_at": "2026-12-01T02:02:26.467000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000113-c722a6"
+        },
+        {
+          "recv_order": 2200,
+          "received_at": "2026-12-01T02:02:26.491000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000113-1e605b"
+        },
+        {
+          "recv_order": 2201,
+          "received_at": "2026-12-01T02:02:26.513000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000113-f7bf36"
+        },
+        {
+          "recv_order": 2202,
+          "received_at": "2026-12-01T02:02:26.536000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000114-951db1"
+        },
+        {
+          "recv_order": 2203,
+          "received_at": "2026-12-01T02:02:26.562000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000114-1f8133"
+        },
+        {
+          "recv_order": 2204,
+          "received_at": "2026-12-01T02:02:26.584000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000114-a937a3"
+        },
+        {
+          "recv_order": 2205,
+          "received_at": "2026-12-01T02:02:26.607000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000114-2f73f8"
+        },
+        {
+          "recv_order": 2206,
+          "received_at": "2026-12-01T02:02:26.634000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000115-8c6810"
+        },
+        {
+          "recv_order": 2207,
+          "received_at": "2026-12-01T02:02:26.658000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000115-d9bc9f"
+        },
+        {
+          "recv_order": 2208,
+          "received_at": "2026-12-01T02:02:26.682000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000115-b1e9e8"
+        },
+        {
+          "recv_order": 2209,
+          "received_at": "2026-12-01T02:02:26.705000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000115-4d0ab6"
+        },
+        {
+          "recv_order": 2210,
+          "received_at": "2026-12-01T02:02:26.729000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000116-7074dd"
+        },
+        {
+          "recv_order": 2211,
+          "received_at": "2026-12-01T02:02:26.754000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000116-d2e4e2"
+        },
+        {
+          "recv_order": 2212,
+          "received_at": "2026-12-01T02:02:26.776000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000116-342b2b"
+        },
+        {
+          "recv_order": 2213,
+          "received_at": "2026-12-01T02:02:26.799000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000116-28dfea"
+        },
+        {
+          "recv_order": 2214,
+          "received_at": "2026-12-01T02:02:26.825000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000117-b8ba68"
+        },
+        {
+          "recv_order": 2215,
+          "received_at": "2026-12-01T02:02:26.863000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000117-b894fa"
+        },
+        {
+          "recv_order": 2216,
+          "received_at": "2026-12-01T02:02:26.884000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000117-18609a"
+        },
+        {
+          "recv_order": 2217,
+          "received_at": "2026-12-01T02:02:26.908000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000117-06b9d0"
+        },
+        {
+          "recv_order": 2218,
+          "received_at": "2026-12-01T02:02:27.132000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000118-30161d"
+        },
+        {
+          "recv_order": 2219,
+          "received_at": "2026-12-01T02:02:27.368000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000118-a7b0c4"
+        },
+        {
+          "recv_order": 2220,
+          "received_at": "2026-12-01T02:02:27.392000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000118-39515a"
+        },
+        {
+          "recv_order": 2221,
+          "received_at": "2026-12-01T02:02:27.415000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000118-93f0a2"
+        },
+        {
+          "recv_order": 2222,
+          "received_at": "2026-12-01T02:02:27.636000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000119-e9acbc"
+        },
+        {
+          "recv_order": 2223,
+          "received_at": "2026-12-01T02:02:27.873000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000119-e40a7b"
+        },
+        {
+          "recv_order": 2224,
+          "received_at": "2026-12-01T02:02:27.895000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000119-7d802d"
+        },
+        {
+          "recv_order": 2225,
+          "received_at": "2026-12-01T02:02:27.921000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000119-fa098d"
+        },
+        {
+          "recv_order": 2226,
+          "received_at": "2026-12-01T02:02:28.141000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000120-a4e506"
+        },
+        {
+          "recv_order": 2227,
+          "received_at": "2026-12-01T02:02:28.379000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000120-3ac0fb"
+        },
+        {
+          "recv_order": 2228,
+          "received_at": "2026-12-01T02:02:28.402000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000120-d26733"
+        },
+        {
+          "recv_order": 2229,
+          "received_at": "2026-12-01T02:02:28.424000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000120-3ef40b"
+        },
+        {
+          "recv_order": 2230,
+          "received_at": "2026-12-01T02:02:28.646000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000121-484cc3"
+        },
+        {
+          "recv_order": 2231,
+          "received_at": "2026-12-01T02:02:28.891000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000121-0d49ab"
+        },
+        {
+          "recv_order": 2232,
+          "received_at": "2026-12-01T02:02:28.915000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000121-60ad54"
+        },
+        {
+          "recv_order": 2233,
+          "received_at": "2026-12-01T02:02:28.940000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000121-3ee95d"
+        },
+        {
+          "recv_order": 2234,
+          "received_at": "2026-12-01T02:02:29.151000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000122-1530a8"
+        },
+        {
+          "recv_order": 2235,
+          "received_at": "2026-12-01T02:02:29.400000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000122-5cdc28"
+        },
+        {
+          "recv_order": 2236,
+          "received_at": "2026-12-01T02:02:29.423000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000122-59b721"
+        },
+        {
+          "recv_order": 2237,
+          "received_at": "2026-12-01T02:02:29.448000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000122-a386b0"
+        },
+        {
+          "recv_order": 2238,
+          "received_at": "2026-12-01T02:02:29.657000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000123-8f8433"
+        },
+        {
+          "recv_order": 2239,
+          "received_at": "2026-12-01T02:02:29.905000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000123-df53a9"
+        },
+        {
+          "recv_order": 2240,
+          "received_at": "2026-12-01T02:02:29.931000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000123-dae6bc"
+        },
+        {
+          "recv_order": 2241,
+          "received_at": "2026-12-01T02:02:29.955000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000123-c0b7c6"
+        },
+        {
+          "recv_order": 2242,
+          "received_at": "2026-12-01T02:02:30.161000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000124-ab4eac"
+        },
+        {
+          "recv_order": 2243,
+          "received_at": "2026-12-01T02:02:30.419000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000124-0bcb34"
+        },
+        {
+          "recv_order": 2244,
+          "received_at": "2026-12-01T02:02:30.441000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000124-891c32"
+        },
+        {
+          "recv_order": 2245,
+          "received_at": "2026-12-01T02:02:30.466000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000124-404ac5"
+        },
+        {
+          "recv_order": 2246,
+          "received_at": "2026-12-01T02:02:30.672000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000125-dcd539"
+        },
+        {
+          "recv_order": 2247,
+          "received_at": "2026-12-01T02:02:30.936000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000125-857a73"
+        },
+        {
+          "recv_order": 2248,
+          "received_at": "2026-12-01T02:02:30.974000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000125-5d9205"
+        },
+        {
+          "recv_order": 2249,
+          "received_at": "2026-12-01T02:02:31.014000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000125-56a663"
+        },
+        {
+          "recv_order": 2250,
+          "received_at": "2026-12-01T02:02:31.184000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000126-35efcb"
+        },
+        {
+          "recv_order": 2251,
+          "received_at": "2026-12-01T02:02:31.451000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000126-6ca183"
+        },
+        {
+          "recv_order": 2252,
+          "received_at": "2026-12-01T02:02:31.493000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000126-494b57"
+        },
+        {
+          "recv_order": 2253,
+          "received_at": "2026-12-01T02:02:31.532000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000126-9bb476"
+        },
+        {
+          "recv_order": 2254,
+          "received_at": "2026-12-01T02:02:31.695000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000127-dae504"
+        },
+        {
+          "recv_order": 2255,
+          "received_at": "2026-12-01T02:02:31.960000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000127-e20928"
+        },
+        {
+          "recv_order": 2256,
+          "received_at": "2026-12-01T02:02:32+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000127-1ac6d4"
+        },
+        {
+          "recv_order": 2257,
+          "received_at": "2026-12-01T02:02:32.040000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000127-c29691"
+        },
+        {
+          "recv_order": 2258,
+          "received_at": "2026-12-01T02:02:32.207000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000128-cd04a9"
+        },
+        {
+          "recv_order": 2259,
+          "received_at": "2026-12-01T02:02:32.471000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000128-4a6a4c"
+        },
+        {
+          "recv_order": 2260,
+          "received_at": "2026-12-01T02:02:32.495000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000128-07a29b"
+        },
+        {
+          "recv_order": 2261,
+          "received_at": "2026-12-01T02:02:32.517000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000128-7d891d"
+        },
+        {
+          "recv_order": 2262,
+          "received_at": "2026-12-01T02:02:32.712000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000129-abee68"
+        },
+        {
+          "recv_order": 2263,
+          "received_at": "2026-12-01T02:02:32.981000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000129-ad712f"
+        },
+        {
+          "recv_order": 2264,
+          "received_at": "2026-12-01T02:02:33.003000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000129-e28858"
+        },
+        {
+          "recv_order": 2265,
+          "received_at": "2026-12-01T02:02:33.030000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-04",
+          "msg_id": "ALT-STA-KPS-04-WASPADA-20261130190232-129"
+        },
+        {
+          "recv_order": 2266,
+          "received_at": "2026-12-01T02:02:33.069000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000129-fb5b4d"
+        },
+        {
+          "recv_order": 2267,
+          "received_at": "2026-12-01T02:02:33.225000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000130-8940d9"
+        },
+        {
+          "recv_order": 2268,
+          "received_at": "2026-12-01T02:02:33.500000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000130-031779"
+        },
+        {
+          "recv_order": 2269,
+          "received_at": "2026-12-01T02:02:33.542000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000130-333ef0"
+        },
+        {
+          "recv_order": 2270,
+          "received_at": "2026-12-01T02:02:33.585000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000130-1d5be9"
+        },
+        {
+          "recv_order": 2271,
+          "received_at": "2026-12-01T02:02:33.737000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000131-68ab9b"
+        },
+        {
+          "recv_order": 2272,
+          "received_at": "2026-12-01T02:02:34.015000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000131-0386a2"
+        },
+        {
+          "recv_order": 2273,
+          "received_at": "2026-12-01T02:02:34.058000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000131-b5d9ba"
+        },
+        {
+          "recv_order": 2274,
+          "received_at": "2026-12-01T02:02:34.103000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000131-79fc9e"
+        },
+        {
+          "recv_order": 2275,
+          "received_at": "2026-12-01T02:02:34.248000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000132-410419"
+        },
+        {
+          "recv_order": 2276,
+          "received_at": "2026-12-01T02:02:34.526000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-03",
+          "msg_id": "ALT-STA-KPS-03-WASPADA-20261130190234-132"
+        },
+        {
+          "recv_order": 2277,
+          "received_at": "2026-12-01T02:02:34.570000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000132-a83a1d"
+        },
+        {
+          "recv_order": 2278,
+          "received_at": "2026-12-01T02:02:34.609000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000132-05a765"
+        },
+        {
+          "recv_order": 2279,
+          "received_at": "2026-12-01T02:02:34.649000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000132-b3e89c"
+        },
+        {
+          "recv_order": 2280,
+          "received_at": "2026-12-01T02:02:34.760000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000133-a1f194"
+        },
+        {
+          "recv_order": 2281,
+          "received_at": "2026-12-01T02:02:35.042000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000133-55fc8a"
+        },
+        {
+          "recv_order": 2282,
+          "received_at": "2026-12-01T02:02:35.084000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000133-b36725"
+        },
+        {
+          "recv_order": 2283,
+          "received_at": "2026-12-01T02:02:35.123000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-04",
+          "msg_id": "ALT-STA-KPS-04-SIAGA-20261130190235-133"
+        },
+        {
+          "recv_order": 2284,
+          "received_at": "2026-12-01T02:02:35.163000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000133-33004b"
+        },
+        {
+          "recv_order": 2285,
+          "received_at": "2026-12-01T02:02:35.272000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000134-04dcda"
+        },
+        {
+          "recv_order": 2286,
+          "received_at": "2026-12-01T02:02:35.554000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000134-6a7ac0"
+        },
+        {
+          "recv_order": 2287,
+          "received_at": "2026-12-01T02:02:35.593000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000134-8d3dc3"
+        },
+        {
+          "recv_order": 2288,
+          "received_at": "2026-12-01T02:02:35.632000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000134-fa06c2"
+        },
+        {
+          "recv_order": 2289,
+          "received_at": "2026-12-01T02:02:35.783000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000135-ce03e4"
+        },
+        {
+          "recv_order": 2290,
+          "received_at": "2026-12-01T02:02:36.064000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000135-b86ae6"
+        },
+        {
+          "recv_order": 2291,
+          "received_at": "2026-12-01T02:02:36.108000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-02",
+          "msg_id": "ALT-STA-KPS-02-WASPADA-20261130190236-135"
+        },
+        {
+          "recv_order": 2292,
+          "received_at": "2026-12-01T02:02:36.149000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000135-c21821"
+        },
+        {
+          "recv_order": 2293,
+          "received_at": "2026-12-01T02:02:36.186000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-04",
+          "msg_id": "STA-KPS-04-00000135-920edc"
+        },
+        {
+          "recv_order": 2294,
+          "received_at": "2026-12-01T02:02:36.295000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-01",
+          "msg_id": "STA-KPS-01-00000136-c94814"
+        },
+        {
+          "recv_order": 2295,
+          "received_at": "2026-12-01T02:02:36.634000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-02",
+          "msg_id": "STA-KPS-02-00000136-8c4639"
+        },
+        {
+          "recv_order": 2296,
+          "received_at": "2026-12-01T02:02:36.678000+07:00",
+          "kind": "alarm",
+          "priority": 0,
+          "station_id": "STA-KPS-03",
+          "msg_id": "ALT-STA-KPS-03-SIAGA-20261130190236-136"
+        },
+        {
+          "recv_order": 2297,
+          "received_at": "2026-12-01T02:02:37.136000+07:00",
+          "kind": "telemetry",
+          "priority": 1,
+          "station_id": "STA-KPS-03",
+          "msg_id": "STA-KPS-03-00000136-d403c8"
+        }
+      ]
+    },
+    "5_integrity": {
+      "at_utc": "2026-11-30T19:04:10+00:00",
+      "edge_readings": 779,
+      "db_delta": 778,
+      "lost": 1,
+      "dup_rows": 0,
+      "duplicates_delta": 101,
+      "received_delta": 818,
+      "alerts_delta": 40,
+      "alarms_total_edge": 40,
+      "first_kinds_after_restart": [
+        "alarm",
+        "alarm",
+        "alarm",
+        "alarm",
+        "alarm",
+        "alarm",
+        "alarm",
+        "alarm"
+      ],
+      "alarms_first": true,
+      "alarms_first_per_station": true,
+      "first_by_station": {
+        "STA-KPS-04": "alarm",
+        "STA-KPS-03": "alarm",
+        "STA-KPS-02": "alarm",
+        "STA-KPS-01": "alarm"
+      },
+      "contiguous": true,
+      "final_report": {
+        "readings_sim": 2419,
+        "readings_sim_distinct": 2419,
+        "alerts_node": 124,
+        "alerts_forecast": 4,
+        "gateway_received": 2543,
+        "recv_min": 1,
+        "recv_max": 2543,
+        "duplicates_stat": 1065
+      },
+      "checks": {
+        "broker_terhenti": true,
+        "buffer_tumbuh": true,
+        "alarm_lokal_dibuat": true,
+        "stale_ditandai": true,
+        "antrean_terkuras": false,
+        "tidak_ada_data_hilang": false,
+        "tidak_ada_baris_duplikat": true,
+        "semua_alarm_terkirim": true,
+        "alarm_didahulukan": true,
+        "urutan_tanpa_lubang": true
+      },
+      "stale_required": false,
+      "pass": false
+    }
+  },
+  "warmup": {
+    "report": {
+      "readings_sim": 1705,
+      "readings_sim_distinct": 1705,
+      "alerts_node": 89,
+      "alerts_forecast": 4,
+      "gateway_received": 1794,
+      "recv_min": 1,
+      "recv_max": 1794,
+      "duplicates_stat": 964
+    },
+    "mqtt_connected": true,
+    "data_age_s": 0.1,
+    "buffer": {
+      "total_outbox": 2,
+      "total_unsent_alarms": 1,
+      "total_readings": 65
+    }
+  },
+  "finished_at_utc": "2026-11-30T19:04:10+00:00",
+  "node_log": "D:\\Tugas Kuliah\\IT in Disaster Management\\UAS\\logs\\fault_nodes_20261130T190125Z.log",
+  "pass": false
+}

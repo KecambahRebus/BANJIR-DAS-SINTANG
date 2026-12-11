@@ -1,0 +1,61 @@
+[STA-KPS-04] MQTT tersambung (Success)
+[STA-KPS-03] MQTT tersambung (Success)
+[STA-KPS-01] MQTT tersambung (Success)
+[STA-KPS-02] MQTT tersambung (Success)
+[STA-KPS-02] t=000 lvl=NORMAL  wl=3.26m q=  2788 buf=  1 sent=  0 mqtt=ON
+[STA-KPS-01] t=000 lvl=NORMAL  wl=3.26m q=  2464 buf=  1 sent=  0 mqtt=ON
+[STA-KPS-04] t=000 lvl=NORMAL  wl=3.32m q=  4504 buf=  1 sent=  0 mqtt=ON
+[STA-KPS-03] t=000 lvl=NORMAL  wl=3.28m q=  4345 buf=  1 sent=  0 mqtt=ON
+[STA-KPS-03] MQTT terputus (Unspecified error) — data masuk buffer
+[STA-KPS-04] MQTT terputus (Unspecified error) — data masuk buffer
+[STA-KPS-02] MQTT terputus (Unspecified error) — data masuk buffer
+[STA-KPS-01] MQTT terputus (Unspecified error) — data masuk buffer
+[STA-KPS-04] ALARM LOKAL WASPADA wl=3.68m q=5716
+[STA-KPS-01] t=010 lvl=NORMAL  wl=3.29m q=  2529 buf=  5 sent=  6 mqtt=OFF
+[STA-KPS-04] t=010 lvl=WASPADA wl=3.90m q=  6491 buf=  6 sent=  6 mqtt=OFF
+[STA-KPS-02] t=010 lvl=NORMAL  wl=3.45m q=  3222 buf=  5 sent=  6 mqtt=OFF
+[STA-KPS-03] ALARM LOKAL WASPADA wl=3.68m q=5727
+[STA-KPS-03] t=010 lvl=WASPADA wl=3.68m q=  5727 buf=  6 sent=  6 mqtt=OFF
+[STA-KPS-04] ALARM LOKAL SIAGA wl=4.08m q=7110
+[STA-KPS-02] ALARM LOKAL WASPADA wl=3.69m q=3741
+[STA-KPS-04] ALARM LOKAL AWAS wl=4.24m q=7628
+[STA-KPS-01] ALARM LOKAL WASPADA wl=3.66m q=3252
+[STA-KPS-03] ALARM LOKAL SIAGA wl=4.09m q=7110
+[STA-KPS-02] ALARM LOKAL SIAGA wl=4.02m q=4471
+[STA-KPS-03] ALARM LOKAL AWAS wl=4.29m q=7778
+[STA-KPS-01] t=020 lvl=WASPADA wl=3.97m q=  3864 buf= 16 sent=  6 mqtt=OFF
+[STA-KPS-04] t=020 lvl=AWAS    wl=4.45m q=  8361 buf= 18 sent=  6 mqtt=OFF
+[STA-KPS-02] ALARM LOKAL AWAS wl=4.24m q=4962
+[STA-KPS-02] t=020 lvl=AWAS    wl=4.24m q=  4962 buf= 18 sent=  6 mqtt=OFF
+[STA-KPS-03] t=020 lvl=AWAS    wl=4.37m q=  8067 buf= 18 sent=  6 mqtt=OFF
+[STA-KPS-01] ALARM LOKAL SIAGA wl=4.01m q=3931
+[STA-KPS-01] ALARM LOKAL AWAS wl=4.24m q=4382
+[STA-KPS-04] MQTT tersambung (Success)
+[STA-KPS-03] MQTT tersambung (Success)
+[STA-KPS-01] MQTT tersambung (Success)
+[STA-KPS-02] MQTT tersambung (Success)
+[STA-KPS-01] t=030 lvl=AWAS    wl=4.55m q=  4985 buf=  4 sent= 27 mqtt=ON
+[STA-KPS-04] t=030 lvl=AWAS    wl=4.46m q=  8380 buf=  4 sent= 27 mqtt=ON
+[STA-KPS-03] t=030 lvl=AWAS    wl=4.49m q=  8487 buf=  4 sent= 27 mqtt=ON
+[STA-KPS-02] t=030 lvl=AWAS    wl=4.52m q=  5598 buf= 14 sent= 17 mqtt=ON
+[STA-KPS-01] t=040 lvl=AWAS    wl=4.47m q=  4842 buf=  6 sent= 35 mqtt=ON
+[STA-KPS-04] t=040 lvl=SIAGA   wl=4.11m q=  7198 buf=  6 sent= 35 mqtt=ON
+[STA-KPS-03] t=040 lvl=AWAS    wl=4.30m q=  7814 buf=  7 sent= 34 mqtt=ON
+[STA-KPS-02] t=040 lvl=AWAS    wl=4.47m q=  5484 buf=  7 sent= 34 mqtt=ON
+[STA-KPS-01] t=050 lvl=WASPADA wl=3.99m q=  3893 buf= 13 sent= 38 mqtt=ON
+[STA-KPS-04] t=050 lvl=NORMAL  wl=3.41m q=  4813 buf= 13 sent= 38 mqtt=ON
+[STA-KPS-03] t=050 lvl=NORMAL  wl=3.54m q=  5234 buf= 14 sent= 37 mqtt=ON
+[STA-KPS-02] t=050 lvl=WASPADA wl=3.77m q=  3917 buf= 14 sent= 37 mqtt=ON
+[STA-KPS-01] t=060 lvl=NORMAL  wl=3.27m q=  2495 buf= 23 sent= 38 mqtt=ON
+[STA-KPS-04] t=060 lvl=NORMAL  wl=3.29m q=  4393 buf= 23 sent= 38 mqtt=ON
+[STA-KPS-02] t=060 lvl=NORMAL  wl=3.27m q=  2809 buf= 24 sent= 37 mqtt=ON
+[STA-KPS-03] t=060 lvl=NORMAL  wl=3.27m q=  4320 buf= 24 sent= 37 mqtt=ON
+[STA-KPS-04] MQTT terputus (Normal disconnection) — data masuk buffer
+[STA-KPS-04] STOP buf=26 unsent_alarm=0 sent=38
+[STA-KPS-01] MQTT terputus (Normal disconnection) — data masuk buffer
+[STA-KPS-01] STOP buf=26 unsent_alarm=0 sent=38
+[STA-KPS-03] MQTT terputus (Normal disconnection) — data masuk buffer
+[STA-KPS-03] STOP buf=27 unsent_alarm=0 sent=37
+[STA-KPS-02] MQTT terputus (Normal disconnection) — data masuk buffer
+[STA-KPS-02] STOP buf=27 unsent_alarm=0 sent=37
+Semua node berhenti.

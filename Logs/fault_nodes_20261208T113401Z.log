@@ -1,0 +1,112 @@
+[STA-KPS-03] MQTT tersambung (Success)
+[STA-KPS-01] MQTT tersambung (Success)
+[STA-KPS-04] MQTT tersambung (Success)
+[STA-KPS-02] MQTT tersambung (Success)
+[STA-KPS-03] t=000 lvl=NORMAL  wl=3.29m q=  4387 buf=  1 sent=  0 mqtt=ON
+[STA-KPS-04] t=000 lvl=NORMAL  wl=3.31m q=  4464 buf=  1 sent=  0 mqtt=ON
+[STA-KPS-02] t=000 lvl=NORMAL  wl=3.25m q=  2773 buf=  1 sent=  0 mqtt=ON
+[STA-KPS-01] t=000 lvl=NORMAL  wl=3.27m q=  2481 buf=  1 sent=  0 mqtt=ON
+[STA-KPS-04] ALARM LOKAL WASPADA wl=3.68m q=5723
+[STA-KPS-02] t=010 lvl=NORMAL  wl=3.45m q=  3213 buf=  7 sent=  4 mqtt=ON
+[STA-KPS-03] ALARM LOKAL WASPADA wl=3.68m q=5708
+[STA-KPS-01] t=010 lvl=NORMAL  wl=3.29m q=  2533 buf=  7 sent=  4 mqtt=ON
+[STA-KPS-03] t=010 lvl=WASPADA wl=3.68m q=  5708 buf=  8 sent=  4 mqtt=ON
+[STA-KPS-04] t=010 lvl=WASPADA wl=3.88m q=  6405 buf=  8 sent=  4 mqtt=ON
+[STA-KPS-02] ALARM LOKAL WASPADA wl=3.67m q=3693
+[STA-KPS-04] ALARM LOKAL SIAGA wl=4.09m q=7143
+[STA-KPS-03] ALARM LOKAL SIAGA wl=4.01m q=6844
+[STA-KPS-01] ALARM LOKAL WASPADA wl=3.67m q=3268
+[STA-KPS-04] ALARM LOKAL AWAS wl=4.27m q=7747
+[STA-KPS-02] ALARM LOKAL SIAGA wl=4.02m q=4476
+[STA-KPS-03] ALARM LOKAL AWAS wl=4.25m q=7653
+[STA-KPS-02] ALARM LOKAL AWAS wl=4.23m q=4950
+[STA-KPS-02] t=020 lvl=AWAS    wl=4.23m q=  4950 buf= 17 sent=  7 mqtt=ON
+[STA-KPS-01] t=020 lvl=WASPADA wl=3.96m q=  3832 buf= 15 sent=  7 mqtt=ON
+[STA-KPS-04] t=020 lvl=AWAS    wl=4.45m q=  8350 buf= 17 sent=  7 mqtt=ON
+[STA-KPS-03] t=020 lvl=AWAS    wl=4.37m q=  8051 buf= 17 sent=  7 mqtt=ON
+[STA-KPS-02] MQTT terputus (Unspecified error) — data masuk buffer
+[STA-KPS-03] MQTT terputus (Unspecified error) — data masuk buffer
+[STA-KPS-04] MQTT terputus (Unspecified error) — data masuk buffer
+[STA-KPS-01] MQTT terputus (Unspecified error) — data masuk buffer
+[STA-KPS-01] ALARM LOKAL SIAGA wl=4.03m q=3971
+[STA-KPS-01] ALARM LOKAL AWAS wl=4.25m q=4398
+[STA-KPS-02] t=030 lvl=AWAS    wl=4.52m q=  5584 buf= 27 sent=  7 mqtt=OFF
+[STA-KPS-01] t=030 lvl=AWAS    wl=4.56m q=  5009 buf= 27 sent=  7 mqtt=OFF
+[STA-KPS-04] t=030 lvl=AWAS    wl=4.49m q=  8493 buf= 27 sent=  7 mqtt=OFF
+[STA-KPS-03] t=030 lvl=AWAS    wl=4.48m q=  8454 buf= 27 sent=  7 mqtt=OFF
+[STA-KPS-02] t=040 lvl=AWAS    wl=4.47m q=  5482 buf= 37 sent=  7 mqtt=OFF
+[STA-KPS-01] t=040 lvl=AWAS    wl=4.47m q=  4834 buf= 37 sent=  7 mqtt=OFF
+[STA-KPS-04] t=040 lvl=SIAGA   wl=4.09m q=  7132 buf= 37 sent=  7 mqtt=OFF
+[STA-KPS-03] t=040 lvl=AWAS    wl=4.32m q=  7883 buf= 37 sent=  7 mqtt=OFF
+[STA-KPS-01] t=050 lvl=SIAGA   wl=4.00m q=  3923 buf= 47 sent=  7 mqtt=OFF
+[STA-KPS-02] t=050 lvl=WASPADA wl=3.77m q=  3928 buf= 47 sent=  7 mqtt=OFF
+[STA-KPS-04] t=050 lvl=NORMAL  wl=3.43m q=  4864 buf= 47 sent=  7 mqtt=OFF
+[STA-KPS-03] t=050 lvl=NORMAL  wl=3.55m q=  5259 buf= 47 sent=  7 mqtt=OFF
+[STA-KPS-01] t=060 lvl=NORMAL  wl=3.27m q=  2484 buf= 57 sent=  7 mqtt=OFF
+[STA-KPS-02] t=060 lvl=NORMAL  wl=3.28m q=  2830 buf= 57 sent=  7 mqtt=OFF
+[STA-KPS-03] t=060 lvl=NORMAL  wl=3.28m q=  4361 buf= 57 sent=  7 mqtt=OFF
+[STA-KPS-04] t=060 lvl=NORMAL  wl=3.29m q=  4403 buf= 57 sent=  7 mqtt=OFF
+[STA-KPS-04] ALARM LOKAL WASPADA wl=3.72m q=5870
+[STA-KPS-01] t=070 lvl=NORMAL  wl=3.31m q=  2559 buf= 67 sent=  7 mqtt=OFF
+[STA-KPS-02] t=070 lvl=NORMAL  wl=3.43m q=  3170 buf= 67 sent=  7 mqtt=OFF
+[STA-KPS-03] t=070 lvl=NORMAL  wl=3.65m q=  5619 buf= 67 sent=  7 mqtt=OFF
+[STA-KPS-04] t=070 lvl=WASPADA wl=3.89m q=  6432 buf= 68 sent=  7 mqtt=OFF
+[STA-KPS-03] ALARM LOKAL WASPADA wl=3.71m q=5835
+[STA-KPS-04] ALARM LOKAL SIAGA wl=4.02m q=6903
+[STA-KPS-02] ALARM LOKAL WASPADA wl=3.66m q=3671
+[STA-KPS-03] ALARM LOKAL SIAGA wl=4.02m q=6881
+[STA-KPS-01] ALARM LOKAL WASPADA wl=3.65m q=3225
+[STA-KPS-04] ALARM LOKAL AWAS wl=4.29m q=7816
+[STA-KPS-02] ALARM LOKAL SIAGA wl=4.03m q=4496
+[STA-KPS-03] ALARM LOKAL AWAS wl=4.29m q=7787
+[STA-KPS-01] t=080 lvl=WASPADA wl=3.95m q=  3811 buf= 78 sent=  7 mqtt=OFF
+[STA-KPS-02] t=080 lvl=SIAGA   wl=4.20m q=  4869 buf= 79 sent=  7 mqtt=OFF
+[STA-KPS-03] t=080 lvl=AWAS    wl=4.37m q=  8072 buf= 80 sent=  7 mqtt=OFF
+[STA-KPS-04] t=080 lvl=AWAS    wl=4.47m q=  8432 buf= 80 sent=  7 mqtt=OFF
+[STA-KPS-01] ALARM LOKAL SIAGA wl=4.03m q=3973
+[STA-KPS-02] ALARM LOKAL AWAS wl=4.24m q=4972
+[STA-KPS-01] ALARM LOKAL AWAS wl=4.32m q=4543
+[STA-KPS-01] t=090 lvl=AWAS    wl=4.54m q=  4975 buf= 90 sent=  7 mqtt=OFF
+[STA-KPS-02] t=090 lvl=AWAS    wl=4.58m q=  5730 buf= 90 sent=  7 mqtt=OFF
+[STA-KPS-03] t=090 lvl=AWAS    wl=4.46m q=  8368 buf= 90 sent=  7 mqtt=OFF
+[STA-KPS-04] t=090 lvl=AWAS    wl=4.50m q=  8517 buf= 90 sent=  7 mqtt=OFF
+[STA-KPS-01] t=100 lvl=AWAS    wl=4.56m q=  5005 buf=100 sent=  7 mqtt=OFF
+[STA-KPS-02] t=100 lvl=AWAS    wl=4.47m q=  5487 buf=100 sent=  7 mqtt=OFF
+[STA-KPS-03] t=100 lvl=AWAS    wl=4.26m q=  7702 buf=100 sent=  7 mqtt=OFF
+[STA-KPS-04] t=100 lvl=SIAGA   wl=4.08m q=  7092 buf=100 sent=  7 mqtt=OFF
+[STA-KPS-01] t=110 lvl=WASPADA wl=3.99m q=  3888 buf=110 sent=  7 mqtt=OFF
+[STA-KPS-02] t=110 lvl=WASPADA wl=3.73m q=  3845 buf=110 sent=  7 mqtt=OFF
+[STA-KPS-03] t=110 lvl=NORMAL  wl=3.56m q=  5301 buf=110 sent=  7 mqtt=OFF
+[STA-KPS-04] t=110 lvl=NORMAL  wl=3.44m q=  4900 buf=110 sent=  7 mqtt=OFF
+[STA-KPS-01] t=120 lvl=NORMAL  wl=3.28m q=  2497 buf=120 sent=  7 mqtt=OFF
+[STA-KPS-02] t=120 lvl=NORMAL  wl=3.29m q=  2870 buf=120 sent=  7 mqtt=OFF
+[STA-KPS-03] t=120 lvl=NORMAL  wl=3.30m q=  4435 buf=120 sent=  7 mqtt=OFF
+[STA-KPS-04] t=120 lvl=NORMAL  wl=3.29m q=  4394 buf=120 sent=  7 mqtt=OFF
+[STA-KPS-01] MQTT tersambung (Success)
+[STA-KPS-03] MQTT tersambung (Success)
+[STA-KPS-04] MQTT tersambung (Success)
+[STA-KPS-02] MQTT tersambung (Success)
+[STA-KPS-04] ALARM LOKAL WASPADA wl=3.74m q=5928
+[STA-KPS-01] t=130 lvl=NORMAL  wl=3.32m q=  2580 buf=127 sent= 10 mqtt=ON
+[STA-KPS-02] t=130 lvl=NORMAL  wl=3.46m q=  3228 buf=128 sent=  9 mqtt=ON
+[STA-KPS-03] t=130 lvl=NORMAL  wl=3.65m q=  5604 buf=125 sent= 12 mqtt=ON
+[STA-KPS-04] t=130 lvl=WASPADA wl=3.86m q=  6359 buf=126 sent= 11 mqtt=ON
+[STA-KPS-03] ALARM LOKAL WASPADA wl=3.73m q=5879
+[STA-KPS-04] ALARM LOKAL SIAGA wl=4.03m q=6933
+[STA-KPS-02] ALARM LOKAL WASPADA wl=3.65m q=3651
+[STA-KPS-03] ALARM LOKAL SIAGA wl=4.05m q=6964
+[STA-KPS-04] ALARM LOKAL AWAS wl=4.24m q=7629
+[STA-KPS-01] ALARM LOKAL WASPADA wl=3.74m q=3404
+[STA-KPS-02] ALARM LOKAL SIAGA wl=4.06m q=4576
+[STA-KPS-03] ALARM LOKAL AWAS wl=4.33m q=7917
+[STA-KPS-01] t=140 lvl=WASPADA wl=3.95m q=  3813 buf=121 sent= 27 mqtt=ON
+[STA-KPS-02] t=140 lvl=SIAGA   wl=4.17m q=  4810 buf=139 sent= 10 mqtt=ON
+[STA-KPS-03] t=140 lvl=AWAS    wl=4.36m q=  8022 buf=138 sent= 12 mqtt=ON
+[STA-KPS-04] t=140 lvl=AWAS    wl=4.49m q=  8501 buf=138 sent= 11 mqtt=ON
+[STA-KPS-01] ALARM LOKAL SIAGA wl=4.06m q=4028
+[STA-KPS-02] ALARM LOKAL AWAS wl=4.28m q=5059
+[STA-KPS-01] ALARM LOKAL AWAS wl=4.25m q=4411
+[STA-KPS-01] t=150 lvl=AWAS    wl=4.49m q=  4884 buf=123 sent= 37 mqtt=ON
+[STA-KPS-02] t=150 lvl=AWAS    wl=4.57m q=  5694 buf=140 sent= 20 mqtt=ON
+[STA-KPS-03] t=150 lvl=AWAS    wl=4.55m q=  8695 buf=148 sent= 12 mqtt=ON
+[STA-KPS-04] t=150 lvl=AWAS    wl=4.48m q=  8465 buf=148 sent= 11 mqtt=ON
